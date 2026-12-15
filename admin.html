@@ -54,6 +54,58 @@
       height: 100%;
       border-radius: 999px;
     }
+    .admin-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .admin-tab-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .admin-tab-btn:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+    .admin-tab-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .admin-tab-panel {
+      display: none;
+    }
+    .admin-tab-panel.active {
+      display: block;
+    }
+    .admin-toolbar {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+    .admin-search {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
     .admin-thumb {
       width: 64px;
       height: 48px;
@@ -76,6 +128,63 @@
       color: var(--text-primary);
       max-width: 175px;
     }
+    .folder-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.71rem;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      padding: 0.14rem 0.4rem;
+      border-radius: 4px;
+      margin-top: 0.25rem;
+      word-break: break-all;
+    }
+    .btn-mini {
+      font-size: 0.76rem;
+      padding: 0.36rem 0.62rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-mini:hover {
+      background: var(--bg-tertiary);
+    }
+    .btn-mini-danger {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+    .btn-mini-danger:hover {
+      background: #fee2e2;
+    }
+    .btn-mini-warn {
+      border-color: #fde68a;
+      background: #fffbeb;
+      color: #b45309;
+    }
+    .btn-mini-warn:hover {
+      background: #fef3c7;
+    }
+    .admin-toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 10000;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+      display: none;
+    }
+    .admin-toast.show {
+      display: block;
+    }
     .ficha-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -92,7 +201,7 @@
     }
     .ficha-modal-card {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       background: #ffffff;
       color: #0f172a;
       border-radius: 14px;
@@ -145,7 +254,7 @@
       <div class="auth-gate-kicker">Acceso Restringido</div>
       <h1 style="font-size:1.45rem; font-weight:800; color:#0f172a; margin-bottom:0.35rem;">Panel de Administrador</h1>
       <p style="font-size:0.86rem; color:#475569; margin-bottom:1.35rem;">
-        Ingresa tu usuario y contraseña de administrador para consultar los registros diarios/mensuales, donaciones, horarios y tiempos de permanencia.
+        Ingresa tu usuario y contraseña de administrador para gestionar cuentas, fichas con fotos organizadas, visitas y auditoría.
       </p>
 
       <form id="adminLoginForm">
@@ -174,10 +283,11 @@
         <div class="inst-badge">
           <span class="uns-pill">UNS</span>
           <span class="episi-pill">ADMIN</span>
-          <span>Panel Privado de Estadísticas, Donaciones y Registros · EPISI 2026-II</span>
+          <span>Centro de Control · RAEE EPISI 2026-II</span>
         </div>
         <div class="a11y-controls">
           <span style="font-size:0.78rem; color:#cbd5e1; margin-right:0.5rem;" id="adminLoggedLabel">Administrador</span>
+          <button type="button" class="a11y-btn" id="btnOpenPasswordModal">🔐 Contraseña</button>
           <button type="button" class="a11y-btn" id="btnAdminRefresh">🔄 Actualizar</button>
           <button type="button" class="a11y-btn" id="btnAdminLogout">Cerrar sesión</button>
         </div>
@@ -185,16 +295,16 @@
     </div>
 
     <main class="container" style="padding: 2rem 1.25rem 3.5rem;">
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.6rem;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.4rem;">
         <div>
-          <span class="section-badge">Administración · Supabase PostgreSQL</span>
-          <h1 class="section-title" style="margin-bottom:0.2rem;">Resumen de Registros, Donaciones y Permanencia</h1>
+          <span class="section-badge">Administración · Supabase PostgreSQL + Storage</span>
+          <h1 class="section-title" style="margin-bottom:0.2rem;">Gestión de Fichas, Cuentas y Estadísticas</h1>
           <p class="admin-muted" id="adminLastUpdated">Actualizado hace un momento</p>
         </div>
         <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-          <button type="button" class="btn btn-uns" id="btnCsvDonations">📦 Exportar Donaciones (CSV)</button>
-          <button type="button" class="btn btn-secondary" id="btnCsvUsers">📥 Exportar Usuarios (CSV)</button>
-          <button type="button" class="btn btn-primary" id="btnCsvVisits">📊 Exportar Visitas (CSV / SPSS)</button>
+          <button type="button" class="btn btn-uns" id="btnCsvDonations">📦 Exportar Donaciones</button>
+          <button type="button" class="btn btn-secondary" id="btnCsvUsers">📥 Exportar Usuarios</button>
+          <button type="button" class="btn btn-primary" id="btnCsvVisits">📊 Exportar Visitas (SPSS)</button>
         </div>
       </div>
 
@@ -202,7 +312,7 @@
       <div class="stats-grid-4">
         <div class="stat-item">
           <div class="stat-value" id="kpiTotalUsers">0</div>
-          <div class="stat-label">Personas registradas (Gmail)</div>
+          <div class="stat-label">Cuentas registradas (Gmail)</div>
           <span class="stat-source" id="kpiUsersTodayMonth">Hoy: 0 · Este mes: 0</span>
         </div>
         <div class="stat-item stat-info">
@@ -217,160 +327,255 @@
         </div>
         <div class="stat-item stat-alert">
           <div class="stat-value" id="kpiTotalDonations">0</div>
-          <div class="stat-label">Dispositivos registrados para donar</div>
-          <span class="stat-source" id="kpiPeakAndReturn">Hora pico: — · Reingreso: 0 %</span>
+          <div class="stat-label">Fichas de dispositivos en BD</div>
+          <span class="stat-source" id="kpiPeakAndReturn">Con foto: 0 · Hora pico: —</span>
         </div>
       </div>
 
-      <!-- TABLA DE DISPOSITIVOS DONADOS (MÓDULO: DEJAR DISPOSITIVO EN LA UNS) -->
-      <div class="card" style="margin-bottom: 1.5rem; border-top: 4px solid var(--brand-uns);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-          <div>
-            <h2 class="admin-section-title">📦 Dispositivos Registrados para Donar en la UNS (EPISI)</h2>
-            <p class="admin-muted">Todos los equipos enviados desde el módulo «Dejar Dispositivo en la UNS»</p>
+      <!-- PESTAÑAS DE GESTIÓN -->
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab-btn active" data-admin-tab="tab-donaciones">📦 Donaciones y Fichas (<span id="tabCountDonations">0</span>)</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="tab-usuarios">👥 Cuentas de Usuario (<span id="tabCountUsers">0</span>)</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="tab-resumen">📊 Estadísticas Diarias y Mensuales</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="tab-visitas">📋 Registro de Visitas (<span id="tabCountVisits">0</span>)</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="tab-auditoria">🛡️ Auditoría (<span id="tabCountAudit">0</span>)</button>
+      </div>
+
+      <!-- TAB 1: DONACIONES Y FICHAS -->
+      <section class="admin-tab-panel active" id="tab-donaciones">
+        <div class="card" style="border-top: 4px solid var(--brand-uns);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+              <h2 class="admin-section-title">📦 Dispositivos Registrados para Donar en la UNS (EPISI)</h2>
+              <p class="admin-muted">Fotos organizadas en Supabase Storage bajo <code>usuarios/&lt;usuario&gt;/&lt;RAEE-XXX&gt;/</code></p>
+            </div>
+            <span class="badge badge-danger" id="badgeDonationsCount">0 dispositivos</span>
           </div>
-          <span class="badge badge-danger" id="badgeDonationsCount">0 dispositivos</span>
-        </div>
-        <div class="admin-table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Código</th>
-                <th>Foto</th>
-                <th>Donante y Contacto</th>
-                <th>Dispositivo / Marca y Modelo</th>
-                <th>Estado y Entrega</th>
-                <th>Seguimiento</th>
-                <th>Ficha</th>
-              </tr>
-            </thead>
-            <tbody id="tblDonationsList"></tbody>
-          </table>
-        </div>
-      </div>
 
-      <!-- REGISTROS Y VISITAS POR DÍA Y POR MES -->
-      <div class="grid-2" style="margin-bottom: 1.5rem;">
-        <div class="card">
-          <h2 class="admin-section-title">📅 Personas nuevas registradas por día</h2>
-          <p class="admin-muted">Conteo diario de cuentas creadas con Gmail (Hora de Perú)</p>
+          <div class="admin-toolbar">
+            <input type="search" id="searchDonationsInput" class="admin-search" placeholder="Buscar por código (RAEE-001), donante, correo, marca o carpeta..." />
+            <select id="filterDonationStatus" class="status-select" style="max-width:230px; padding:0.5rem 0.65rem;">
+              <option value="">Todos los estados de seguimiento</option>
+              <option value="Pendiente de recepción">Pendiente de recepción</option>
+              <option value="Recibido en EPISI">Recibido en EPISI</option>
+              <option value="En evaluación / Reutilización">En evaluación / Reutilización</option>
+              <option value="Derivado a canal RAEE">Derivado a canal RAEE</option>
+            </select>
+          </div>
+
           <div class="admin-table-wrap">
             <table class="data-table">
-              <thead><tr><th>Fecha (Día)</th><th>Nuevos registros</th></tr></thead>
-              <tbody id="tblRegDay"></tbody>
+              <thead>
+                <tr>
+                  <th>Código y Carpeta</th>
+                  <th>Foto</th>
+                  <th>Donante y Contacto</th>
+                  <th>Dispositivo / Marca y Modelo</th>
+                  <th>Estado y Entrega</th>
+                  <th>Seguimiento</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tblDonationsList"></tbody>
             </table>
           </div>
         </div>
+      </section>
 
+      <!-- TAB 2: GESTIÓN DE CUENTAS DE USUARIO -->
+      <section class="admin-tab-panel" id="tab-usuarios">
         <div class="card">
-          <h2 class="admin-section-title">📆 Personas nuevas registradas por mes</h2>
-          <p class="admin-muted">Conteo mensual acumulado de registros nuevos</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+              <h2 class="admin-section-title">👥 Gestión de Cuentas Registradas (Gmail)</h2>
+              <p class="admin-muted">Suspende, reactiva o elimina cuentas de usuario directamente en Supabase</p>
+            </div>
+            <span class="badge badge-green" id="badgeUsersCount">0 usuarios</span>
+          </div>
+
+          <div class="admin-toolbar">
+            <input type="search" id="searchUsersInput" class="admin-search" placeholder="Buscar por nombre o correo Gmail..." />
+          </div>
+
           <div class="admin-table-wrap">
             <table class="data-table">
-              <thead><tr><th>Mes</th><th>Nuevos registros</th></tr></thead>
-              <tbody id="tblRegMonth"></tbody>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Usuario</th>
+                  <th>Estado</th>
+                  <th>Actividad</th>
+                  <th>Registro / Último acceso</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tblUsersList"></tbody>
             </table>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="grid-2" style="margin-bottom: 1.5rem;">
+      <!-- TAB 3: ESTADÍSTICAS DIARIAS Y MENSUALES -->
+      <section class="admin-tab-panel" id="tab-resumen">
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <div class="card">
+            <h2 class="admin-section-title">📅 Personas nuevas registradas por día</h2>
+            <p class="admin-muted">Conteo diario de cuentas creadas con Gmail (Hora de Perú)</p>
+            <div class="admin-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Fecha (Día)</th><th>Nuevos registros</th></tr></thead>
+                <tbody id="tblRegDay"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="admin-section-title">📆 Personas nuevas registradas por mes</h2>
+            <p class="admin-muted">Conteo mensual acumulado de registros nuevos</p>
+            <div class="admin-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Mes</th><th>Nuevos registros</th></tr></thead>
+                <tbody id="tblRegMonth"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <div class="card">
+            <h2 class="admin-section-title">📈 Ingresos a la página por día</h2>
+            <p class="admin-muted">Cantidad de visitas diarias y tiempo promedio de permanencia</p>
+            <div class="admin-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Fecha (Día)</th><th>Visitas</th><th>Tiempo promedio</th></tr></thead>
+                <tbody id="tblVisDay"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="admin-section-title">📊 Ingresos a la página por mes</h2>
+            <p class="admin-muted">Cantidad de visitas mensuales y tiempo promedio de permanencia</p>
+            <div class="admin-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Mes</th><th>Visitas</th><th>Tiempo promedio</th></tr></thead>
+                <tbody id="tblVisMonth"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="admin-section-title">🕒 Horarios de ingreso</h2>
+            <p class="admin-muted">Distribución por franja horaria (hora local de Perú)</p>
+            <div id="hoursDistribution" style="margin-top:0.85rem; display:grid; gap:0.65rem;"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="admin-section-title">📱 Dispositivos utilizados</h2>
+            <p class="admin-muted">Proporción entre celular, tablet y computadora</p>
+            <div id="devicesDistribution" style="margin-top:0.85rem; display:grid; gap:0.65rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: VISITAS DETALLADAS -->
+      <section class="admin-tab-panel" id="tab-visitas">
         <div class="card">
-          <h2 class="admin-section-title">📈 Ingresos a la página por día</h2>
-          <p class="admin-muted">Cantidad de visitas diarias y tiempo promedio de permanencia</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+              <h2 class="admin-section-title">📋 Registro detallado de visitas (hora exacta y permanencia)</h2>
+              <p class="admin-muted">Filtra ingresos o elimina registros de prueba desde aquí</p>
+            </div>
+            <span class="badge badge-blue" id="badgeVisitsCount">0 visitas</span>
+          </div>
+
+          <div class="admin-toolbar">
+            <input type="search" id="searchVisitsInput" class="admin-search" placeholder="Filtrar por correo Gmail, dispositivo o sección..." />
+          </div>
+
           <div class="admin-table-wrap">
             <table class="data-table">
-              <thead><tr><th>Fecha (Día)</th><th>Visitas</th><th>Tiempo promedio</th></tr></thead>
-              <tbody id="tblVisDay"></tbody>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Usuario (Gmail)</th>
+                  <th>Fecha y hora exacta</th>
+                  <th>Tiempo</th>
+                  <th>Dispositivo</th>
+                  <th>Secciones</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="tblVisitsList"></tbody>
             </table>
           </div>
         </div>
+      </section>
 
+      <!-- TAB 5: AUDITORÍA DEL ADMINISTRADOR -->
+      <section class="admin-tab-panel" id="tab-auditoria">
         <div class="card">
-          <h2 class="admin-section-title">📊 Ingresos a la página por mes</h2>
-          <p class="admin-muted">Cantidad de visitas mensuales y tiempo promedio de permanencia</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+              <h2 class="admin-section-title">🛡️ Historial de Auditoría Administrativa</h2>
+              <p class="admin-muted">Registro automático de eliminaciones, cambios de estado y acciones administrativas</p>
+            </div>
+            <span class="badge badge-blue" id="badgeAuditCount">0 eventos</span>
+          </div>
+
           <div class="admin-table-wrap">
             <table class="data-table">
-              <thead><tr><th>Mes</th><th>Visitas</th><th>Tiempo promedio</th></tr></thead>
-              <tbody id="tblVisMonth"></tbody>
+              <thead>
+                <tr>
+                  <th>Fecha y hora (Perú)</th>
+                  <th>Administrador</th>
+                  <th>Acción</th>
+                  <th>Detalle</th>
+                </tr>
+              </thead>
+              <tbody id="tblAuditList"></tbody>
             </table>
           </div>
         </div>
-      </div>
-
-      <!-- HORARIOS DE INGRESO Y DISPOSITIVOS -->
-      <div class="grid-2" style="margin-bottom: 1.5rem;">
-        <div class="card">
-          <h2 class="admin-section-title">🕒 Horarios de ingreso</h2>
-          <p class="admin-muted">Distribución por franja horaria (hora local de Perú)</p>
-          <div id="hoursDistribution" style="margin-top:0.85rem; display:grid; gap:0.65rem;"></div>
-        </div>
-
-        <div class="card">
-          <h2 class="admin-section-title">📱 Dispositivos utilizados</h2>
-          <p class="admin-muted">Proporción entre celular, tablet y computadora</p>
-          <div id="devicesDistribution" style="margin-top:0.85rem; display:grid; gap:0.65rem;"></div>
-        </div>
-      </div>
-
-      <!-- TABLA DE USUARIOS REGISTRADOS -->
-      <div class="card" style="margin-bottom: 1.5rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-          <div>
-            <h2 class="admin-section-title">👥 Usuarios registrados con Gmail</h2>
-            <p class="admin-muted">Listado de cuentas creadas en la pantalla de inicio</p>
-          </div>
-          <span class="badge badge-green" id="badgeUsersCount">0 usuarios</span>
-        </div>
-        <div class="admin-table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Nombre</th>
-                <th>Correo Gmail</th>
-                <th>Fecha y hora exacta de registro</th>
-                <th>Último acceso</th>
-              </tr>
-            </thead>
-            <tbody id="tblUsersList"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TABLA DETALLADA DE VISITAS Y TIEMPOS DE PERMANENCIA -->
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-          <div>
-            <h2 class="admin-section-title">📋 Registro detallado de visitas (hora exacta y permanencia)</h2>
-            <p class="admin-muted">Cada ingreso con usuario, hora exacta, tiempo navegando y secciones visitadas</p>
-          </div>
-          <span class="badge badge-blue" id="badgeVisitsCount">0 visitas</span>
-        </div>
-        <div class="admin-table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Usuario (Gmail)</th>
-                <th>Fecha y hora exacta de ingreso</th>
-                <th>Tiempo en la página</th>
-                <th>Dispositivo</th>
-                <th>Secciones navegadas</th>
-                <th>Interacciones</th>
-              </tr>
-            </thead>
-            <tbody id="tblVisitsList"></tbody>
-          </table>
-        </div>
-      </div>
+      </section>
     </main>
   </div>
 
-  <!-- MODAL PARA VER E IMPRIMIR FICHA COMPLETA Y FOTO DEL DISPOSITIVO -->
+  <!-- MODAL PARA VER, EDITAR NOTAS E IMPRIMIR FICHA COMPLETA -->
   <div class="ficha-modal-backdrop" id="fichaModal" role="dialog" aria-modal="true" aria-labelledby="fichaModalTitle">
     <div class="ficha-modal-card" id="fichaModalContent"></div>
   </div>
+
+  <!-- MODAL PARA CAMBIAR CONTRASEÑA DE ADMINISTRADOR -->
+  <div class="ficha-modal-backdrop" id="passwordModal" role="dialog" aria-modal="true">
+    <div class="ficha-modal-card" style="max-width:430px;">
+      <h2 style="font-size:1.12rem; font-weight:800; margin-bottom:0.35rem;">🔐 Cambiar Contraseña de Administrador</h2>
+      <p style="font-size:0.84rem; color:#475569; margin-bottom:1rem;">La nueva contraseña se cifra con bcrypt directamente en Supabase.</p>
+      <form id="changePasswordForm">
+        <div class="auth-field">
+          <label for="oldPassInput">Contraseña actual</label>
+          <input type="password" id="oldPassInput" required />
+        </div>
+        <div class="auth-field">
+          <label for="newPassInput">Nueva contraseña (mínimo 8 caracteres)</label>
+          <input type="password" id="newPassInput" minlength="8" required />
+        </div>
+        <div class="auth-field">
+          <label for="confirmPassInput">Confirmar nueva contraseña</label>
+          <input type="password" id="confirmPassInput" minlength="8" required />
+        </div>
+        <div class="auth-feedback" id="changePassFeedback" role="alert"></div>
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1rem;">
+          <button type="button" class="btn btn-secondary" id="btnClosePasswordModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveNewPassword">Guardar contraseña</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="adminToast"></div>
 
   <script>
     const SUPABASE_URL = "https://yvgksayfgvidmaiswzhi.supabase.co";
@@ -378,6 +583,22 @@
 
     let adminCreds = null;
     let lastReportData = null;
+
+    const STATUS_OPTIONS = [
+      "Pendiente de recepción",
+      "Recibido en EPISI",
+      "En evaluación / Reutilización",
+      "Derivado a canal RAEE"
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById("adminToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
 
     function escapeHtml(value) {
       return String(value ?? "")
@@ -426,6 +647,31 @@
       return { day: `${y}-${m}-${d}`, month: `${y}-${m}` };
     }
 
+    async function callAdminRpc(rpcName, payload) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${rpcName}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify(payload || {})
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function refreshReport(silent = false) {
+      if (!adminCreds) return;
+      const res = await callAdminRpc("admin_obtener_reporte", {
+        p_usuario: adminCreds.user,
+        p_password: adminCreds.pass
+      });
+      if (res && res.ok) {
+        renderDashboard(res);
+        if (!silent) showToast("Datos actualizados desde Supabase.");
+      }
+    }
+
     function renderBars(containerId, mapObj, total) {
       const el = document.getElementById(containerId);
       if (!el) return;
@@ -440,7 +686,7 @@
           return `
             <div>
               <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600;">
-                <span>${label}</span>
+                <span>${escapeHtml(label)}</span>
                 <span>${count} (${pct} %)</span>
               </div>
               <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
@@ -450,17 +696,283 @@
         .join("");
     }
 
-    async function fetchAdminReport(usuario, password) {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/admin_obtener_reporte`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: SUPABASE_PUBLISHABLE_KEY
-        },
-        body: JSON.stringify({ p_usuario: usuario, p_password: password })
+    function renderDonationsTable() {
+      const all = (lastReportData && lastReportData.donaciones) || [];
+      const q = (document.getElementById("searchDonationsInput")?.value || "").trim().toLowerCase();
+      const statusFilter = document.getElementById("filterDonationStatus")?.value || "";
+
+      const filtered = all.filter((d) => {
+        if (statusFilter && (d.estado_recepcion || "Pendiente de recepción") !== statusFilter) return false;
+        if (!q) return true;
+        const hay = `${d.codigo_raee} ${d.donante_nombre} ${d.donante_email || ""} ${d.donante_telefono} ${d.categoria_dispositivo} ${d.marca_modelo} ${d.carpeta_storage || ""}`.toLowerCase();
+        return hay.includes(q);
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();
+
+      document.getElementById("badgeDonationsCount").textContent = `${filtered.length} de ${all.length} dispositivos`;
+      document.getElementById("tblDonationsList").innerHTML = filtered.length
+        ? filtered
+            .map((d) => {
+              const currentStatus = d.estado_recepcion || "Pendiente de recepción";
+              const optsHtml = STATUS_OPTIONS.map(
+                (st) => `<option value="${escapeHtml(st)}" ${st === currentStatus ? "selected" : ""}>${escapeHtml(st)}</option>`
+              ).join("");
+              const photoHtml = d.foto_url
+                ? `<img src="${escapeHtml(d.foto_url)}" alt="Foto ${escapeHtml(d.codigo_raee)}" class="admin-thumb" data-open-ficha="${escapeHtml(d.id)}" title="Clic para ver foto y ficha" />`
+                : `<span class="admin-muted">Sin foto</span>`;
+              const folderLabel = d.carpeta_storage || `usuarios/${d.carpeta_usuario || "usuario"}/${d.codigo_raee}`;
+
+              return `
+                <tr>
+                  <td>
+                    <span class="badge badge-danger">${escapeHtml(d.codigo_raee)}</span><br />
+                    <span class="folder-pill" title="Subcarpeta en Supabase Storage">📁 ${escapeHtml(folderLabel)}</span><br />
+                    <small class="admin-muted">${formatExactDate(d.fecha_registro)}</small>
+                  </td>
+                  <td>${photoHtml}</td>
+                  <td>
+                    <strong>${escapeHtml(d.donante_nombre)}</strong><br />
+                    <small>Tel.: ${escapeHtml(d.donante_telefono)}${d.donante_email ? ` · ${escapeHtml(d.donante_email)}` : ""}</small><br />
+                    <small class="admin-muted">Línea UNS: <strong>${escapeHtml(d.numero_coordinacion)}</strong></small>
+                  </td>
+                  <td>
+                    <strong>${escapeHtml(d.categoria_dispositivo)}</strong><br />
+                    <small>${escapeHtml(d.marca_modelo)}</small><br />
+                    <small class="admin-muted">${escapeHtml(d.observaciones)}</small>
+                  </td>
+                  <td>
+                    <small>${escapeHtml(d.estado_dispositivo)}</small><br />
+                    <strong>${escapeHtml(d.fecha_entrega)}</strong><br />
+                    <small>${escapeHtml(d.turno_entrega)}</small>
+                  </td>
+                  <td>
+                    <select class="status-select" data-donation-status-id="${escapeHtml(d.id)}">${optsHtml}</select>
+                  </td>
+                  <td>
+                    <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                      <button type="button" class="btn-mini" data-open-ficha="${escapeHtml(d.id)}">📄 Ficha</button>
+                      <button type="button" class="btn-mini btn-mini-danger" data-delete-donation="${escapeHtml(d.id)}" data-delete-code="${escapeHtml(d.codigo_raee)}" title="Eliminar ficha y foto">🗑️</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("")
+        : `<tr><td colspan="7">No se encontraron fichas con ese filtro.</td></tr>`;
+
+      document.querySelectorAll("[data-open-ficha]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const id = el.getAttribute("data-open-ficha");
+          const item = all.find((x) => x.id === id);
+          if (item) openFichaModal(item);
+        });
+      });
+
+      document.querySelectorAll("[data-donation-status-id]").forEach((sel) => {
+        sel.addEventListener("change", async () => {
+          const id = sel.getAttribute("data-donation-status-id");
+          const newStatus = sel.value;
+          sel.disabled = true;
+          try {
+            const res = await callAdminRpc("admin_actualizar_donacion", {
+              p_usuario: adminCreds.user,
+              p_password: adminCreds.pass,
+              p_donacion_id: id,
+              p_estado_recepcion: newStatus
+            });
+            if (res && res.ok) {
+              showToast(`Estado actualizado a "${newStatus}".`);
+              await refreshReport(true);
+            } else {
+              alert((res && res.error) || "No se pudo actualizar.");
+            }
+          } catch (_) {
+            alert("Error de conexión con Supabase.");
+          } finally {
+            sel.disabled = false;
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-delete-donation]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-delete-donation");
+          const code = btn.getAttribute("data-delete-code");
+          if (!confirm(`¿Seguro que deseas eliminar permanentemente la ficha ${code} y su foto de Supabase?`)) return;
+          btn.disabled = true;
+          try {
+            const res = await callAdminRpc("admin_eliminar_donacion", {
+              p_usuario: adminCreds.user,
+              p_password: adminCreds.pass,
+              p_donacion_id: id
+            });
+            if (res && res.ok) {
+              showToast(`Ficha ${code} eliminada de Supabase.`);
+              await refreshReport(true);
+            } else {
+              alert((res && res.error) || "No se pudo eliminar la ficha.");
+            }
+          } catch (_) {
+            alert("Error al eliminar en Supabase.");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
+    function renderUsersTable() {
+      const all = (lastReportData && lastReportData.usuarios) || [];
+      const q = (document.getElementById("searchUsersInput")?.value || "").trim().toLowerCase();
+      const filtered = all.filter((u) => !q || `${u.nombre} ${u.email}`.toLowerCase().includes(q));
+
+      document.getElementById("badgeUsersCount").textContent = `${filtered.length} de ${all.length} usuarios`;
+      document.getElementById("tblUsersList").innerHTML = filtered.length
+        ? filtered
+            .map((u, i) => {
+              const isActive = u.activo !== false;
+              return `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>
+                    <strong>${escapeHtml(u.nombre)}</strong><br />
+                    <small>${escapeHtml(u.email)}</small>
+                  </td>
+                  <td>
+                    <span class="badge ${isActive ? "badge-green" : "badge-danger"}">
+                      ${isActive ? "Activa" : "Suspendida"}
+                    </span>
+                  </td>
+                  <td>
+                    <small><strong>${u.total_visitas || 0}</strong> visitas · <strong>${u.total_donaciones || 0}</strong> fichas</small>
+                  </td>
+                  <td>
+                    <small>Reg.: ${formatExactDate(u.fecha_registro)}</small><br />
+                    <small class="admin-muted">Últ.: ${formatExactDate(u.ultimo_acceso)}</small>
+                  </td>
+                  <td>
+                    <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                      <button type="button" class="btn-mini ${isActive ? "btn-mini-warn" : ""}" data-toggle-user="${escapeHtml(u.id)}" data-next-active="${isActive ? "false" : "true"}">
+                        ${isActive ? "⏸️ Suspender" : "▶️ Activar"}
+                      </button>
+                      <button type="button" class="btn-mini btn-mini-danger" data-delete-user="${escapeHtml(u.id)}" data-delete-email="${escapeHtml(u.email)}">
+                        🗑️ Eliminar
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("")
+        : `<tr><td colspan="6">No se encontraron cuentas de usuario.</td></tr>`;
+
+      document.querySelectorAll("[data-toggle-user]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-toggle-user");
+          const nextActive = btn.getAttribute("data-next-active") === "true";
+          btn.disabled = true;
+          try {
+            const res = await callAdminRpc("admin_cambiar_estado_usuario", {
+              p_usuario: adminCreds.user,
+              p_password: adminCreds.pass,
+              p_usuario_id: id,
+              p_activo: nextActive
+            });
+            if (res && res.ok) {
+              showToast(nextActive ? "Cuenta reactivada." : "Cuenta suspendida.");
+              await refreshReport(true);
+            } else {
+              alert((res && res.error) || "No se pudo cambiar el estado.");
+            }
+          } catch (_) {
+            alert("Error de conexión con Supabase.");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-delete-user]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-delete-user");
+          const email = btn.getAttribute("data-delete-email");
+          if (!confirm(`¿Seguro que deseas ELIMINAR la cuenta "${email}" de Supabase? Esta acción no se puede deshacer.`)) return;
+          const deleteVisits = confirm(`¿También deseas eliminar el historial de visitas de "${email}"?\n\nAceptar = Borrar cuenta y sus visitas\nCancelar = Borrar solo la cuenta (conservar estadísticas)`);
+          btn.disabled = true;
+          try {
+            const res = await callAdminRpc("admin_eliminar_usuario", {
+              p_usuario: adminCreds.user,
+              p_password: adminCreds.pass,
+              p_usuario_id: id,
+              p_eliminar_visitas: deleteVisits
+            });
+            if (res && res.ok) {
+              showToast(`Cuenta ${email} eliminada.`);
+              await refreshReport(true);
+            } else {
+              alert((res && res.error) || "No se pudo eliminar la cuenta.");
+            }
+          } catch (_) {
+            alert("Error al eliminar en Supabase.");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
+    function renderVisitsTable() {
+      const all = (lastReportData && lastReportData.visitas) || [];
+      const q = (document.getElementById("searchVisitsInput")?.value || "").trim().toLowerCase();
+      const filtered = all.filter((v) => {
+        if (!q) return true;
+        const secs = Array.isArray(v.secciones_visitadas) ? v.secciones_visitadas.join(" ") : "";
+        return `${v.usuario_email || "anonimo"} ${v.dispositivo || ""} ${secs}`.toLowerCase().includes(q);
+      });
+
+      document.getElementById("badgeVisitsCount").textContent = `${filtered.length} de ${all.length} visitas`;
+      document.getElementById("tblVisitsList").innerHTML = filtered.length
+        ? filtered
+            .map((v, i) => {
+              const secs = Array.isArray(v.secciones_visitadas) ? v.secciones_visitadas.join(", ") : "";
+              return `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>${v.usuario_email ? escapeHtml(v.usuario_email) : "<span class='admin-muted'>Anónimo</span>"}</td>
+                  <td><strong>${formatExactDate(v.fecha_ingreso)}</strong></td>
+                  <td><strong>${formatDuration(v.segundos_permanencia)}</strong> <small>(${v.segundos_permanencia} s)</small></td>
+                  <td>${escapeHtml(v.dispositivo)}</td>
+                  <td style="max-width:220px;"><small>${escapeHtml(secs)}</small></td>
+                  <td>
+                    <button type="button" class="btn-mini btn-mini-danger" data-delete-visit="${escapeHtml(v.session_id)}" title="Eliminar visita">🗑️</button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("")
+        : `<tr><td colspan="7">No se encontraron visitas registradas.</td></tr>`;
+
+      document.querySelectorAll("[data-delete-visit]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const sid = btn.getAttribute("data-delete-visit");
+          if (!confirm("¿Eliminar este registro de visita de Supabase?")) return;
+          btn.disabled = true;
+          try {
+            const res = await callAdminRpc("admin_eliminar_visita", {
+              p_usuario: adminCreds.user,
+              p_password: adminCreds.pass,
+              p_session_id: sid
+            });
+            if (res && res.ok) {
+              showToast("Visita eliminada.");
+              await refreshReport(true);
+            }
+          } catch (_) {
+            alert("Error al eliminar la visita.");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
     }
 
     function renderDashboard(data) {
@@ -468,6 +980,7 @@
       const usuarios = data.usuarios || [];
       const visitas = data.visitas || [];
       const donaciones = data.donaciones || [];
+      const auditoria = data.auditoria || [];
       const regDia = data.registros_por_dia || [];
       const regMes = data.registros_por_mes || [];
       const visDia = data.visitas_por_dia || [];
@@ -481,8 +994,7 @@
 
       const totalSec = visitas.reduce((a, v) => a + (Number(v.segundos_permanencia) || 0), 0);
       const avgSec = visitas.length > 0 ? Math.round(totalSec / visitas.length) : 0;
-      const retCount = visitas.filter((v) => v.es_reingreso).length;
-      const retPct = visitas.length > 0 ? Math.round((retCount / visitas.length) * 100) : 0;
+      const photosCount = donaciones.filter((d) => Boolean(d.foto_url)).length;
 
       const slots = {
         "Madrugada (00:00 - 05:59)": 0,
@@ -523,106 +1035,16 @@
       document.getElementById("kpiAvgStay").textContent = formatDuration(avgSec);
       document.getElementById("kpiAvgStaySec").textContent = `${avgSec} segundos promedio`;
       document.getElementById("kpiTotalDonations").textContent = String(donaciones.length);
-      document.getElementById("kpiPeakAndReturn").textContent = `Hora pico: ${peakLabel} · Reingreso: ${retPct} %`;
+      document.getElementById("kpiPeakAndReturn").textContent = `Con foto: ${photosCount} · Hora pico: ${peakLabel}`;
 
-      document.getElementById("badgeDonationsCount").textContent = `${donaciones.length} dispositivos`;
-      const statusOptions = [
-        "Pendiente de recepción",
-        "Recibido en EPISI",
-        "En evaluación / Reutilización",
-        "Derivado a canal RAEE"
-      ];
-      document.getElementById("tblDonationsList").innerHTML = donaciones.length
-        ? donaciones
-            .map(
-              (d) => {
-                const currentStatus = d.estado_recepcion || "Pendiente de recepción";
-                const optsHtml = statusOptions
-                  .map(
-                    (st) =>
-                      `<option value="${escapeHtml(st)}" ${st === currentStatus ? "selected" : ""}>${escapeHtml(st)}</option>`
-                  )
-                  .join("");
-                const photoHtml = d.foto_url
-                  ? `<img src="${escapeHtml(d.foto_url)}" alt="Foto ${escapeHtml(d.codigo_raee)}" class="admin-thumb" data-open-ficha="${escapeHtml(d.id)}" title="Clic para ampliar foto y ver ficha" />`
-                  : `<span class="admin-muted">Sin foto</span>`;
-                return `
-              <tr>
-                <td>
-                  <span class="badge badge-danger">${escapeHtml(d.codigo_raee)}</span><br />
-                  <small class="admin-muted">${formatExactDate(d.fecha_registro)}</small>
-                </td>
-                <td>${photoHtml}</td>
-                <td>
-                  <strong>${escapeHtml(d.donante_nombre)}</strong><br />
-                  <small>Tel.: ${escapeHtml(d.donante_telefono)}${d.donante_email ? ` · ${escapeHtml(d.donante_email)}` : ""}</small><br />
-                  <small class="admin-muted">Línea UNS: <strong>${escapeHtml(d.numero_coordinacion)}</strong></small>
-                </td>
-                <td>
-                  <strong>${escapeHtml(d.categoria_dispositivo)}</strong><br />
-                  <small>${escapeHtml(d.marca_modelo)}</small><br />
-                  <small class="admin-muted">${escapeHtml(d.observaciones)}</small>
-                </td>
-                <td>
-                  <small>${escapeHtml(d.estado_dispositivo)}</small><br />
-                  <strong>${escapeHtml(d.fecha_entrega)}</strong><br />
-                  <small>${escapeHtml(d.turno_entrega)}</small>
-                </td>
-                <td>
-                  <select class="status-select" data-donation-status-id="${escapeHtml(d.id)}" aria-label="Estado de recepción de ${escapeHtml(d.codigo_raee)}">
-                    ${optsHtml}
-                  </select>
-                </td>
-                <td>
-                  <button type="button" class="btn btn-secondary" style="font-size:0.78rem; padding:0.42rem 0.7rem;" data-open-ficha="${escapeHtml(d.id)}">📄 Ver Ficha</button>
-                </td>
-              </tr>
-            `;
-              }
-            )
-            .join("")
-        : `<tr><td colspan="7">Todavía no hay dispositivos donados registrados en la base de datos.</td></tr>`;
+      document.getElementById("tabCountDonations").textContent = String(donaciones.length);
+      document.getElementById("tabCountUsers").textContent = String(usuarios.length);
+      document.getElementById("tabCountVisits").textContent = String(visitas.length);
+      document.getElementById("tabCountAudit").textContent = String(auditoria.length);
 
-      document.querySelectorAll("[data-open-ficha]").forEach((el) => {
-        el.addEventListener("click", () => {
-          const id = el.getAttribute("data-open-ficha");
-          const item = (lastReportData?.donaciones || []).find((x) => x.id === id);
-          if (item) openFichaModal(item);
-        });
-      });
-
-      document.querySelectorAll("[data-donation-status-id]").forEach((sel) => {
-        sel.addEventListener("change", async () => {
-          const id = sel.getAttribute("data-donation-status-id");
-          const newStatus = sel.value;
-          if (!adminCreds || !id) return;
-          sel.disabled = true;
-          try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/admin_actualizar_estado_donacion`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                apikey: SUPABASE_PUBLISHABLE_KEY
-              },
-              body: JSON.stringify({
-                p_usuario: adminCreds.user,
-                p_password: adminCreds.pass,
-                p_donacion_id: id,
-                p_estado_recepcion: newStatus
-              })
-            });
-            const data = await res.json();
-            if (data && data.ok && lastReportData && Array.isArray(lastReportData.donaciones)) {
-              const target = lastReportData.donaciones.find((x) => x.id === id);
-              if (target) target.estado_recepcion = newStatus;
-            }
-          } catch (_) {
-            alert("No se pudo actualizar el estado en Supabase.");
-          } finally {
-            sel.disabled = false;
-          }
-        });
-      });
+      renderDonationsTable();
+      renderUsersTable();
+      renderVisitsTable();
 
       document.getElementById("tblRegDay").innerHTML = regDia.length
         ? regDia.map((r) => `<tr><td>${r.dia}</td><td><strong>${r.total}</strong></td></tr>`).join("")
@@ -643,44 +1065,41 @@
       renderBars("hoursDistribution", slots, visitas.length);
       renderBars("devicesDistribution", devices, visitas.length);
 
-      document.getElementById("badgeUsersCount").textContent = `${usuarios.length} usuarios`;
-      document.getElementById("tblUsersList").innerHTML = usuarios.length
-        ? usuarios
+      document.getElementById("badgeAuditCount").textContent = `${auditoria.length} eventos`;
+      document.getElementById("tblAuditList").innerHTML = auditoria.length
+        ? auditoria
             .map(
-              (u, i) => `
+              (a) => `
               <tr>
-                <td>${i + 1}</td>
-                <td><strong>${u.nombre}</strong></td>
-                <td>${u.email}</td>
-                <td>${formatExactDate(u.fecha_registro)}</td>
-                <td>${formatExactDate(u.ultimo_acceso)}</td>
+                <td>${formatExactDate(a.fecha)}</td>
+                <td><strong>${escapeHtml(a.admin_usuario)}</strong></td>
+                <td><span class="badge badge-blue">${escapeHtml(a.accion)}</span></td>
+                <td>${escapeHtml(a.detalle)}</td>
               </tr>
             `
             )
             .join("")
-        : `<tr><td colspan="5">Todavía no hay usuarios registrados.</td></tr>`;
-
-      document.getElementById("badgeVisitsCount").textContent = `${visitas.length} visitas`;
-      document.getElementById("tblVisitsList").innerHTML = visitas.length
-        ? visitas
-            .map((v, i) => {
-              const secs = Array.isArray(v.secciones_visitadas) ? v.secciones_visitadas.join(", ") : "";
-              return `
-                <tr>
-                  <td>${i + 1}</td>
-                  <td>${v.usuario_email || "<span class='admin-muted'>Anónimo</span>"}</td>
-                  <td><strong>${formatExactDate(v.fecha_ingreso)}</strong></td>
-                  <td><strong>${formatDuration(v.segundos_permanencia)}</strong> <small>(${v.segundos_permanencia} s)</small></td>
-                  <td>${v.dispositivo}</td>
-                  <td>${secs}</td>
-                  <td>${v.interacciones}</td>
-                </tr>
-              `;
-            })
-            .join("")
-        : `<tr><td colspan="7">Todavía no hay visitas registradas.</td></tr>`;
+        : `<tr><td colspan="4">Todavía no hay acciones registradas en auditoría.</td></tr>`;
     }
 
+    /* TABS */
+    document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-admin-tab");
+        document.querySelectorAll("[data-admin-tab]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".admin-tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(target)?.classList.add("active");
+      });
+    });
+
+    /* FILTROS EN TIEMPO REAL */
+    document.getElementById("searchDonationsInput")?.addEventListener("input", renderDonationsTable);
+    document.getElementById("filterDonationStatus")?.addEventListener("change", renderDonationsTable);
+    document.getElementById("searchUsersInput")?.addEventListener("input", renderUsersTable);
+    document.getElementById("searchVisitsInput")?.addEventListener("input", renderVisitsTable);
+
+    /* MODAL FICHA COMPLETA */
     const fichaModal = document.getElementById("fichaModal");
     const fichaModalContent = document.getElementById("fichaModalContent");
 
@@ -693,6 +1112,11 @@
       if (!fichaModal || !fichaModalContent) return;
       const ficha = d.ficha_completa || {};
       const foto = d.foto_url || ficha.foto_url || "";
+      const folderLabel = d.carpeta_storage || `usuarios/${d.carpeta_usuario || "usuario"}/${d.codigo_raee}`;
+      const currentStatus = d.estado_recepcion || "Pendiente de recepción";
+      const optsHtml = STATUS_OPTIONS.map(
+        (st) => `<option value="${escapeHtml(st)}" ${st === currentStatus ? "selected" : ""}>${escapeHtml(st)}</option>`
+      ).join("");
       const waMsg = `Hola ${d.donante_nombre}, te escribimos del proyecto RAEE EPISI - UNS respecto a tu ficha ${d.codigo_raee} (${d.categoria_dispositivo}: ${d.marca_modelo}).`;
       const waPhone = String(d.donante_telefono || "").replace(/\D/g, "");
       const waHref = waPhone ? `https://wa.me/51${waPhone}?text=${encodeURIComponent(waMsg)}` : "";
@@ -706,14 +1130,14 @@
               <h2 id="fichaModalTitle" style="font-size:1.05rem; font-weight:800; color:#0f172a; margin:0;">
                 FICHA Y CONSTANCIA DE DISPOSITIVO · EPISI - UNS
               </h2>
-              <p style="font-size:0.8rem; color:#475569; margin:0.15rem 0 0;">
-                Proyecto de Gestión de RAEE y Reutilización · Almacenado en Supabase
+              <p style="font-size:0.78rem; color:#475569; margin:0.15rem 0 0;">
+                Carpeta Storage: <code>${escapeHtml(folderLabel)}</code>
               </p>
             </div>
           </div>
           <div style="text-align:right;">
             <span class="badge badge-danger" style="font-size:0.9rem; padding:0.35rem 0.75rem;">${escapeHtml(d.codigo_raee)}</span>
-            <div style="font-size:0.75rem; color:#475569; margin-top:0.3rem;">${escapeHtml(d.estado_recepcion || "Pendiente de recepción")}</div>
+            <div style="font-size:0.75rem; color:#475569; margin-top:0.3rem;">${escapeHtml(currentStatus)}</div>
           </div>
         </div>
 
@@ -741,11 +1165,29 @@
           ${
             foto
               ? `<img src="${escapeHtml(foto)}" alt="Fotografía de ${escapeHtml(d.codigo_raee)}" class="ficha-photo-preview" />
-                 <div class="no-print" style="margin-top:0.45rem; text-align:right;">
-                   <a href="${escapeHtml(foto)}" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; color:#1d4ed8; font-weight:600;">🔗 Abrir imagen en tamaño completo</a>
+                 <div class="no-print" style="margin-top:0.45rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                   <small style="color:#64748b;">Ruta: <code>${escapeHtml(d.foto_path || folderLabel)}</code></small>
+                   <a href="${escapeHtml(foto)}" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; color:#1d4ed8; font-weight:600;">🔗 Abrir imagen original</a>
                  </div>`
               : `<div style="padding:1.25rem; text-align:center; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; color:#64748b; font-size:0.86rem;">El donante no adjuntó fotografía para este dispositivo.</div>`
           }
+        </div>
+
+        <div class="no-print" style="margin-top:1.15rem; background:#f8fafc; padding:1rem; border-radius:10px; border:1px solid #e2e8f0;">
+          <h3 style="font-size:0.86rem; text-transform:uppercase; letter-spacing:0.04em; color:#0f172a; margin-bottom:0.55rem;">🛠️ Gestión Interna del Administrador</h3>
+          <div class="grid-2" style="gap:0.75rem; align-items:start;">
+            <div>
+              <label for="modalStatusSelect" style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.25rem;">Estado de recepción:</label>
+              <select id="modalStatusSelect" class="status-select" style="width:100%; max-width:none; padding:0.48rem;">${optsHtml}</select>
+            </div>
+            <div>
+              <label for="modalAdminNotes" style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.25rem;">Notas internas (evaluación, destino, responsable):</label>
+              <textarea id="modalAdminNotes" rows="2" style="width:100%; padding:0.48rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.84rem;">${escapeHtml(d.notas_admin || "")}</textarea>
+            </div>
+          </div>
+          <div style="margin-top:0.65rem; text-align:right;">
+            <button type="button" class="btn btn-primary" style="font-size:0.82rem; padding:0.48rem 0.9rem;" id="btnSaveFichaMeta">💾 Guardar seguimiento y notas</button>
+          </div>
         </div>
 
         <p style="margin-top:1rem; font-size:0.78rem; color:#475569; border-top:1px solid #e2e8f0; padding-top:0.75rem;">
@@ -754,8 +1196,9 @@
 
         <div class="no-print" style="margin-top:1.15rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" id="btnPrintFichaModal">🖨️ Imprimir / Guardar PDF</button>
-            ${waHref ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">💬 Contactar al Donante</a>` : ""}
+            <button type="button" class="btn btn-primary" id="btnPrintFichaModal">🖨️ Imprimir / PDF</button>
+            ${waHref ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">💬 WhatsApp</a>` : ""}
+            <button type="button" class="btn-mini btn-mini-danger" style="padding:0.5rem 0.8rem;" id="btnDeleteFichaModal">🗑️ Eliminar ficha</button>
           </div>
           <button type="button" class="btn btn-secondary" id="btnCloseFichaModal">Cerrar</button>
         </div>
@@ -769,15 +1212,163 @@
         window.print();
         setTimeout(() => document.body.classList.remove("printing-ficha"), 400);
       });
+
+      document.getElementById("btnSaveFichaMeta")?.addEventListener("click", async (ev) => {
+        const btn = ev.currentTarget;
+        const newStatus = document.getElementById("modalStatusSelect")?.value || currentStatus;
+        const newNotes = document.getElementById("modalAdminNotes")?.value || "";
+        btn.disabled = true;
+        try {
+          const res = await callAdminRpc("admin_actualizar_donacion", {
+            p_usuario: adminCreds.user,
+            p_password: adminCreds.pass,
+            p_donacion_id: d.id,
+            p_estado_recepcion: newStatus,
+            p_notas_admin: newNotes
+          });
+          if (res && res.ok) {
+            showToast(`Ficha ${d.codigo_raee} actualizada.`);
+            await refreshReport(true);
+            closeFichaModal();
+          } else {
+            alert((res && res.error) || "No se pudo guardar.");
+          }
+        } catch (_) {
+          alert("Error de conexión con Supabase.");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById("btnDeleteFichaModal")?.addEventListener("click", async () => {
+        if (!confirm(`¿Eliminar permanentemente la ficha ${d.codigo_raee} y su foto de Supabase?`)) return;
+        try {
+          const res = await callAdminRpc("admin_eliminar_donacion", {
+            p_usuario: adminCreds.user,
+            p_password: adminCreds.pass,
+            p_donacion_id: d.id
+          });
+          if (res && res.ok) {
+            closeFichaModal();
+            showToast(`Ficha ${d.codigo_raee} eliminada.`);
+            await refreshReport(true);
+          }
+        } catch (_) {
+          alert("Error al eliminar.");
+        }
+      });
     }
 
     fichaModal?.addEventListener("click", (e) => {
       if (e.target === fichaModal) closeFichaModal();
     });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && fichaModal?.classList.contains("open")) closeFichaModal();
+
+    /* MODAL CAMBIAR CONTRASEÑA ADMIN */
+    const passwordModal = document.getElementById("passwordModal");
+    document.getElementById("btnOpenPasswordModal")?.addEventListener("click", () => {
+      document.getElementById("changePasswordForm")?.reset();
+      const fb = document.getElementById("changePassFeedback");
+      if (fb) fb.textContent = "";
+      passwordModal?.classList.add("open");
+    });
+    document.getElementById("btnClosePasswordModal")?.addEventListener("click", () => {
+      passwordModal?.classList.remove("open");
+    });
+    passwordModal?.addEventListener("click", (e) => {
+      if (e.target === passwordModal) passwordModal.classList.remove("open");
     });
 
+    document.getElementById("changePasswordForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const oldPass = document.getElementById("oldPassInput").value;
+      const newPass = document.getElementById("newPassInput").value;
+      const confirmPass = document.getElementById("confirmPassInput").value;
+      const fb = document.getElementById("changePassFeedback");
+      const btn = document.getElementById("btnSaveNewPassword");
+
+      if (newPass !== confirmPass) {
+        fb.textContent = "Las contraseñas nuevas no coinciden.";
+        fb.className = "auth-feedback error";
+        return;
+      }
+
+      btn.disabled = true;
+      fb.textContent = "Actualizando contraseña...";
+      fb.className = "auth-feedback";
+
+      try {
+        const res = await callAdminRpc("admin_cambiar_password", {
+          p_usuario: adminCreds.user,
+          p_password_actual: oldPass,
+          p_password_nueva: newPass
+        });
+        if (!res || !res.ok) {
+          fb.textContent = (res && res.error) || "No se pudo cambiar la contraseña.";
+          fb.className = "auth-feedback error";
+          return;
+        }
+        adminCreds.pass = newPass;
+        passwordModal?.classList.remove("open");
+        showToast("Contraseña de administrador actualizada.");
+        await refreshReport(true);
+      } catch (_) {
+        fb.textContent = "Error al conectar con Supabase.";
+        fb.className = "auth-feedback error";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (fichaModal?.classList.contains("open")) closeFichaModal();
+        if (passwordModal?.classList.contains("open")) passwordModal.classList.remove("open");
+      }
+    });
+
+    /* LOGIN / LOGOUT / REFRESH */
+    document.getElementById("adminLoginForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const user = document.getElementById("adminUserInput").value.trim();
+      const pass = document.getElementById("adminPassInput").value;
+      const btn = document.getElementById("adminLoginBtn");
+      const fb = document.getElementById("adminLoginFeedback");
+
+      btn.disabled = true;
+      fb.textContent = "Verificando credenciales...";
+      fb.className = "auth-feedback";
+
+      try {
+        const res = await callAdminRpc("admin_obtener_reporte", { p_usuario: user, p_password: pass });
+        if (!res || !res.ok) {
+          fb.textContent = (res && res.error) || "Credenciales inválidas.";
+          fb.className = "auth-feedback error";
+          btn.disabled = false;
+          return;
+        }
+        adminCreds = { user, pass };
+        document.getElementById("adminLoginScreen").classList.add("app-hidden");
+        document.getElementById("adminDashboard").classList.remove("app-hidden");
+        renderDashboard(res);
+      } catch (_) {
+        fb.textContent = "Error al conectar con Supabase.";
+        fb.className = "auth-feedback error";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btnAdminRefresh")?.addEventListener("click", () => refreshReport(false));
+
+    document.getElementById("btnAdminLogout")?.addEventListener("click", () => {
+      adminCreds = null;
+      lastReportData = null;
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminDashboard").classList.add("app-hidden");
+      document.getElementById("adminLoginScreen").classList.remove("app-hidden");
+    });
+
+    /* EXPORTACIÓN CSV */
     function downloadCsv(filename, headers, rows) {
       const content = "\uFEFF" + [headers.join(";"), ...rows.map((r) => r.join(";"))].join("\r\n");
       const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
@@ -791,61 +1382,16 @@
       URL.revokeObjectURL(url);
     }
 
-    document.getElementById("adminLoginForm")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const user = document.getElementById("adminUserInput").value.trim();
-      const pass = document.getElementById("adminPassInput").value;
-      const btn = document.getElementById("adminLoginBtn");
-      const fb = document.getElementById("adminLoginFeedback");
-
-      btn.disabled = true;
-      fb.textContent = "Verificando credenciales...";
-      fb.className = "auth-feedback";
-
-      try {
-        const res = await fetchAdminReport(user, pass);
-        if (!res || !res.ok) {
-          fb.textContent = (res && res.error) || "Credenciales inválidas.";
-          fb.className = "auth-feedback error";
-          btn.disabled = false;
-          return;
-        }
-        adminCreds = { user, pass };
-        document.getElementById("adminLoginScreen").classList.add("app-hidden");
-        document.getElementById("adminDashboard").classList.remove("app-hidden");
-        renderDashboard(res);
-      } catch (err) {
-        fb.textContent = "Error al conectar con Supabase.";
-        fb.className = "auth-feedback error";
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    document.getElementById("btnAdminRefresh")?.addEventListener("click", async () => {
-      if (!adminCreds) return;
-      try {
-        const res = await fetchAdminReport(adminCreds.user, adminCreds.pass);
-        if (res && res.ok) renderDashboard(res);
-      } catch (_) {}
-    });
-
-    document.getElementById("btnAdminLogout")?.addEventListener("click", () => {
-      adminCreds = null;
-      lastReportData = null;
-      document.getElementById("adminPassInput").value = "";
-      document.getElementById("adminDashboard").classList.add("app-hidden");
-      document.getElementById("adminLoginScreen").classList.remove("app-hidden");
-    });
-
     document.getElementById("btnCsvDonations")?.addEventListener("click", () => {
       if (!lastReportData || !(lastReportData.donaciones || []).length) return;
       downloadCsv(
         "Donaciones_Dispositivos_EPISI_UNS.csv",
-        ["CODIGO_RAEE", "ESTADO_RECEPCION", "DONANTE", "TELEFONO", "EMAIL_GMAIL", "LINEA_COORDINACION", "CATEGORIA", "MARCA_MODELO", "ESTADO", "FECHA_ENTREGA", "TURNO", "OBSERVACIONES", "FOTO_URL", "FECHA_REGISTRO_PERU"],
+        ["CODIGO_RAEE", "CARPETA_STORAGE", "ESTADO_RECEPCION", "NOTAS_ADMIN", "DONANTE", "TELEFONO", "EMAIL_GMAIL", "LINEA_COORDINACION", "CATEGORIA", "MARCA_MODELO", "ESTADO", "FECHA_ENTREGA", "TURNO", "OBSERVACIONES", "FOTO_URL", "FECHA_REGISTRO_PERU"],
         lastReportData.donaciones.map((d) => [
           d.codigo_raee,
+          d.carpeta_storage || "",
           `"${(d.estado_recepcion || "Pendiente de recepción").replace(/"/g, '""')}"`,
+          `"${(d.notas_admin || "").replace(/"/g, '""')}"`,
           `"${(d.donante_nombre || "").replace(/"/g, '""')}"`,
           d.donante_telefono || "",
           d.donante_email || "",
@@ -866,11 +1412,14 @@
       if (!lastReportData || !lastReportData.usuarios.length) return;
       downloadCsv(
         "Usuarios_Registrados_RAEE_EPISI_UNS.csv",
-        ["ID", "NOMBRE", "EMAIL_GMAIL", "FECHA_REGISTRO_PERU", "ULTIMO_ACCESO_PERU"],
+        ["ID", "NOMBRE", "EMAIL_GMAIL", "ESTADO", "TOTAL_VISITAS", "TOTAL_DONACIONES", "FECHA_REGISTRO_PERU", "ULTIMO_ACCESO_PERU"],
         lastReportData.usuarios.map((u) => [
           u.id,
           `"${(u.nombre || "").replace(/"/g, '""')}"`,
           u.email,
+          u.activo !== false ? "Activa" : "Suspendida",
+          u.total_visitas || 0,
+          u.total_donaciones || 0,
           formatExactDate(u.fecha_registro),
           formatExactDate(u.ultimo_acceso)
         ])

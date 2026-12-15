@@ -971,12 +971,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  async function uploadDevicePhotoToSupabase(file) {
+  async function uploadDevicePhotoToSupabase(file, carpetaStorage, codigoRaee) {
     if (!file) return { fotoUrl: null, fotoPath: null };
 
     const { blob, dataUrl } = await compressImageToBlob(file, 1280, 0.82);
-    const uniqueSuffix = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    const filePath = `equipos/raee_${uniqueSuffix}.jpg`;
+    const safeFolder = String(carpetaStorage || "usuarios/sin_usuario/RAEE-000").replace(/^\/+|\/+$/g, "");
+    const safeCode = String(codigoRaee || "raee").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+    const filePath = `${safeFolder}/foto_${safeCode}_${Date.now()}.jpg`;
 
     try {
       const res = await fetch(
@@ -986,7 +987,7 @@ document.addEventListener("DOMContentLoaded", () => {
           headers: {
             apikey: SUPABASE_PUBLISHABLE_KEY,
             "Content-Type": blob.type || "image/jpeg",
-            "x-upsert": "false"
+            "x-upsert": "true"
           },
           body: blob
         }
@@ -1132,20 +1133,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (submitBtn) submitBtn.disabled = true;
 
     try {
-      let fotoUrl = null;
-      let fotoPath = null;
-
-      if (uploadedPhotoFile) {
-        if (dropStatusMsg) {
-          dropStatusMsg.textContent = "Subiendo fotografía del dispositivo a Supabase...";
-        }
-        const uploaded = await uploadDevicePhotoToSupabase(uploadedPhotoFile);
-        fotoUrl = uploaded.fotoUrl;
-        fotoPath = uploaded.fotoPath;
-      }
-
       if (dropStatusMsg) {
-        dropStatusMsg.textContent = "Guardando ficha y constancia en Supabase...";
+        dropStatusMsg.textContent = "Generando código y guardando ficha en Supabase...";
       }
 
       const result = await callSupabaseDonationRpc("registrar_donacion_uns", {
@@ -1159,9 +1148,7 @@ document.addEventListener("DOMContentLoaded", () => {
         p_fecha_entrega: data.date,
         p_turno_entrega: data.shift,
         p_observaciones: data.notes,
-        p_tiene_foto: Boolean(fotoUrl || uploadedPhotoDataUrl),
-        p_foto_url: fotoUrl,
-        p_foto_path: fotoPath
+        p_tiene_foto: Boolean(uploadedPhotoFile || uploadedPhotoDataUrl)
       });
 
       if (!result || !result.ok) {
@@ -1172,8 +1159,26 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      const donacionId = result.donacion.id;
       const ticketId = result.donacion.codigo_raee;
-      const savedPhotoUrl = result.donacion.foto_url || fotoUrl || uploadedPhotoDataUrl;
+      const carpetaStorage = result.donacion.carpeta_storage;
+      let savedPhotoUrl = result.donacion.foto_url || uploadedPhotoDataUrl || "";
+
+      if (uploadedPhotoFile) {
+        if (dropStatusMsg) {
+          dropStatusMsg.textContent = `Subiendo foto en carpeta ${carpetaStorage}...`;
+        }
+        const uploaded = await uploadDevicePhotoToSupabase(uploadedPhotoFile, carpetaStorage, ticketId);
+        if (uploaded.fotoUrl) {
+          savedPhotoUrl = uploaded.fotoUrl;
+          await callSupabaseDonationRpc("adjuntar_foto_donacion", {
+            p_donacion_id: donacionId,
+            p_foto_url: uploaded.fotoUrl,
+            p_foto_path: uploaded.fotoPath
+          });
+        }
+      }
+
       await loadRegisteredDevicesFromDB();
 
       if (dropStatusMsg) {
