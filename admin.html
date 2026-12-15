@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administrador · RAEE EPISI - UNS</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="assets/logo-episi.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-login-wrap {
+      min-height: 100vh;
+      background-color: #f6f7f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .admin-login-box {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    .admin-table-wrap {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+    .admin-section-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+    .admin-muted {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .bar-track {
+      background: var(--bg-tertiary);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-top: 0.28rem;
+    }
+    .bar-fill {
+      background: #0f172a;
+      height: 100%;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE ACCESO PRIVADO PARA ADMINISTRADOR -->
+  <div class="admin-login-wrap" id="adminLoginScreen">
+    <div class="admin-login-box">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+        <img src="assets/logo-uns.png" alt="Logo UNS" style="height:38px; width:auto;" />
+        <div class="logo-divider" style="height:28px;"></div>
+        <img src="assets/logo-episi.png" alt="Logo EPISI" style="height:38px; width:auto;" />
+      </div>
+      <div class="auth-gate-kicker">Acceso Restringido</div>
+      <h1 style="font-size:1.45rem; font-weight:800; color:#0f172a; margin-bottom:0.35rem;">Panel de Administrador</h1>
+      <p style="font-size:0.86rem; color:#475569; margin-bottom:1.35rem;">
+        Ingresa tu usuario y contraseña de administrador para consultar los registros diarios/mensuales, donaciones, horarios y tiempos de permanencia.
+      </p>
+
+      <form id="adminLoginForm">
+        <div class="auth-field">
+          <label for="adminUserInput">Usuario de administrador</label>
+          <input type="text" id="adminUserInput" placeholder="Ej. admin_episi" autocomplete="username" required />
+        </div>
+        <div class="auth-field">
+          <label for="adminPassInput">Contraseña</label>
+          <input type="password" id="adminPassInput" placeholder="Tu contraseña de administrador" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="auth-submit-btn" id="adminLoginBtn">Ingresar al panel</button>
+        <div class="auth-feedback" id="adminLoginFeedback" role="alert"></div>
+      </form>
+
+      <div style="margin-top:1.1rem; padding-top:0.9rem; border-top:1px solid #e5e7eb; text-align:center;">
+        <a href="index.html" style="font-size:0.82rem; color:#475569;">← Volver a la página principal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD DE ADMINISTRADOR (SOLO VISIBLE TRAS AUTENTICACIÓN) -->
+  <div id="adminDashboard" class="app-hidden">
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <div class="inst-badge">
+          <span class="uns-pill">UNS</span>
+          <span class="episi-pill">ADMIN</span>
+          <span>Panel Privado de Estadísticas, Donaciones y Registros · EPISI 2026-II</span>
+        </div>
+        <div class="a11y-controls">
+          <span style="font-size:0.78rem; color:#cbd5e1; margin-right:0.5rem;" id="adminLoggedLabel">Administrador</span>
+          <button type="button" class="a11y-btn" id="btnAdminRefresh">🔄 Actualizar</button>
+          <button type="button" class="a11y-btn" id="btnAdminLogout">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="container" style="padding: 2rem 1.25rem 3.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.6rem;">
+        <div>
+          <span class="section-badge">Administración · Supabase PostgreSQL</span>
+          <h1 class="section-title" style="margin-bottom:0.2rem;">Resumen de Registros, Donaciones y Permanencia</h1>
+          <p class="admin-muted" id="adminLastUpdated">Actualizado hace un momento</p>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-uns" id="btnCsvDonations">📦 Exportar Donaciones (CSV)</button>
+          <button type="button" class="btn btn-secondary" id="btnCsvUsers">📥 Exportar Usuarios (CSV)</button>
+          <button type="button" class="btn btn-primary" id="btnCsvVisits">📊 Exportar Visitas (CSV / SPSS)</button>
+        </div>
+      </div>
+
+      <!-- KPIs PRINCIPALES -->
+      <div class="stats-grid-4">
+        <div class="stat-item">
+          <div class="stat-value" id="kpiTotalUsers">0</div>
+          <div class="stat-label">Personas registradas (Gmail)</div>
+          <span class="stat-source" id="kpiUsersTodayMonth">Hoy: 0 · Este mes: 0</span>
+        </div>
+        <div class="stat-item stat-info">
+          <div class="stat-value" id="kpiTotalVisits">0</div>
+          <div class="stat-label">Total de ingresos a la página</div>
+          <span class="stat-source" id="kpiVisitsTodayMonth">Hoy: 0 · Este mes: 0</span>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="kpiAvgStay">00:00</div>
+          <div class="stat-label">Tiempo promedio de navegación</div>
+          <span class="stat-source" id="kpiAvgStaySec">0 segundos promedio</span>
+        </div>
+        <div class="stat-item stat-alert">
+          <div class="stat-value" id="kpiTotalDonations">0</div>
+          <div class="stat-label">Dispositivos registrados para donar</div>
+          <span class="stat-source" id="kpiPeakAndReturn">Hora pico: — · Reingreso: 0 %</span>
+        </div>
+      </div>
+
+      <!-- TABLA DE DISPOSITIVOS DONADOS (MÓDULO: DEJAR DISPOSITIVO EN LA UNS) -->
+      <div class="card" style="margin-bottom: 1.5rem; border-top: 4px solid var(--brand-uns);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <h2 class="admin-section-title">📦 Dispositivos Registrados para Donar en la UNS (EPISI)</h2>
+            <p class="admin-muted">Todos los equipos enviados desde el módulo «Dejar Dispositivo en la UNS»</p>
+          </div>
+          <span class="badge badge-danger" id="badgeDonationsCount">0 dispositivos</span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Donante y Contacto</th>
+                <th>Dispositivo / Marca y Modelo</th>
+                <th>Estado</th>
+                <th>Fecha y Turno de Entrega</th>
+                <th>Línea UNS</th>
+                <th>Observaciones</th>
+                <th>Registrado el</th>
+              </tr>
+            </thead>
+            <tbody id="tblDonationsList"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REGISTROS Y VISITAS POR DÍA Y POR MES -->
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <h2 class="admin-section-title">📅 Personas nuevas registradas por día</h2>
+          <p class="admin-muted">Conteo diario de cuentas creadas con Gmail (Hora de Perú)</p>
+          <div class="admin-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Fecha (Día)</th><th>Nuevos registros</th></tr></thead>
+              <tbody id="tblRegDay"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="admin-section-title">📆 Personas nuevas registradas por mes</h2>
+          <p class="admin-muted">Conteo mensual acumulado de registros nuevos</p>
+          <div class="admin-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Mes</th><th>Nuevos registros</th></tr></thead>
+              <tbody id="tblRegMonth"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <h2 class="admin-section-title">📈 Ingresos a la página por día</h2>
+          <p class="admin-muted">Cantidad de visitas diarias y tiempo promedio de permanencia</p>
+          <div class="admin-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Fecha (Día)</th><th>Visitas</th><th>Tiempo promedio</th></tr></thead>
+              <tbody id="tblVisDay"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="admin-section-title">📊 Ingresos a la página por mes</h2>
+          <p class="admin-muted">Cantidad de visitas mensuales y tiempo promedio de permanencia</p>
+          <div class="admin-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Mes</th><th>Visitas</th><th>Tiempo promedio</th></tr></thead>
+              <tbody id="tblVisMonth"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- HORARIOS DE INGRESO Y DISPOSITIVOS -->
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <h2 class="admin-section-title">🕒 Horarios de ingreso</h2>
+          <p class="admin-muted">Distribución por franja horaria (hora local de Perú)</p>
+          <div id="hoursDistribution" style="margin-top:0.85rem; display:grid; gap:0.65rem;"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="admin-section-title">📱 Dispositivos utilizados</h2>
+          <p class="admin-muted">Proporción entre celular, tablet y computadora</p>
+          <div id="devicesDistribution" style="margin-top:0.85rem; display:grid; gap:0.65rem;"></div>
+        </div>
+      </div>
+
+      <!-- TABLA DE USUARIOS REGISTRADOS -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <h2 class="admin-section-title">👥 Usuarios registrados con Gmail</h2>
+            <p class="admin-muted">Listado de cuentas creadas en la pantalla de inicio</p>
+          </div>
+          <span class="badge badge-green" id="badgeUsersCount">0 usuarios</span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Correo Gmail</th>
+                <th>Fecha y hora exacta de registro</th>
+                <th>Último acceso</th>
+              </tr>
+            </thead>
+            <tbody id="tblUsersList"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLA DETALLADA DE VISITAS Y TIEMPOS DE PERMANENCIA -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <h2 class="admin-section-title">📋 Registro detallado de visitas (hora exacta y permanencia)</h2>
+            <p class="admin-muted">Cada ingreso con usuario, hora exacta, tiempo navegando y secciones visitadas</p>
+          </div>
+          <span class="badge badge-blue" id="badgeVisitsCount">0 visitas</span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Usuario (Gmail)</th>
+                <th>Fecha y hora exacta de ingreso</th>
+                <th>Tiempo en la página</th>
+                <th>Dispositivo</th>
+                <th>Secciones navegadas</th>
+                <th>Interacciones</th>
+              </tr>
+            </thead>
+            <tbody id="tblVisitsList"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://yvgksayfgvidmaiswzhi.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_vhUHnfXzLIkCBZi5DzxzFg_25esHwG1";
+
+    let adminCreds = null;
+    let lastReportData = null;
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function formatExactDate(iso) {
+      if (!iso) return "—";
+      try {
+        return new Date(iso).toLocaleString("es-PE", {
+          timeZone: "America/Lima",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function getPeruDateKey(dateObj) {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Lima",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(dateObj);
+      const y = parts.find((p) => p.type === "year").value;
+      const m = parts.find((p) => p.type === "month").value;
+      const d = parts.find((p) => p.type === "day").value;
+      return { day: `${y}-${m}-${d}`, month: `${y}-${m}` };
+    }
+
+    function renderBars(containerId, mapObj, total) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const entries = Object.entries(mapObj).sort((a, b) => b[1] - a[1]);
+      if (!entries.length) {
+        el.innerHTML = `<p class="admin-muted">Sin datos registrados todavía.</p>`;
+        return;
+      }
+      el.innerHTML = entries
+        .map(([label, count]) => {
+          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+          return `
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600;">
+                <span>${label}</span>
+                <span>${count} (${pct} %)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    async function fetchAdminReport(usuario, password) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/admin_obtener_reporte`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({ p_usuario: usuario, p_password: password })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    function renderDashboard(data) {
+      lastReportData = data;
+      const usuarios = data.usuarios || [];
+      const visitas = data.visitas || [];
+      const donaciones = data.donaciones || [];
+      const regDia = data.registros_por_dia || [];
+      const regMes = data.registros_por_mes || [];
+      const visDia = data.visitas_por_dia || [];
+      const visMes = data.visitas_por_mes || [];
+
+      const nowPeru = getPeruDateKey(new Date());
+      const regHoy = (regDia.find((r) => r.dia === nowPeru.day) || {}).total || 0;
+      const regMesActual = (regMes.find((r) => r.mes === nowPeru.month) || {}).total || 0;
+      const visHoy = (visDia.find((r) => r.dia === nowPeru.day) || {}).total || 0;
+      const visMesActual = (visMes.find((r) => r.mes === nowPeru.month) || {}).total || 0;
+
+      const totalSec = visitas.reduce((a, v) => a + (Number(v.segundos_permanencia) || 0), 0);
+      const avgSec = visitas.length > 0 ? Math.round(totalSec / visitas.length) : 0;
+      const retCount = visitas.filter((v) => v.es_reingreso).length;
+      const retPct = visitas.length > 0 ? Math.round((retCount / visitas.length) * 100) : 0;
+
+      const slots = {
+        "Madrugada (00:00 - 05:59)": 0,
+        "Mañana (06:00 - 11:59)": 0,
+        "Tarde (12:00 - 17:59)": 0,
+        "Noche (18:00 - 23:59)": 0
+      };
+      const devices = {};
+      const hourCounts = {};
+
+      visitas.forEach((v) => {
+        const dev = v.dispositivo || "Computadora";
+        devices[dev] = (devices[dev] || 0) + 1;
+        try {
+          const hourStr = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "America/Lima",
+            hour: "2-digit",
+            hour12: false
+          }).format(new Date(v.fecha_ingreso));
+          const h = parseInt(hourStr, 10);
+          hourCounts[hourStr] = (hourCounts[hourStr] || 0) + 1;
+          if (h < 6) slots["Madrugada (00:00 - 05:59)"]++;
+          else if (h < 12) slots["Mañana (06:00 - 11:59)"]++;
+          else if (h < 18) slots["Tarde (12:00 - 17:59)"]++;
+          else slots["Noche (18:00 - 23:59)"]++;
+        } catch (_) {}
+      });
+
+      const peakEntry = Object.entries(hourCounts).sort((a, b) => b[1] - a[1])[0];
+      const peakLabel = peakEntry ? `${peakEntry[0]}:00 h` : "—";
+
+      document.getElementById("adminLoggedLabel").textContent = `Admin: ${data.admin}`;
+      document.getElementById("adminLastUpdated").textContent = `Última actualización: ${formatExactDate(new Date().toISOString())} (Hora Perú)`;
+      document.getElementById("kpiTotalUsers").textContent = String(usuarios.length);
+      document.getElementById("kpiUsersTodayMonth").textContent = `Hoy: ${regHoy} · Este mes: ${regMesActual}`;
+      document.getElementById("kpiTotalVisits").textContent = String(visitas.length);
+      document.getElementById("kpiVisitsTodayMonth").textContent = `Hoy: ${visHoy} · Este mes: ${visMesActual}`;
+      document.getElementById("kpiAvgStay").textContent = formatDuration(avgSec);
+      document.getElementById("kpiAvgStaySec").textContent = `${avgSec} segundos promedio`;
+      document.getElementById("kpiTotalDonations").textContent = String(donaciones.length);
+      document.getElementById("kpiPeakAndReturn").textContent = `Hora pico: ${peakLabel} · Reingreso: ${retPct} %`;
+
+      document.getElementById("badgeDonationsCount").textContent = `${donaciones.length} dispositivos`;
+      document.getElementById("tblDonationsList").innerHTML = donaciones.length
+        ? donaciones
+            .map(
+              (d) => `
+              <tr>
+                <td><span class="badge badge-danger">${d.codigo_raee}</span></td>
+                <td>
+                  <strong>${d.donante_nombre}</strong><br />
+                  <small>Tel.: ${d.donante_telefono}${d.donante_email ? ` · ${d.donante_email}` : ""}</small>
+                </td>
+                <td><strong>${d.categoria_dispositivo}</strong><br /><small>${d.marca_modelo}</small></td>
+                <td>${d.estado_dispositivo}</td>
+                <td>${d.fecha_entrega}<br /><small>${d.turno_entrega}</small></td>
+                <td><strong>${d.numero_coordinacion}</strong></td>
+                <td style="max-width:220px;">${d.observaciones}</td>
+                <td>${formatExactDate(d.fecha_registro)}</td>
+              </tr>
+            `
+            )
+            .join("")
+        : `<tr><td colspan="8">Todavía no hay dispositivos donados registrados en la base de datos.</td></tr>`;
+
+      document.getElementById("tblRegDay").innerHTML = regDia.length
+        ? regDia.map((r) => `<tr><td>${r.dia}</td><td><strong>${r.total}</strong></td></tr>`).join("")
+        : `<tr><td colspan="2">Sin registros todavía.</td></tr>`;
+
+      document.getElementById("tblRegMonth").innerHTML = regMes.length
+        ? regMes.map((r) => `<tr><td>${r.mes}</td><td><strong>${r.total}</strong></td></tr>`).join("")
+        : `<tr><td colspan="2">Sin registros todavía.</td></tr>`;
+
+      document.getElementById("tblVisDay").innerHTML = visDia.length
+        ? visDia.map((r) => `<tr><td>${r.dia}</td><td><strong>${r.total}</strong></td><td>${formatDuration(r.promedio_segundos)} (${r.promedio_segundos} s)</td></tr>`).join("")
+        : `<tr><td colspan="3">Sin visitas todavía.</td></tr>`;
+
+      document.getElementById("tblVisMonth").innerHTML = visMes.length
+        ? visMes.map((r) => `<tr><td>${r.mes}</td><td><strong>${r.total}</strong></td><td>${formatDuration(r.promedio_segundos)} (${r.promedio_segundos} s)</td></tr>`).join("")
+        : `<tr><td colspan="3">Sin visitas todavía.</td></tr>`;
+
+      renderBars("hoursDistribution", slots, visitas.length);
+      renderBars("devicesDistribution", devices, visitas.length);
+
+      document.getElementById("badgeUsersCount").textContent = `${usuarios.length} usuarios`;
+      document.getElementById("tblUsersList").innerHTML = usuarios.length
+        ? usuarios
+            .map(
+              (u, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td><strong>${u.nombre}</strong></td>
+                <td>${u.email}</td>
+                <td>${formatExactDate(u.fecha_registro)}</td>
+                <td>${formatExactDate(u.ultimo_acceso)}</td>
+              </tr>
+            `
+            )
+            .join("")
+        : `<tr><td colspan="5">Todavía no hay usuarios registrados.</td></tr>`;
+
+      document.getElementById("badgeVisitsCount").textContent = `${visitas.length} visitas`;
+      document.getElementById("tblVisitsList").innerHTML = visitas.length
+        ? visitas
+            .map((v, i) => {
+              const secs = Array.isArray(v.secciones_visitadas) ? v.secciones_visitadas.join(", ") : "";
+              return `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>${v.usuario_email || "<span class='admin-muted'>Anónimo</span>"}</td>
+                  <td><strong>${formatExactDate(v.fecha_ingreso)}</strong></td>
+                  <td><strong>${formatDuration(v.segundos_permanencia)}</strong> <small>(${v.segundos_permanencia} s)</small></td>
+                  <td>${v.dispositivo}</td>
+                  <td>${secs}</td>
+                  <td>${v.interacciones}</td>
+                </tr>
+              `;
+            })
+            .join("")
+        : `<tr><td colspan="7">Todavía no hay visitas registradas.</td></tr>`;
+    }
+
+    function downloadCsv(filename, headers, rows) {
+      const content = "\uFEFF" + [headers.join(";"), ...rows.map((r) => r.join(";"))].join("\r\n");
+      const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("adminLoginForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const user = document.getElementById("adminUserInput").value.trim();
+      const pass = document.getElementById("adminPassInput").value;
+      const btn = document.getElementById("adminLoginBtn");
+      const fb = document.getElementById("adminLoginFeedback");
+
+      btn.disabled = true;
+      fb.textContent = "Verificando credenciales...";
+      fb.className = "auth-feedback";
+
+      try {
+        const res = await fetchAdminReport(user, pass);
+        if (!res || !res.ok) {
+          fb.textContent = (res && res.error) || "Credenciales inválidas.";
+          fb.className = "auth-feedback error";
+          btn.disabled = false;
+          return;
+        }
+        adminCreds = { user, pass };
+        document.getElementById("adminLoginScreen").classList.add("app-hidden");
+        document.getElementById("adminDashboard").classList.remove("app-hidden");
+        renderDashboard(res);
+      } catch (err) {
+        fb.textContent = "Error al conectar con Supabase.";
+        fb.className = "auth-feedback error";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btnAdminRefresh")?.addEventListener("click", async () => {
+      if (!adminCreds) return;
+      try {
+        const res = await fetchAdminReport(adminCreds.user, adminCreds.pass);
+        if (res && res.ok) renderDashboard(res);
+      } catch (_) {}
+    });
+
+    document.getElementById("btnAdminLogout")?.addEventListener("click", () => {
+      adminCreds = null;
+      lastReportData = null;
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminDashboard").classList.add("app-hidden");
+      document.getElementById("adminLoginScreen").classList.remove("app-hidden");
+    });
+
+    document.getElementById("btnCsvDonations")?.addEventListener("click", () => {
+      if (!lastReportData || !(lastReportData.donaciones || []).length) return;
+      downloadCsv(
+        "Donaciones_Dispositivos_EPISI_UNS.csv",
+        ["CODIGO_RAEE", "DONANTE", "TELEFONO", "EMAIL_GMAIL", "LINEA_COORDINACION", "CATEGORIA", "MARCA_MODELO", "ESTADO", "FECHA_ENTREGA", "TURNO", "OBSERVACIONES", "FECHA_REGISTRO_PERU"],
+        lastReportData.donaciones.map((d) => [
+          d.codigo_raee,
+          `"${(d.donante_nombre || "").replace(/"/g, '""')}"`,
+          d.donante_telefono || "",
+          d.donante_email || "",
+          d.numero_coordinacion || "",
+          `"${(d.categoria_dispositivo || "").replace(/"/g, '""')}"`,
+          `"${(d.marca_modelo || "").replace(/"/g, '""')}"`,
+          `"${(d.estado_dispositivo || "").replace(/"/g, '""')}"`,
+          d.fecha_entrega || "",
+          `"${(d.turno_entrega || "").replace(/"/g, '""')}"`,
+          `"${(d.observaciones || "").replace(/"/g, '""')}"`,
+          formatExactDate(d.fecha_registro)
+        ])
+      );
+    });
+
+    document.getElementById("btnCsvUsers")?.addEventListener("click", () => {
+      if (!lastReportData || !lastReportData.usuarios.length) return;
+      downloadCsv(
+        "Usuarios_Registrados_RAEE_EPISI_UNS.csv",
+        ["ID", "NOMBRE", "EMAIL_GMAIL", "FECHA_REGISTRO_PERU", "ULTIMO_ACCESO_PERU"],
+        lastReportData.usuarios.map((u) => [
+          u.id,
+          `"${(u.nombre || "").replace(/"/g, '""')}"`,
+          u.email,
+          formatExactDate(u.fecha_registro),
+          formatExactDate(u.ultimo_acceso)
+        ])
+      );
+    });
+
+    document.getElementById("btnCsvVisits")?.addEventListener("click", () => {
+      if (!lastReportData || !lastReportData.visitas.length) return;
+      downloadCsv(
+        "Visitas_y_Permanencia_RAEE_EPISI_UNS.csv",
+        ["SESSION_ID", "USUARIO_GMAIL", "FECHA_HORA_INGRESO_PERU", "SEGUNDOS_PERMANENCIA", "TIEMPO_MM_SS", "ES_REINGRESO", "DISPOSITIVO", "SECCIONES_VISITADAS", "INTERACCIONES"],
+        lastReportData.visitas.map((v) => [
+          v.session_id,
+          v.usuario_email || "Anonimo",
+          formatExactDate(v.fecha_ingreso),
+          v.segundos_permanencia,
+          formatDuration(v.segundos_permanencia),
+          v.es_reingreso ? 1 : 0,
+          v.dispositivo,
+          `"${(Array.isArray(v.secciones_visitadas) ? v.secciones_visitadas.join(" | ") : "").replace(/"/g, '""')}"`,
+          v.interacciones
+        ])
+      );
+    });
+  </script>
+</body>
+</html>
