@@ -1,102 +1,70 @@
-/* ==========================================================================
-   SISTEMA DE DISEÑO EDITORIAL GREEN-IT (INSPIRADO EN EVERNEX)
-   Proyecto Gestión y Reutilización de RAEE · E.A.P.I.S.I. - UNS (2026-II)
-   Paleta: Deep Petrol Navy (#0D2A36) · Leaf Green (#49AE54) · Ice Sky (#C7E8F8)
-   Tipografía: Poppins (300 Light · 400 Regular · 500 Medium · 600 SemiBold)
-   ========================================================================== */
-
 :root {
-  /* Superficies Claras y Limpias */
-  --bg-primary: #ffffff;
+  --bg-primary: #f4f8f6;
   --bg-secondary: #ffffff;
-  --bg-surface-soft: #f7fafb;
-  --bg-tertiary: #eef7fc;
-  --bg-sky: #c7e8f8;
-  --bg-sky-frosted: rgba(255, 255, 255, 0.54);
-  --bg-callout: #f9fafb;
-  --bg-accent-soft: #eaf6fd;
+  --bg-tertiary: #e8f2ec;
+  --bg-accent-soft: #e0f2fe;
   --bg-danger-soft: #fef2f2;
   --bg-warning-soft: #fffbeb;
-  --bg-uns-soft: #fdf2f3;
+  --bg-uns-soft: #fdf2f2;
 
-  /* Paleta Corporativa Petrol Navy & Leaf Green */
-  --brand-navy: #0d2a36;
-  --brand-navy-topbar: #112a36;
-  --brand-navy-mid: #174456;
-  --brand-navy-callout: #003a70;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
 
-  --brand-green: #49ae54;
-  --brand-green-dark: #3e9a48;
-  --brand-green-light: #e7f6e9;
-  --brand-teal: #177e89;
-  --brand-blue: #005b96;
-  --brand-uns: #b91c2e;
-  --brand-uns-dark: #991b1b;
+  --brand-green: #059669;
+  --brand-green-dark: #047857;
+  --brand-green-light: #d1fae5;
+  --brand-teal: #0d9488;
+  --brand-blue: #0284c7;
+  --brand-uns: #c81e32;
+  --brand-uns-dark: #9f1224;
   --brand-amber: #d97706;
   --brand-danger: #dc2626;
   --brand-yt: #dc2626;
 
-  /* Jerarquía Tipográfica */
-  --text-primary: #141f34;
-  --text-nav: #030303;
-  --text-secondary: #4a5568;
-  --text-body: #5f6672;
-  --text-muted: #777c80;
-  --text-breadcrumb: #a3abb2;
+  --border-color: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.13);
 
-  /* Bordes y Sombras Ambientales */
-  --border-color: #dce4ea;
-  --border-subtle: #e7ecef;
-  --shadow-sm: 0 2px 10px rgba(13, 42, 54, 0.05);
-  --shadow-md: 0 6px 25px rgba(13, 42, 54, 0.07);
-  --shadow-lg: 0 14px 38px rgba(13, 42, 54, 0.13);
-  --shadow-navbar: 0 8px 18px rgba(0, 0, 0, 0.08);
-
-  /* Radios Geométricos Suaves */
-  --radius-sm: 10px;
-  --radius-md: 20px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
 
   --font-scale: 1;
-  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-/* MODO OSCURO ARMONIZADO EN PETROL NAVY PROFUNDO */
 [data-theme="dark"] {
-  --bg-primary: #081921;
-  --bg-secondary: #0d2530;
-  --bg-surface-soft: #102c39;
-  --bg-tertiary: #143646;
-  --bg-sky: #13394a;
-  --bg-sky-frosted: rgba(8, 25, 33, 0.55);
-  --bg-callout: #0f2b38;
-  --bg-accent-soft: #12384a;
-  --bg-danger-soft: #2c161b;
-  --bg-warning-soft: #2c2312;
-  --bg-uns-soft: #2c1519;
+  --bg-primary: #0b131e;
+  --bg-secondary: #131f2e;
+  --bg-tertiary: #1c2d42;
+  --bg-accent-soft: #0f2942;
+  --bg-danger-soft: #2d161b;
+  --bg-warning-soft: #2e2412;
+  --bg-uns-soft: #2c1518;
 
-  --text-primary: #f1f7fa;
-  --text-nav: #f1f7fa;
-  --text-secondary: #c7dde8;
-  --text-body: #b8ced9;
-  --text-muted: #8aa4b2;
-  --text-breadcrumb: #6e8896;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
 
-  --brand-green: #52bd5e;
-  --brand-green-dark: #43a34e;
-  --brand-green-light: #123d22;
-  --brand-blue: #6cc4f0;
-  --brand-navy-callout: #7ecbf2;
-  --brand-uns: #f05262;
+  --brand-green: #10b981;
+  --brand-green-dark: #059669;
+  --brand-green-light: #064e3b;
+  --brand-teal: #14b8a6;
+  --brand-blue: #38bdf8;
+  --brand-uns: #ef4444;
+  --brand-uns-dark: #dc2626;
+  --brand-amber: #f59e0b;
+  --brand-danger: #f87171;
 
-  --border-color: #1f4557;
-  --border-subtle: #183847;
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 26px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
-  --shadow-navbar: 0 8px 20px rgba(0, 0, 0, 0.38);
+  --border-color: #334155;
+  --border-subtle: #1e293b;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
 }
 
 * {
@@ -112,27 +80,14 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-weight: 300;
   background-color: var(--bg-primary);
-  color: var(--text-body);
+  color: var(--text-primary);
   line-height: 1.65;
+  transition: background-color 0.25s ease, color 0.25s ease;
   overflow-x: hidden;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  color: var(--text-primary);
-  font-weight: 500;
-  line-height: 1.28;
-  letter-spacing: -0.01em;
-}
-
-strong, b {
-  font-weight: 500;
-  color: var(--text-primary);
 }
 
 a {
@@ -142,59 +97,22 @@ a {
 }
 
 a:hover {
-  color: var(--brand-green-dark);
-}
-
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.86em;
-  background: var(--bg-tertiary);
-  color: var(--text-primary);
-  padding: 0.12rem 0.42rem;
-  border-radius: 6px;
+  text-decoration: underline;
 }
 
 .container {
   width: 100%;
   max-width: 1260px;
   margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-.app-hidden {
-  display: none !important;
-}
-
-/* ==========================================================================
-   1. BARRA DE PROGRESO SUPERIOR + TOPBAR PETROL NAVY + NAVBAR BLANCA
-   ========================================================================== */
-.reading-progress-track {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3.5px;
-  background: transparent;
-  z-index: 1200;
-  pointer-events: none;
-}
-
-.reading-progress-bar {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #49ae54 0%, #6fd07a 100%);
-  transition: width 0.12s linear;
+  padding: 0 1.25rem;
 }
 
 .top-bar {
-  background-color: var(--brand-navy-topbar);
-  color: #e2f1f8;
-  font-size: 0.78rem;
-  font-weight: 400;
-  min-height: 41px;
-  padding: 0.38rem 0;
-  display: flex;
-  align-items: center;
+  background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  font-size: 0.8rem;
+  padding: 0.45rem 0;
+  border-bottom: 3px solid var(--brand-uns);
 }
 
 .top-bar-inner {
@@ -202,59 +120,54 @@ code {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .inst-badge {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  color: #c7e8f8;
-  font-size: 0.77rem;
+  gap: 0.6rem;
+  font-weight: 500;
 }
 
 .uns-pill {
-  background-color: rgba(199, 232, 248, 0.16);
-  border: 1px solid rgba(199, 232, 248, 0.32);
-  color: #ffffff;
-  font-weight: 500;
-  padding: 0.1rem 0.55rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.71rem;
+  background-color: var(--brand-uns);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.12rem 0.55rem;
+  border-radius: 4px;
   letter-spacing: 0.04em;
+  font-size: 0.74rem;
 }
 
 .episi-pill {
   background-color: var(--brand-green);
-  color: #ffffff;
-  font-weight: 500;
-  padding: 0.1rem 0.6rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.71rem;
+  color: #fff;
+  font-weight: 700;
+  padding: 0.12rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.74rem;
 }
 
 .a11y-controls {
   display: flex;
   align-items: center;
-  gap: 0.38rem;
-  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
 .a11y-label {
-  color: #9ec5d8;
-  font-size: 0.74rem;
-  margin-right: 0.1rem;
+  color: #cbd5e1;
+  margin-right: 0.2rem;
 }
 
 .a11y-btn {
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2f1f8;
-  border: 1px solid rgba(199, 232, 248, 0.22);
-  border-radius: var(--radius-pill);
-  padding: 0.16rem 0.58rem;
-  font-size: 0.73rem;
-  font-weight: 500;
-  font-family: inherit;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  padding: 0.18rem 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
 }
@@ -263,74 +176,47 @@ code {
 .a11y-btn.active {
   background: var(--brand-green);
   border-color: var(--brand-green);
-  color: #ffffff;
 }
 
-/* Pastilla Azul Cielo al estilo "Español ▾" de Evernex para la sesión activa */
-.user-session-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  background-color: #c7e8f8;
-  color: #0d2a36;
-  padding: 0.18rem 0.4rem 0.18rem 0.75rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.74rem;
-  font-weight: 500;
-}
-
-.user-session-badge .a11y-btn {
-  background: #0d2a36;
-  color: #ffffff;
-  border-color: #0d2a36;
-  padding: 0.12rem 0.55rem;
-  font-size: 0.7rem;
-}
-
-.user-session-badge .a11y-btn:hover {
-  background: var(--brand-uns);
-  border-color: var(--brand-uns);
-}
-
-/* NAVBAR PRINCIPAL BLANCA CON SOMBRA SUAVE EVERNEX */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
   background-color: var(--bg-secondary);
-  box-shadow: var(--shadow-navbar);
   border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
 }
 
 .header-top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 78px;
-  padding: 0.65rem 0;
+  padding: 0.7rem 0;
   gap: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .brand-logos-group {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.9rem;
   cursor: pointer;
 }
 
 .logo-wrapper {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   background-color: #ffffff;
-  padding: 0.28rem 0.6rem;
-  border-radius: 12px;
-  border: 1px solid #e7ecef;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
 }
 
 .logo-uns-img,
 .logo-episi-img {
-  height: 40px;
+  height: 44px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -338,85 +224,77 @@ code {
 
 .logo-divider {
   width: 1px;
-  height: 28px;
+  height: 34px;
   background-color: #cbd5e1;
 }
 
 .brand-text strong {
   display: block;
-  font-size: 1.02rem;
-  font-weight: 500;
-  line-height: 1.22;
+  font-size: 1.04rem;
+  line-height: 1.2;
   color: var(--text-primary);
 }
 
 .brand-text span {
-  font-size: 0.72rem;
-  font-weight: 400;
+  font-size: 0.76rem;
   color: var(--text-muted);
-  letter-spacing: 0.03em;
   display: block;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .contact-header-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  color: var(--text-nav);
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 0.35rem 0.7rem;
-  border-radius: var(--radius-pill);
+  gap: 0.5rem;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text-primary);
   cursor: pointer;
-  transition: var(--transition);
-}
-
-.contact-header-pill:hover {
-  color: var(--brand-green);
-  background: var(--bg-surface-soft);
 }
 
 .contact-pill-icon {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: var(--brand-green-light);
-  color: var(--brand-green);
+  background: var(--brand-green);
+  color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.82rem;
+  font-weight: 700;
+  font-size: 0.78rem;
 }
 
-/* Barra horizontal de navegación limpia */
 .modules-nav-bar {
-  border-top: 1px solid var(--border-subtle);
-  padding: 0.35rem 0;
-  background: var(--bg-secondary);
+  background-color: var(--bg-secondary);
+  padding: 0.45rem 0;
 }
 
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.3rem;
   list-style: none;
   flex-wrap: wrap;
 }
 
 .nav-tab-btn {
   background: transparent;
-  border: none;
-  color: var(--text-nav);
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 0.44rem 0.72rem;
-  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 600;
+  padding: 0.44rem 0.7rem;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: var(--transition);
   font-family: inherit;
@@ -427,277 +305,114 @@ code {
 
 .nav-tab-btn:hover {
   color: var(--brand-green);
-  background-color: rgba(73, 174, 84, 0.08);
+  background-color: var(--bg-tertiary);
 }
 
 .nav-tab-btn.active {
-  color: var(--brand-green);
-  background-color: rgba(73, 174, 84, 0.13);
+  color: #ffffff;
+  background-color: var(--brand-green);
+  border-color: var(--brand-green);
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
 }
 
-/* CTA Píldora Verde Evernex con flecha circular a la derecha */
-.header-evernex-cta,
 .nav-tab-btn.nav-cta-uns {
-  background-color: var(--brand-green) !important;
+  border-color: var(--brand-uns);
+  color: var(--brand-uns);
+  font-weight: 700;
+}
+
+.nav-tab-btn.nav-cta-uns.active,
+.nav-tab-btn.nav-cta-uns:hover {
+  background-color: var(--brand-uns);
   color: #ffffff !important;
-  border-radius: var(--radius-pill);
-  padding: 0.38rem 0.48rem 0.38rem 1.05rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  transition: var(--transition);
-  box-shadow: 0 4px 14px rgba(73, 174, 84, 0.25);
-}
-
-.header-evernex-cta:hover,
-.nav-tab-btn.nav-cta-uns:hover,
-.nav-tab-btn.nav-cta-uns.active {
-  background-color: var(--brand-navy) !important;
-  color: #ffffff !important;
-}
-
-.evernex-arrow-circle {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.88);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: transform 0.25s ease;
-}
-
-.header-evernex-cta:hover .evernex-arrow-circle,
-.btn:hover .evernex-arrow-circle {
-  transform: translateX(3px) rotate(-25deg);
+  border-color: var(--brand-uns);
 }
 
 .mobile-menu-btn {
   display: none;
-  background: var(--bg-surface-soft);
+  background: var(--bg-tertiary);
   border: 1px solid var(--border-color);
   color: var(--text-primary);
-  padding: 0.42rem 0.85rem;
-  border-radius: var(--radius-pill);
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  font-size: 0.86rem;
-  font-weight: 500;
-  font-family: inherit;
-}
-
-/* PESTAÑA VERTICAL FLOTANTE DERECHA AL ESTILO "SOLICITAR PRESUPUESTO" EVERNEX */
-.sticky-side-tab {
-  position: fixed;
-  top: 34%;
-  right: 0;
-  z-index: 950;
-  background-color: #c7e8f8;
-  color: #0d2a36;
-  writing-mode: vertical-rl;
-  text-transform: uppercase;
-  letter-spacing: 3.5px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  padding: 1.45rem 0.68rem;
-  border: none;
-  border-radius: 15px 0 0 15px;
-  box-shadow: -3px 5px 16px rgba(13, 42, 54, 0.18);
-  cursor: pointer;
-  font-family: inherit;
-  transition: background-color 0.25s ease, color 0.25s ease, padding-right 0.2s ease;
-}
-
-.sticky-side-tab:hover {
-  background-color: var(--brand-navy);
-  color: #ffffff;
-  padding-right: 0.85rem;
-}
-
-/* ==========================================================================
-   2. HERO EDITORIAL FULL-BLEED ESTILO GREEN-IT EVERNEX
-   ========================================================================== */
-.evernex-hero-bleed {
-  position: relative;
-  width: 100%;
-  background-color: #0d2a36;
-  background-image:
-    linear-gradient(100deg, rgba(8, 26, 36, 0.92) 0%, rgba(13, 42, 54, 0.82) 55%, rgba(13, 42, 54, 0.68) 100%),
-    radial-gradient(circle at 82% 30%, rgba(73, 174, 84, 0.28) 0%, transparent 50%);
-  color: #ffffff;
-  padding: 3.1rem 0 3.2rem;
-  overflow: hidden;
-  border-bottom: 4px solid var(--brand-green);
-}
-
-/* Patrón sutil de pistas de circuito ecológico en el fondo del hero */
-.evernex-hero-bleed::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(rgba(199, 232, 248, 0.11) 1px, transparent 1px),
-    radial-gradient(rgba(73, 174, 84, 0.12) 1px, transparent 1px);
-  background-size: 28px 28px;
-  background-position: 0 0, 14px 14px;
-  pointer-events: none;
-}
-
-.evernex-hero-grid {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1.18fr 0.82fr;
-  gap: 2.4rem;
-  align-items: center;
-}
-
-.evernex-hero-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #49ae54;
   font-size: 0.9rem;
-  font-weight: 500;
-  margin-bottom: 0.75rem;
+  font-weight: 700;
 }
 
-.evernex-hero-title {
-  color: #ffffff;
-  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
-  font-weight: 500;
-  line-height: 1.22;
-  margin-bottom: 1rem;
-}
-
-.evernex-hero-lead {
-  color: #d6ebf5;
-  font-size: 0.98rem;
-  font-weight: 300;
-  line-height: 1.68;
-  margin-bottom: 1.55rem;
-  max-width: 650px;
-}
-
-.evernex-hero-lead strong {
-  color: #ffffff;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-}
-
-.hero-team-card {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(199, 232, 248, 0.28);
-  border-radius: var(--radius-md);
-  padding: 0.55rem;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
-}
-
-.hero-team-card img {
-  width: 100%;
-  height: auto;
-  max-height: 330px;
-  object-fit: cover;
-  border-radius: 15px;
-  display: block;
-}
-
-.hero-team-caption {
-  font-size: 0.76rem;
-  color: #c7e8f8;
-  text-align: center;
-  padding: 0.5rem 0.4rem 0.15rem;
-}
-
-/* ==========================================================================
-   3. BUSCADOR MINIMALISTA INTEGRADO BAJO EL HERO / HEADER
-   ========================================================================== */
 .search-bar-section {
-  background-color: var(--bg-surface-soft);
+  background-color: var(--bg-tertiary);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 0.85rem 0;
+  padding: 0.6rem 0;
 }
 
 .search-bar-wrapper {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
 .search-input-box {
-  flex: 1;
-  min-width: 270px;
   position: relative;
-  display: flex;
-  align-items: center;
+  flex: 1;
+  min-width: 250px;
+}
+
+.search-input-box input {
+  width: 100%;
+  padding: 0.55rem 2.4rem 0.55rem 2.3rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-input-box input:focus {
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
 }
 
 .search-icon {
   position: absolute;
-  left: 1rem;
-  font-size: 0.92rem;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
   pointer-events: none;
-  opacity: 0.65;
-}
-
-#globalSearchInput {
-  width: 100%;
-  padding: 0.68rem 2.4rem 0.68rem 2.6rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 400;
-  transition: var(--transition);
-}
-
-#globalSearchInput:focus {
-  outline: none;
-  border-color: var(--brand-green);
-  box-shadow: 0 0 0 3px rgba(73, 174, 84, 0.15);
 }
 
 .search-clear-btn {
-  display: none;
   position: absolute;
-  right: 0.85rem;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
   background: none;
   border: none;
   color: var(--text-muted);
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  display: none;
 }
 
 .quick-tags {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.38rem;
   flex-wrap: wrap;
 }
 
 .quick-tag {
   background-color: var(--bg-secondary);
+  color: var(--text-secondary);
   border: 1px solid var(--border-color);
-  color: var(--text-primary);
-  padding: 0.38rem 0.85rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.77rem;
-  font-weight: 500;
-  font-family: inherit;
+  border-radius: 999px;
+  padding: 0.24rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
 }
@@ -705,16 +420,16 @@ code {
 .quick-tag:hover {
   border-color: var(--brand-green);
   color: var(--brand-green);
-  background-color: rgba(73, 174, 84, 0.06);
+  background-color: var(--brand-green-light);
 }
 
 .search-results-panel {
   display: none;
-  margin-top: 0.8rem;
-  background: var(--bg-secondary);
+  margin-top: 0.65rem;
+  background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 1.1rem 1.25rem;
+  padding: 1rem;
   box-shadow: var(--shadow-md);
 }
 
@@ -725,16 +440,19 @@ code {
 .search-result-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 0.65rem;
-  margin-top: 0.75rem;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
 }
 
 .search-result-item {
+  display: block;
   text-align: left;
-  background: var(--bg-surface-soft);
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 0.75rem 0.95rem;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   cursor: pointer;
   font-family: inherit;
   transition: var(--transition);
@@ -747,599 +465,456 @@ code {
 
 .search-result-item strong {
   display: block;
-  font-size: 0.86rem;
-  color: var(--text-primary);
-  margin-bottom: 0.2rem;
+  color: var(--brand-green);
+  font-size: 0.9rem;
 }
 
 .search-result-item p {
-  font-size: 0.78rem;
-  color: var(--text-body);
-  line-height: 1.45;
-}
-
-/* ==========================================================================
-   4. LAYOUT EDITORIAL 2 COLUMNAS CON SIDEBAR AZUL CIELO (#C7E8F8) EVERNEX
-   ========================================================================== */
-.evernex-guide-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
-  gap: 2.5rem;
-  align-items: start;
-  padding-top: 2.2rem;
-  padding-bottom: 3.5rem;
-}
-
-.evernex-main-column {
-  min-width: 0;
-}
-
-.evernex-sky-sidebar {
-  position: sticky;
-  top: 108px;
-  background-color: var(--bg-sky);
-  border-radius: var(--radius-lg);
-  padding: 1.85rem 1.65rem;
-  box-shadow: 0 6px 24px rgba(13, 42, 54, 0.06);
-}
-
-.sky-sidebar-title {
-  font-size: 1.08rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  margin-bottom: 0.85rem;
-}
-
-.sky-toc-list {
-  list-style: none;
-  display: grid;
-  gap: 0.15rem;
-  margin-bottom: 1.35rem;
-}
-
-.sky-toc-list .nav-tab-btn {
-  width: 100%;
-  justify-content: flex-start;
-  text-align: left;
-  border-radius: 10px;
-  padding: 0.45rem 0.65rem;
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  background: transparent;
-}
-
-.sky-toc-list .nav-tab-btn:hover {
-  color: #3e9a48;
-  background: rgba(255, 255, 255, 0.4);
-}
-
-.sky-toc-list .nav-tab-btn.active {
-  color: #358a3e;
-  background: rgba(255, 255, 255, 0.65);
-  font-weight: 600;
-}
-
-[data-theme="dark"] .sky-toc-list .nav-tab-btn.active {
-  color: #6ee77a;
-  background: rgba(255, 255, 255, 0.09);
-}
-
-/* Tarjeta esmerilada anidada dentro del sidebar azul cielo (exacta a Evernex) */
-.sky-frosted-cta {
-  background-color: var(--bg-sky-frosted);
-  backdrop-filter: blur(6px);
-  border-radius: 16px;
-  padding: 1.15rem 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-}
-
-[data-theme="dark"] .sky-frosted-cta {
-  border-color: rgba(199, 232, 248, 0.16);
-}
-
-.sky-frosted-cta h3 {
-  font-size: 0.96rem;
-  font-weight: 500;
-  margin-bottom: 0.4rem;
-  color: var(--text-primary);
-}
-
-.sky-frosted-cta p {
   font-size: 0.8rem;
   color: var(--text-secondary);
-  margin-bottom: 0.85rem;
-  line-height: 1.5;
+  margin-top: 0.2rem;
 }
 
-/* ==========================================================================
-   5. VISTAS MODULARES, BREADCRUMBS, TIPOGRAFÍA Y COMPONENTES EVERNEX
-   ========================================================================== */
+main {
+  flex: 1;
+}
+
 .module-view {
   display: none;
-  animation: fadeModule 0.22s ease;
+  padding: 2.5rem 0 3.2rem;
+  animation: fadeSlideIn 0.26s ease-out;
 }
 
 .module-view.active {
   display: block;
 }
 
-@keyframes fadeModule {
-  from { opacity: 0; transform: translateY(4px); }
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Migas de pan separadas por guion estilo Evernex */
-.module-top-crumb {
+.module-pager {
+  margin-top: 2.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border-color);
   display: flex;
+  justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  font-size: 0.84rem;
-  font-weight: 400;
-  color: var(--text-breadcrumb);
-  margin-bottom: 1.35rem;
+  gap: 1rem;
 }
 
-.module-top-crumb span:last-child {
-  color: var(--text-primary);
-  font-weight: 500;
+.module-step-indicator {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
 }
 
-.section-badge {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--brand-green);
-  background-color: var(--brand-green-light);
-  padding: 0.24rem 0.82rem;
-  border-radius: var(--radius-pill);
-  margin-bottom: 0.65rem;
-}
-
-.section-title {
-  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
-  font-weight: 500;
-  color: var(--text-primary);
-  margin-bottom: 0.7rem;
-}
-
-/* Intro editorial en cursiva ligera estilo guía Evernex */
-.section-desc {
-  font-size: 0.96rem;
-  font-weight: 300;
-  color: var(--text-body);
-  line-height: 1.7;
-  max-width: 780px;
-}
-
-/* Bloque de cita / definición destacada con comillas verdes Evernex */
-.evernex-pullquote {
-  position: relative;
-  background-color: var(--bg-secondary);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-  padding: 1.65rem 1.85rem 1.65rem 4.2rem;
-  margin: 1.5rem 0 1.85rem;
-  border: 1px solid var(--border-subtle);
-}
-
-.evernex-pullquote::before {
-  content: "“";
-  position: absolute;
-  left: 1.25rem;
-  top: 0.85rem;
-  font-size: 3.8rem;
-  line-height: 1;
-  font-weight: 600;
-  color: var(--brand-green);
-  font-family: Georgia, serif;
-}
-
-/* Caja "Puntos clave" con borde corporativo #003A70 exacta a Evernex */
-.evernex-keypoints-box {
-  background-color: var(--bg-callout);
-  border: 2px solid var(--brand-navy-callout);
-  border-radius: 10px;
-  padding: 1.35rem 1.5rem;
-  margin: 1.5rem 0;
-}
-
-.evernex-keypoints-box h3 {
-  color: var(--brand-navy-callout);
-  font-size: 1.08rem;
-  margin-bottom: 0.65rem;
-}
-
-/* Banner del módulo interno (2 columnas limpias) */
 .module-hero-banner {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 1.75rem;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
   align-items: center;
-  background-color: var(--bg-surface-soft);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-home-banner {
+  grid-template-columns: 0.88fr 1.32fr;
+  gap: 2.2rem;
+  padding: 2rem;
+}
+
+.web-tutorial-section {
+  background-color: var(--bg-secondary);
+  border: 2px solid var(--brand-green);
+  border-radius: var(--radius-lg);
   padding: 1.75rem;
-  margin-bottom: 1.85rem;
+  margin-bottom: 2.2rem;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.8rem;
+  align-items: center;
+}
+
+.video-embed-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.video-embed-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .module-figure {
-  margin: 0;
-  border-radius: 16px;
+  position: relative;
+  border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
+  background: linear-gradient(135deg, #064e3b, #0f172a);
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .module-figure img {
   width: 100%;
-  height: auto;
-  display: block;
+  height: 260px;
   object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.hero-team-figure {
+  min-height: 360px;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  background: #0f172a;
+}
+
+.hero-team-figure img {
+  width: 100%;
+  height: auto;
+  min-height: 360px;
+  max-height: 490px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.module-figure:hover img {
+  transform: scale(1.02);
 }
 
 .module-figure-caption {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  padding: 0.55rem 0.75rem;
-  text-align: center;
-  background: var(--bg-secondary);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(15, 23, 42, 0.88));
+  color: #f8fafc;
+  padding: 0.8rem 1rem 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 500;
 }
 
-/* ==========================================================================
-   6. BOTONES PÍLDORA (PILL CTAs) ESTILO EVERNEX
-   ========================================================================== */
+.hero-logos-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  margin-bottom: 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-logos-strip img {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--brand-green-light);
+  color: var(--brand-green-dark);
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+[data-theme="dark"] .hero-eyebrow {
+  color: #6ee7b7;
+}
+
+.hero-title {
+  font-size: clamp(1.65rem, 2.7vw, 2.3rem);
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 0.9rem;
+  letter-spacing: -0.02em;
+}
+
+.hero-title .highlight {
+  color: var(--brand-green);
+}
+
+.hero-lead {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.35rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 0.5rem;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.64rem 1.35rem;
-  border-radius: var(--radius-pill);
-  font-family: inherit;
+  gap: 0.45rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
   font-size: 0.9rem;
-  font-weight: 500;
-  border: 1.5px solid transparent;
   cursor: pointer;
-  text-decoration: none !important;
+  border: 1px solid transparent;
   transition: var(--transition);
-  line-height: 1.2;
+  text-decoration: none !important;
+  font-family: inherit;
 }
 
 .btn-primary {
   background-color: var(--brand-green);
-  color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(73, 174, 84, 0.24);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
 }
 
 .btn-primary:hover {
-  background-color: var(--brand-navy);
-  color: #ffffff !important;
+  background-color: var(--brand-green-dark);
   transform: translateY(-1px);
 }
 
 .btn-secondary {
   background-color: var(--bg-secondary);
-  color: var(--text-primary) !important;
+  color: var(--text-primary);
   border-color: var(--border-color);
 }
 
 .btn-secondary:hover {
   border-color: var(--brand-green);
-  color: var(--brand-green) !important;
-  background-color: rgba(73, 174, 84, 0.06);
+  color: var(--brand-green);
 }
 
 .btn-uns {
-  background-color: var(--brand-navy);
-  color: #ffffff !important;
-  border-color: var(--brand-navy);
+  background-color: var(--brand-uns);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(200, 30, 50, 0.25);
 }
 
 .btn-uns:hover {
-  background-color: var(--brand-green);
-  border-color: var(--brand-green);
-  color: #ffffff !important;
-}
-
-[data-theme="dark"] .btn-uns {
-  background-color: #c7e8f8;
-  color: #0d2a36 !important;
-  border-color: #c7e8f8;
-}
-
-[data-theme="dark"] .btn-uns:hover {
-  background-color: var(--brand-green);
-  border-color: var(--brand-green);
-  color: #ffffff !important;
+  background-color: var(--brand-uns-dark);
+  transform: translateY(-1px);
 }
 
 .btn-youtube {
-  background-color: #fef2f2;
-  color: #dc2626 !important;
-  border-color: #fecaca;
+  background-color: #dc2626;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
 }
 
 .btn-youtube:hover {
-  background-color: #dc2626;
-  color: #ffffff !important;
-  border-color: #dc2626;
-}
-
-/* ==========================================================================
-   7. GRIDS, TARJETAS REDONDEADAS (20PX), LISTAS CON PUNTOS VERDES Y TABLAS
-   ========================================================================== */
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.35rem;
-}
-
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.grid-4,
-.stats-grid-4 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.2rem;
+  background-color: #b91c1c;
+  transform: translateY(-1px);
 }
 
 .stats-grid-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 1.75rem 0 2.1rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.2rem;
 }
 
-.card,
-.checklist-card,
-.contact-box-card,
-.wizard-box {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-  transition: var(--transition);
-}
-
-.card:hover {
-  box-shadow: var(--shadow-lg);
-  border-color: rgba(73, 174, 84, 0.38);
-}
-
-.contact-box-card {
-  background-color: var(--bg-surface-soft);
-  margin-bottom: 1.65rem;
-}
-
-.card h3 {
-  font-size: 1.08rem;
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
-
-.card p {
-  font-size: 0.9rem;
-  color: var(--text-body);
-}
-
-.card-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background-color: var(--brand-green-light);
-  color: var(--brand-green);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.35rem;
-  margin-bottom: 0.9rem;
-}
-
-.card-thumb {
-  border-radius: 14px;
-  margin-bottom: 1rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.card-num-badge {
-  position: absolute;
-  top: 0.65rem;
-  left: 0.65rem;
-  background: rgba(13, 42, 54, 0.75);
-  color: #c7e8f8;
-  font-size: 0.7rem;
-  font-weight: 500;
-  padding: 0.16rem 0.6rem;
-  border-radius: var(--radius-pill);
-}
-
-/* KPIs Estadísticos limpios con acento superior */
 .stat-item {
   background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-top: 4px solid var(--brand-green);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 1.3rem 1.2rem;
+  padding: 1.1rem;
   box-shadow: var(--shadow-sm);
 }
 
-.stat-item.stat-info {
-  border-top-color: #005b96;
-}
-
-.stat-item.stat-alert {
-  border-top-color: var(--brand-navy);
-}
-
 .stat-value {
-  font-size: 1.75rem;
-  font-weight: 500;
-  color: var(--text-primary);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--brand-green);
   line-height: 1.15;
-  margin-bottom: 0.35rem;
+}
+
+.stat-item.stat-alert .stat-value {
+  color: var(--brand-uns);
+}
+
+.stat-item.stat-info .stat-value {
+  color: var(--brand-blue);
 }
 
 .stat-label {
-  font-size: 0.82rem;
-  color: var(--text-body);
-  line-height: 1.45;
-  margin-bottom: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-top: 0.3rem;
+  font-weight: 500;
 }
 
 .stat-source {
   display: block;
   font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--brand-green);
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+  font-style: italic;
 }
 
-/* Listas con viñetas circulares verdes #49AE54 exactas a Evernex */
-.card-list {
-  list-style: none;
+.section-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-green);
+  background-color: var(--brand-green-light);
+  padding: 0.22rem 0.68rem;
+  border-radius: 6px;
+  margin-bottom: 0.55rem;
+}
+
+[data-theme="dark"] .section-badge {
+  color: #6ee7b7;
+}
+
+.section-title {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 800;
+  margin-bottom: 0.55rem;
+  color: var(--text-primary);
+}
+
+.section-desc {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.grid-2 {
   display: grid;
-  gap: 0.55rem;
-  margin-top: 0.65rem;
-  font-size: 0.89rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+}
+
+.card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--brand-green);
+}
+
+.card-thumb {
+  width: 100%;
+  height: 145px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  position: relative;
+}
+
+.card-num-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--brand-green-light);
+  color: var(--brand-green-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 0.9rem;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .card-icon {
+  color: #6ee7b7;
+}
+
+.card h3 {
+  font-size: 1.06rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.card-list {
+  margin-top: 0.7rem;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
 }
 
 .card-list li {
-  position: relative;
-  padding-left: 1.35rem;
-  line-height: 1.58;
-}
-
-.card-list li::before {
-  content: "";
-  position: absolute;
-  left: 0.2rem;
-  top: 0.58rem;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--brand-green);
-}
-
-.tutorial-steps-ol {
-  padding-left: 1.25rem;
-  display: grid;
-  gap: 0.5rem;
-  font-size: 0.87rem;
-  color: var(--text-body);
-}
-
-/* Badges Píldora */
-.device-card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 0.65rem;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.68rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.72rem;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.badge-green {
-  background-color: var(--brand-green-light);
-  color: #287d32;
-}
-
-[data-theme="dark"] .badge-green {
-  color: #7be385;
-}
-
-.badge-blue {
-  background-color: #dff2fc;
-  color: #0b4a6f;
-}
-
-[data-theme="dark"] .badge-blue {
-  background-color: #133c52;
-  color: #c7e8f8;
-}
-
-.badge-amber {
-  background-color: #fef3c7;
-  color: #92400e;
-}
-
-.badge-danger {
-  background-color: #fee2e2;
-  color: #991b1b;
-}
-
-[data-theme="dark"] .badge-danger {
-  background-color: #3b181e;
-  color: #fca5a5;
-}
-
-.device-detail-box {
-  margin-top: auto;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--border-subtle);
-  font-size: 0.82rem;
-  display: grid;
-  gap: 0.35rem;
-}
-
-/* Tablas con líneas limpias #E7E7E7 al estilo Evernex */
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.84rem;
-  background-color: var(--bg-secondary);
-}
-
-.data-table th,
-.data-table td {
-  border: 1px solid var(--border-subtle);
-  padding: 0.78rem 0.95rem;
-  text-align: left;
-  vertical-align: top;
-}
-
-.data-table th {
-  font-weight: 500;
-  color: var(--text-primary);
-  background-color: var(--bg-surface-soft);
-}
-
-/* ==========================================================================
-   8. COMPONENTES INTERACTIVOS (TUTORIALES, FILTROS, WIZARD, CALCULADORA)
-   ========================================================================== */
-.web-tutorial-section {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 1.8rem;
-  align-items: center;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 1.85rem;
-  box-shadow: var(--shadow-md);
-  margin-bottom: 1.8rem;
+  margin-bottom: 0.45rem;
 }
 
 .tutorial-detail-panel {
-  display: none;
   margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-subtle);
+  padding: 1.15rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--brand-green);
+  display: none;
+  animation: fadeSlideIn 0.22s ease-out;
 }
 
 .tutorial-detail-panel.open {
@@ -1348,231 +923,343 @@ code {
 
 .tutorial-detail-panel h4 {
   font-size: 0.94rem;
-  color: var(--text-primary);
-  margin: 0.65rem 0 0.35rem;
+  color: var(--brand-green);
+  margin: 0.85rem 0 0.4rem;
 }
 
-.filter-tabs,
+.tutorial-detail-panel h4:first-child {
+  margin-top: 0;
+}
+
+.tutorial-steps-ol {
+  padding-left: 1.25rem;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.tutorial-steps-ol li {
+  margin-bottom: 0.48rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.84rem;
+  background-color: var(--bg-secondary);
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--border-color);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+}
+
+.data-table th {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
 .protocol-subtabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.5rem;
 }
 
-.filter-tab,
 .protocol-subtab-btn {
-  background-color: var(--bg-surface-soft);
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
   border: 1px solid var(--border-color);
-  color: var(--text-primary);
-  padding: 0.48rem 1rem;
-  border-radius: var(--radius-pill);
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 500;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 700;
   cursor: pointer;
   transition: var(--transition);
+  font-family: inherit;
 }
 
-.filter-tab:hover,
-.protocol-subtab-btn:hover {
-  border-color: var(--brand-green);
-  color: var(--brand-green);
-}
-
-.filter-tab.active,
+.protocol-subtab-btn:hover,
 .protocol-subtab-btn.active {
-  background-color: var(--brand-navy);
-  border-color: var(--brand-navy);
+  background-color: var(--brand-uns);
   color: #ffffff;
-}
-
-[data-theme="dark"] .filter-tab.active,
-[data-theme="dark"] .protocol-subtab-btn.active {
-  background-color: var(--brand-green);
-  border-color: var(--brand-green);
+  border-color: var(--brand-uns);
 }
 
 .protocol-panel {
   display: none;
+  animation: fadeSlideIn 0.22s ease-out;
 }
 
 .protocol-panel.active {
   display: block;
 }
 
-/* Línea de Tiempo Ciclo de Vida (ACV) */
 .acv-timeline {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.85rem;
-  margin-top: 0.85rem;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.9rem;
+  margin-top: 1.25rem;
 }
 
 .acv-step {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-top: 4px solid var(--brand-green);
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   padding: 1.1rem;
-  box-shadow: var(--shadow-sm);
 }
 
 .acv-step-num {
   display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 500;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background-color: var(--bg-tertiary);
   color: var(--brand-green);
-  margin-bottom: 0.3rem;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
 }
 
 .acv-step h4 {
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   margin-bottom: 0.35rem;
 }
 
 .acv-step p {
-  font-size: 0.8rem;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
 }
 
-/* Asistente Diagnóstico */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.filter-tab {
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  padding: 0.46rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-tab:hover,
+.filter-tab.active {
+  background-color: var(--brand-green);
+  color: #ffffff;
+  border-color: var(--brand-green);
+}
+
+.device-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-bottom: 0.7rem;
+}
+
+.badge {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+}
+
+.badge-green {
+  background-color: var(--brand-green-light);
+  color: var(--brand-green-dark);
+}
+
+[data-theme="dark"] .badge-green {
+  color: #6ee7b7;
+}
+
+.badge-danger {
+  background-color: var(--bg-danger-soft);
+  color: var(--brand-danger);
+}
+
+.badge-amber {
+  background-color: var(--bg-warning-soft);
+  color: var(--brand-amber);
+}
+
+.badge-blue {
+  background-color: var(--bg-accent-soft);
+  color: var(--brand-blue);
+}
+
+.device-detail-box {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.84rem;
+}
+
+.device-detail-box p {
+  font-size: 0.83rem;
+  margin-bottom: 0.35rem;
+}
+
+.wizard-box {
+  background-color: var(--bg-secondary);
+  border: 2px solid var(--brand-green);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-md);
+}
+
 .wizard-controls {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
   gap: 1rem;
   align-items: end;
+  margin-bottom: 1.4rem;
 }
 
-.wizard-output {
-  margin-top: 1.35rem;
-  padding: 1.35rem;
-  background-color: var(--bg-surface-soft);
-  border-radius: 16px;
-  border: 1px solid var(--border-subtle);
-}
-
-.wizard-steps-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.95rem;
-  margin-top: 0.95rem;
-}
-
-.wizard-step-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 1rem;
-}
-
-.wizard-step-card h4 {
-  font-size: 0.92rem;
-  color: var(--brand-green);
-  margin-bottom: 0.3rem;
-}
-
-.wizard-step-card p {
-  font-size: 0.82rem;
-}
-
-/* Formularios y Checklist */
 .form-group label {
   display: block;
-  font-size: 0.83rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.38rem;
   color: var(--text-primary);
-  margin-bottom: 0.35rem;
 }
 
 .form-control {
   width: 100%;
-  padding: 0.65rem 0.9rem;
+  padding: 0.62rem 0.85rem;
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background-color: var(--bg-primary);
   color: var(--text-primary);
+  font-size: 0.9rem;
   font-family: inherit;
-  font-size: 0.88rem;
-  transition: var(--transition);
 }
 
 .form-control:focus {
   outline: none;
   border-color: var(--brand-green);
-  box-shadow: 0 0 0 3px rgba(73, 174, 84, 0.14);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+}
+
+.wizard-output {
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  padding: 1.3rem;
+  border-left: 5px solid var(--brand-green);
+}
+
+.wizard-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 0.95rem;
+}
+
+.wizard-step-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem;
+}
+
+.wizard-step-card h4 {
+  font-size: 0.9rem;
+  color: var(--brand-green);
+  margin-bottom: 0.35rem;
+}
+
+.wizard-step-card p {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.checklist-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.45rem;
 }
 
 .check-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.65rem;
-  padding: 0.65rem 0.8rem;
-  border-radius: 12px;
-  background-color: var(--bg-surface-soft);
-  border: 1px solid var(--border-subtle);
-  margin-bottom: 0.5rem;
-  font-size: 0.86rem;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border-subtle);
   cursor: pointer;
 }
 
+.check-item:last-child {
+  border-bottom: none;
+}
+
 .check-item input[type="checkbox"] {
-  margin-top: 0.22rem;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2rem;
   accent-color: var(--brand-green);
-  width: 16px;
-  height: 16px;
+  cursor: pointer;
 }
 
 .alert-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.8rem;
-  padding: 1rem 1.15rem;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.3rem;
   margin-top: 1rem;
-  font-size: 0.86rem;
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
 }
 
 .alert-danger {
   background-color: var(--bg-danger-soft);
-  border: 1px solid #fecaca;
-  color: #991b1b;
-}
-
-[data-theme="dark"] .alert-danger {
-  border-color: #7f1d1d;
-  color: #fecaca;
-}
-
-.alert-warning {
-  background-color: var(--bg-callout);
-  border: 2px solid var(--brand-navy-callout);
+  border: 1px solid var(--brand-danger);
   color: var(--text-primary);
 }
 
-/* Calculadora de Impacto Ambiental en Petrol Navy (#0D2A36) + Sky Blue */
+.alert-warning {
+  background-color: var(--bg-warning-soft);
+  border: 1px solid var(--brand-amber);
+  color: var(--text-primary);
+}
+
+.alert-info {
+  background-color: var(--bg-accent-soft);
+  border: 1px solid var(--brand-blue);
+  color: var(--text-primary);
+}
+
 .calc-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 1.5rem;
+  gap: 1.65rem;
   align-items: start;
 }
 
 .calc-inputs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 0.85rem;
 }
 
 .calc-item {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  padding: 1rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
-  box-shadow: var(--shadow-sm);
+  gap: 0.5rem;
 }
 
 .calc-item-info strong {
@@ -1581,109 +1268,70 @@ code {
 }
 
 .calc-item-info span {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
-.calc-input {
-  width: 72px;
-  padding: 0.48rem;
+.calc-item input {
+  width: 68px;
+  padding: 0.4rem;
   text-align: center;
   border: 1px solid var(--border-color);
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 500;
-  background: var(--bg-surface-soft);
+  border-radius: 6px;
+  background-color: var(--bg-primary);
   color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.95rem;
 }
 
 .calc-result-panel {
-  background: linear-gradient(150deg, #0d2a36 0%, #143d4e 100%);
-  color: #ffffff;
+  background: linear-gradient(145deg, #064e3b, #0f172a);
+  color: #f8fafc;
   border-radius: var(--radius-lg);
-  padding: 1.75rem;
+  padding: 1.55rem;
   box-shadow: var(--shadow-lg);
 }
 
 .calc-total-weight {
-  font-size: 2.5rem;
-  font-weight: 500;
-  color: #49ae54;
-  line-height: 1.15;
-  margin-top: 0.3rem;
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #34d399;
+  line-height: 1.1;
 }
 
 .calc-metrics-list {
+  margin-top: 1.05rem;
   display: grid;
-  gap: 0.75rem;
-  margin-top: 1.15rem;
+  gap: 0.7rem;
 }
 
 .calc-metric-box {
-  background: rgba(199, 232, 248, 0.1);
-  border: 1px solid rgba(199, 232, 248, 0.24);
-  border-radius: 14px;
-  padding: 0.8rem 0.95rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
 }
 
 .calc-metric-box strong {
-  color: #c7e8f8;
-  font-size: 0.94rem;
+  color: #6ee7b7;
+  font-size: 1rem;
 }
 
-/* Bibliografía y Paginador inferior */
-.ref-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
+.contact-box-card {
+  background-color: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.75rem;
 }
 
-.ref-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  padding: 1.25rem;
-  box-shadow: var(--shadow-sm);
-  font-size: 0.86rem;
-}
-
-.ref-card strong {
-  display: block;
-  margin-bottom: 0.35rem;
-}
-
-.ref-card a {
-  display: inline-block;
-  margin-top: 0.45rem;
-  font-size: 0.79rem;
-  word-break: break-all;
-}
-
-.module-pager {
-  margin-top: 2.2rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-}
-
-.module-step-indicator {
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
-/* Constancia / Ticket de Donación */
 .dropoff-ticket {
-  margin-top: 1.5rem;
-  background: var(--bg-surface-soft);
-  border: 2px solid var(--brand-navy);
+  background-color: var(--bg-secondary);
+  border: 2px dashed var(--brand-uns);
   border-radius: var(--radius-md);
-  padding: 1.5rem;
+  padding: 1.4rem;
+  margin-top: 1.4rem;
 }
 
 .ticket-header {
@@ -1691,214 +1339,103 @@ code {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1rem;
+  gap: 0.8rem;
+  padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--border-color);
+  margin-bottom: 0.9rem;
 }
 
-/* ==========================================================================
-   9. FOOTER CORPORATIVO 2 NIVELES EN PETROL NAVY (#0D2A36) ESTILO EVERNEX
-   ========================================================================== */
-.site-footer {
-  margin-top: auto;
-  background-color: #0d2a36;
-  color: #c7e8f8;
-  padding: 3.2rem 0 1.8rem;
-}
-
-.evernex-upper-footer {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 2.5rem;
-  align-items: center;
-  padding-bottom: 2.6rem;
-  border-bottom: 1px solid rgba(199, 232, 248, 0.2);
-  margin-bottom: 2.2rem;
-}
-
-.evernex-upper-footer h2 {
-  color: #c7e8f8;
-  font-size: 1.65rem;
-  font-weight: 500;
-  margin-bottom: 0.65rem;
-}
-
-.evernex-upper-footer p {
-  color: #c7e8f8;
-  font-size: 0.92rem;
-  opacity: 0.9;
-}
-
-/* Botón píldora borde verde ancho completo exacto al footer de Evernex */
-.evernex-footer-outline-cta {
-  margin-top: 1.35rem;
-  width: 100%;
-  max-width: 460px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.6rem 0.7rem 0.6rem 1.35rem;
-  background: transparent;
-  border: 2px solid #49ae54;
-  border-radius: var(--radius-pill);
-  color: #49ae54 !important;
-  font-family: inherit;
-  font-size: 0.94rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.evernex-footer-outline-cta:hover {
-  background-color: #49ae54;
-  color: #ffffff !important;
-}
-
-/* Cuadrícula 2x2 de cajas con borde #C7E8F8 en el footer */
-.evernex-footer-boxes {
+.ref-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.evernex-footer-box {
-  background: #0d2a36;
-  border: 1px solid #c7e8f8;
-  border-radius: 20px;
-  padding: 1.15rem 1rem;
-  text-align: center;
-  color: #c7e8f8;
-  cursor: pointer;
-  font-family: inherit;
-  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-}
-
-.evernex-footer-box:hover {
-  transform: scale(1.04);
-  border-color: #ffffff;
-  background: #123746;
-}
-
-.evernex-footer-box-icon {
-  font-size: 1.65rem;
-  display: block;
-  margin-bottom: 0.35rem;
-}
-
-.evernex-footer-box span {
+.ref-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--brand-blue);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
   font-size: 0.86rem;
-  font-weight: 500;
-  color: #c7e8f8;
+}
+
+.ref-card strong {
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.ref-card a {
+  word-break: break-all;
+  font-size: 0.8rem;
+}
+
+.site-footer {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  padding: 2.5rem 0 1.75rem;
+  font-size: 0.86rem;
+  margin-top: auto;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr 0.8fr;
+  grid-template-columns: 1.4fr 1fr 1fr;
   gap: 2rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.6rem;
 }
 
 .site-footer h4 {
-  color: #49ae54;
+  color: #ffffff;
   font-size: 0.98rem;
-  font-weight: 500;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.7rem;
 }
 
 .footer-authors {
   list-style: none;
   display: grid;
-  gap: 0.42rem;
-  font-size: 0.84rem;
-  color: #c7e8f8;
-}
-
-.footer-authors a {
-  color: #c7e8f8 !important;
-  font-weight: 300;
-}
-
-.footer-authors a:hover {
-  color: #49ae54 !important;
-  text-decoration: underline;
+  gap: 0.28rem;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(199, 232, 248, 0.18);
-  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 1.1rem;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.8rem;
   font-size: 0.78rem;
-  color: #9ec5d8;
+  color: #94a3b8;
 }
 
-/* Botón flotante circular Back-to-Top con anillo verde Evernex */
-.back-to-top-fab {
-  position: fixed;
-  right: 1.35rem;
-  bottom: 1.35rem;
-  z-index: 940;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: rgba(73, 174, 84, 0.12);
-  box-shadow: inset 0 0 0 2px rgba(73, 174, 84, 0.5);
-  color: var(--brand-green);
-  border: none;
-  font-size: 1.1rem;
-  cursor: pointer;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(4px);
-  transition: var(--transition);
-}
-
-.back-to-top-fab.visible {
-  display: inline-flex;
-}
-
-.back-to-top-fab:hover {
-  background-color: var(--brand-green);
-  color: #ffffff;
-}
-
-/* ==========================================================================
-   10. PANTALLA DE ENTRADA (AUTH GATE) REDISEÑADA EN PETROL NAVY + BLANCO
-   ========================================================================== */
+/* PANTALLA DE ENTRADA (INICIO EDITORIAL, LIMPIO Y PROFESIONAL) */
 .auth-gate-screen {
   min-height: 100vh;
-  background: linear-gradient(135deg, #eef7fc 0%, #ffffff 55%, #e8f6ea 100%);
+  background-color: #f6f7f6;
+  color: #111827;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2rem 1.25rem;
 }
 
-[data-theme="dark"] .auth-gate-screen {
-  background: linear-gradient(135deg, #06131a 0%, #0d2a36 100%);
-}
-
 .auth-gate-card {
   width: 100%;
-  max-width: 960px;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 20px 50px rgba(13, 42, 54, 0.12);
+  max-width: 920px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: 1.05fr 0.95fr;
   overflow: hidden;
 }
 
 .auth-gate-brand {
-  background-color: #0d2a36;
-  background-image: radial-gradient(circle at 85% 18%, rgba(73, 174, 84, 0.25) 0%, transparent 55%);
-  color: #ffffff;
-  padding: 2.75rem 2.5rem;
+  background-color: #fafbfa;
+  border-right: 1px solid #e5e7eb;
+  padding: 2.6rem 2.4rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1908,74 +1445,64 @@ code {
 .auth-gate-logos {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  background: #ffffff;
-  padding: 0.38rem 0.8rem;
-  border-radius: 12px;
-  width: fit-content;
+  gap: 0.9rem;
 }
 
 .auth-gate-logos img {
-  height: 40px;
+  height: 46px;
   width: auto;
   object-fit: contain;
 }
 
 .auth-gate-kicker {
-  font-size: 0.77rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #49ae54;
-  margin-bottom: 0.6rem;
+  color: #047857;
+  margin-bottom: 0.65rem;
 }
 
 .auth-gate-brand h1 {
-  font-size: 1.78rem;
+  font-size: 1.7rem;
   line-height: 1.25;
-  font-weight: 500;
-  color: #ffffff;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
   margin-bottom: 0.85rem;
 }
 
 .auth-gate-brand p {
-  font-size: 0.91rem;
-  color: #c7e8f8;
+  font-size: 0.93rem;
+  color: #475569;
   line-height: 1.65;
-}
-
-.auth-gate-brand p strong {
-  color: #ffffff;
 }
 
 .auth-gate-highlights {
   list-style: none;
   display: grid;
   gap: 0.55rem;
-  margin-top: 1.3rem;
-  font-size: 0.86rem;
-  color: #e2f1f8;
+  margin-top: 1.25rem;
+  font-size: 0.87rem;
+  color: #334155;
 }
 
 .auth-gate-highlights li {
   display: flex;
-  align-items: center;
-  gap: 0.55rem;
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
 .auth-gate-highlights li::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #49ae54;
-  flex-shrink: 0;
+  content: "—";
+  color: #059669;
+  font-weight: 700;
 }
 
 .auth-gate-meta {
-  font-size: 0.76rem;
-  color: #9ec5d8;
-  border-top: 1px solid rgba(199, 232, 248, 0.2);
+  font-size: 0.78rem;
+  color: #64748b;
+  border-top: 1px solid #e5e7eb;
   padding-top: 1rem;
 }
 
@@ -1989,81 +1516,78 @@ code {
 .auth-mode-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background-color: var(--bg-tertiary);
+  background-color: #f1f5f9;
   padding: 4px;
-  border-radius: var(--radius-pill);
-  margin-bottom: 1.45rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
 }
 
 .auth-mode-tab {
   border: none;
   background: transparent;
   padding: 0.55rem 0.75rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--text-secondary);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
   cursor: pointer;
   font-family: inherit;
   transition: var(--transition);
 }
 
 .auth-mode-tab.active {
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-  box-shadow: 0 2px 8px rgba(13, 42, 54, 0.08);
+  background-color: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .auth-field {
-  margin-bottom: 0.95rem;
+  margin-bottom: 1rem;
 }
 
 .auth-field label {
   display: block;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  margin-bottom: 0.32rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.35rem;
 }
 
-.auth-field input,
-.auth-field select {
+.auth-field input {
   width: 100%;
-  padding: 0.68rem 0.95rem;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  font-size: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.92rem;
   font-family: inherit;
-  color: var(--text-primary);
-  background-color: var(--bg-primary);
-  transition: var(--transition);
+  color: #0f172a;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.auth-field input:focus,
-.auth-field select:focus {
+.auth-field input:focus {
   outline: none;
-  border-color: var(--brand-green);
-  box-shadow: 0 0 0 3px rgba(73, 174, 84, 0.15);
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
 }
 
 .auth-submit-btn {
   width: 100%;
-  padding: 0.78rem 1.2rem;
+  padding: 0.78rem 1rem;
   border: none;
-  border-radius: var(--radius-pill);
-  background-color: var(--brand-green);
+  border-radius: 8px;
+  background-color: #0f172a;
   color: #ffffff;
   font-size: 0.94rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   font-family: inherit;
-  transition: var(--transition);
-  margin-top: 0.35rem;
-  box-shadow: 0 5px 16px rgba(73, 174, 84, 0.28);
+  transition: background-color 0.2s ease;
+  margin-top: 0.25rem;
 }
 
 .auth-submit-btn:hover {
-  background-color: var(--brand-navy);
+  background-color: #1e293b;
 }
 
 .auth-submit-btn:disabled {
@@ -2072,36 +1596,182 @@ code {
 }
 
 .auth-feedback {
-  margin-top: 0.85rem;
-  font-size: 0.83rem;
+  margin-top: 0.9rem;
+  font-size: 0.84rem;
   font-weight: 500;
   min-height: 1.25rem;
 }
 
 .auth-feedback.error {
-  color: #dc2626;
+  color: #b91c1c;
 }
 
 .auth-feedback.success {
-  color: var(--brand-green);
+  color: #047857;
 }
 
-/* ==========================================================================
-   11. UTILIDADES MULTIMEDIA, LITE YOUTUBE, QR E IMPRESIÓN
-   ========================================================================== */
+.user-session-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: #e2e8f0;
+}
+
+.app-hidden {
+  display: none !important;
+}
+
+@media (max-width: 820px) {
+  .auth-gate-card {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-gate-brand {
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1.8rem 1.5rem;
+  }
+
+  .auth-gate-form-pane {
+    padding: 1.8rem 1.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .module-hero-banner,
+  .hero-home-banner,
+  .web-tutorial-section,
+  .calc-grid,
+  .grid-3,
+  .grid-4,
+  .stats-grid-4,
+  .acv-timeline,
+  .wizard-controls,
+  .wizard-steps-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-team-figure {
+    min-height: 260px;
+  }
+
+  .hero-team-figure img {
+    min-height: 260px;
+  }
+
+  .grid-2,
+  .ref-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-menu-btn {
+    display: inline-block;
+  }
+
+  .nav-menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 0.6rem;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .calc-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .header-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* MEJORAS DE OPTIMIZACIÓN, ACCESIBILIDAD, LITE YOUTUBE, QR E IMPRESIÓN */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-theme="dark"] .auth-gate-screen {
+  background-color: #0b131e;
+  color: #f1f5f9;
+}
+[data-theme="dark"] .auth-gate-card {
+  background-color: #131f2e;
+  border-color: #334155;
+}
+[data-theme="dark"] .auth-gate-brand {
+  background-color: #0f1a27;
+  border-color: #334155;
+}
+[data-theme="dark"] .auth-gate-brand h1,
+[data-theme="dark"] .auth-field label {
+  color: #f1f5f9;
+}
+[data-theme="dark"] .auth-gate-brand p,
+[data-theme="dark"] .auth-gate-highlights {
+  color: #cbd5e1;
+}
+[data-theme="dark"] .auth-mode-tabs {
+  background-color: #0b131e;
+}
+[data-theme="dark"] .auth-mode-tab {
+  color: #94a3b8;
+}
+[data-theme="dark"] .auth-mode-tab.active {
+  background-color: #1c2d42;
+  color: #ffffff;
+}
+[data-theme="dark"] .auth-field input,
+[data-theme="dark"] .auth-field select {
+  background-color: #0b131e;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+[data-theme="dark"] .auth-submit-btn {
+  background-color: #10b981;
+  color: #06281e;
+}
+
+.auth-field select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
 .pass-input-wrap {
   position: relative;
   display: flex;
   align-items: center;
 }
-
 .pass-input-wrap input {
   padding-right: 2.8rem !important;
 }
-
 .pass-toggle-btn {
   position: absolute;
-  right: 0.65rem;
+  right: 0.55rem;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -2114,63 +1784,59 @@ code {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background-color: #0d2a36;
+  background-color: #0f172a;
   background-size: cover;
   background-position: center;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-color);
 }
-
 .yt-lite-facade::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(13, 42, 54, 0.22) 0%, rgba(13, 42, 54, 0.62) 100%);
+  background: linear-gradient(180deg, rgba(15,23,42,0.25) 0%, rgba(15,23,42,0.55) 100%);
 }
-
 .yt-lite-play-btn {
   position: relative;
   z-index: 2;
-  width: 66px;
-  height: 46px;
-  background-color: var(--brand-green);
-  border-radius: 999px;
-  border: 2px solid #ffffff;
+  width: 68px;
+  height: 48px;
+  background-color: #dc2626;
+  border-radius: 12px;
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.38);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+  cursor: pointer;
 }
-
 .yt-lite-facade:hover .yt-lite-play-btn {
   transform: scale(1.08);
-  background-color: #0d2a36;
+  background-color: #b91c1c;
 }
-
 .yt-lite-play-btn::after {
   content: "";
   border-style: solid;
-  border-width: 9px 0 9px 16px;
+  border-width: 10px 0 10px 18px;
   border-color: transparent transparent transparent #ffffff;
   margin-left: 3px;
 }
-
 .yt-lite-caption {
   position: absolute;
   bottom: 0.75rem;
-  left: 0.9rem;
-  right: 0.9rem;
+  left: 0.85rem;
+  right: 0.85rem;
   z-index: 2;
   color: #ffffff;
-  font-size: 0.79rem;
-  font-weight: 500;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.7);
 }
 
 .photo-preview-box {
@@ -2181,18 +1847,27 @@ code {
   padding: 0.55rem 0.75rem;
   background: var(--bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 8px;
 }
-
 .photo-preview-box.visible {
   display: inline-flex;
 }
-
 .photo-preview-box img {
-  width: 56px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.module-top-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
 }
 
 .impact-strip {
@@ -2201,12 +1876,11 @@ code {
   gap: 0.75rem;
   align-items: center;
   justify-content: space-between;
-  background-color: var(--bg-tertiary);
+  background: linear-gradient(90deg, rgba(5,150,105,0.12), rgba(2,132,199,0.1));
   border: 1px solid var(--border-color);
-  border-left: 5px solid var(--brand-green);
-  border-radius: 16px;
-  padding: 0.95rem 1.25rem;
-  margin-bottom: 1.4rem;
+  border-radius: 12px;
+  padding: 0.85rem 1.15rem;
+  margin-bottom: 1.3rem;
   font-size: 0.86rem;
 }
 
@@ -2217,118 +1891,22 @@ code {
   justify-content: center;
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 0.55rem;
   text-align: center;
 }
-
 .ticket-qr-box small {
   font-size: 0.68rem;
-  color: #0d2a36;
-  font-weight: 600;
+  color: #334155;
+  font-weight: 700;
   margin-top: 0.25rem;
 }
 
-/* ==========================================================================
-   12. RESPONSIVE DESIGN Y ACCESIBILIDAD
-   ========================================================================== */
-@media (max-width: 1260px) {
-  .sticky-side-tab {
-    display: none;
-  }
-}
-
-@media (max-width: 1060px) {
-  .evernex-guide-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .evernex-sky-sidebar {
-    position: static;
-    order: 2;
-  }
-
-  .evernex-hero-grid,
-  .evernex-upper-footer,
-  .module-hero-banner,
-  .web-tutorial-section,
-  .calc-grid,
-  .grid-3,
-  .stats-grid-4,
-  .acv-timeline,
-  .wizard-controls,
-  .wizard-steps-grid,
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .mobile-menu-btn {
-    display: inline-flex;
-  }
-
-  .modules-nav-bar {
-    padding: 0;
-    border-top: none;
-  }
-
-  .nav-menu {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 0.75rem 0 1rem;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .nav-menu.open {
-    display: flex;
-  }
-}
-
-@media (max-width: 820px) {
-  .auth-gate-card,
-  .grid-2,
-  .grid-4,
-  .ref-list,
-  .calc-inputs,
-  .evernex-footer-boxes {
-    grid-template-columns: 1fr;
-  }
-
-  .auth-gate-brand,
-  .auth-gate-form-pane {
-    padding: 1.9rem 1.5rem;
-  }
-
-  .header-top-row {
-    flex-wrap: wrap;
-  }
-
-  .contact-header-pill {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 @media print {
-  .reading-progress-track,
   .top-bar,
   .site-header,
-  .sticky-side-tab,
-  .evernex-hero-bleed,
   .search-bar-section,
-  .evernex-sky-sidebar,
   .site-footer,
-  .back-to-top-fab,
   .module-hero-banner,
   .contact-box-card,
   #universityDropoffForm,
@@ -2339,17 +1917,16 @@ code {
   .no-print-btn {
     display: none !important;
   }
-  body, .container, .evernex-guide-layout, .card {
+  body, main.container, .card {
     background: #ffffff !important;
-    color: #0d2a36 !important;
+    color: #0f172a !important;
     box-shadow: none !important;
     border: none !important;
     padding: 0 !important;
     margin: 0 !important;
-    display: block !important;
   }
   .dropoff-ticket {
-    border: 2px solid #0d2a36 !important;
+    border: 2px solid #0f172a !important;
     padding: 1.25rem !important;
     page-break-inside: avoid;
   }

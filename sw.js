@@ -1,4 +1,4 @@
-const CACHE_NAME = "raee-episi-uns-v3";
+const CACHE_NAME = "raee-episi-uns-v4";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
