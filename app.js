@@ -901,20 +901,114 @@ document.addEventListener("DOMContentLoaded", () => {
     dropDeliveryDate.value = tomorrow.toISOString().split("T")[0];
   }
 
+  let uploadedPhotoFile = null;
   let uploadedPhotoDataUrl = "";
   const dropDevicePhoto = document.getElementById("dropDevicePhoto");
   dropDevicePhoto?.addEventListener("change", (e) => {
     const file = e.target.files?.[0];
     if (!file) {
+      uploadedPhotoFile = null;
       uploadedPhotoDataUrl = "";
       return;
     }
+    uploadedPhotoFile = file;
     const reader = new FileReader();
     reader.onload = () => {
       uploadedPhotoDataUrl = String(reader.result || "");
     };
     reader.readAsDataURL(file);
   });
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function compressImageToBlob(file, maxDimension = 1280, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const objectUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        let { width, height } = img;
+        if (width > maxDimension || height > maxDimension) {
+          if (width >= height) {
+            height = Math.round((height * maxDimension) / width);
+            width = maxDimension;
+          } else {
+            width = Math.round((width * maxDimension) / height);
+            height = maxDimension;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve({ blob: file, dataUrl: uploadedPhotoDataUrl });
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+        canvas.toBlob(
+          (blob) => {
+            if (blob) resolve({ blob, dataUrl });
+            else resolve({ blob: file, dataUrl });
+          },
+          "image/jpeg",
+          quality
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error("No se pudo procesar la imagen."));
+      };
+      img.src = objectUrl;
+    });
+  }
+
+  async function uploadDevicePhotoToSupabase(file) {
+    if (!file) return { fotoUrl: null, fotoPath: null };
+
+    const { blob, dataUrl } = await compressImageToBlob(file, 1280, 0.82);
+    const uniqueSuffix = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const filePath = `equipos/raee_${uniqueSuffix}.jpg`;
+
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/storage/v1/object/donaciones-fotos/${filePath}`,
+        {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            "Content-Type": blob.type || "image/jpeg",
+            "x-upsert": "false"
+          },
+          body: blob
+        }
+      );
+
+      if (res.ok) {
+        return {
+          fotoUrl: `${SUPABASE_URL}/storage/v1/object/public/donaciones-fotos/${filePath}`,
+          fotoPath: filePath
+        };
+      }
+    } catch (_) {
+      // Fallback a imagen comprimida si Storage no responde
+    }
+
+    // Fallback compacto si falla el bucket
+    const compact = await compressImageToBlob(file, 720, 0.68);
+    return {
+      fotoUrl: compact.dataUrl || dataUrl || null,
+      fotoPath: null
+    };
+  }
 
   async function callSupabaseDonationRpc(rpcName, payload) {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${rpcName}`, {
@@ -963,17 +1057,24 @@ document.addEventListener("DOMContentLoaded", () => {
       .map(
         (item) => `
         <article class="card" style="padding:1.1rem;">
+          ${
+            item.foto_url
+              ? `<div style="margin:-1.1rem -1.1rem 0.85rem -1.1rem; overflow:hidden; border-radius:12px 12px 0 0; border-bottom:1px solid var(--border-subtle); background:var(--bg-tertiary);">
+                  <img src="${escapeHtml(item.foto_url)}" alt="Foto de ${escapeHtml(item.marca_modelo)}" style="width:100%; height:155px; object-fit:cover; display:block;" loading="lazy" />
+                </div>`
+              : ""
+          }
           <div class="device-card-meta">
-            <span class="badge badge-danger">${item.codigo_raee}</span>
-            <span class="badge badge-green">Coordinación: ${item.numero_coordinacion}</span>
+            <span class="badge badge-danger">${escapeHtml(item.codigo_raee)}</span>
+            <span class="badge badge-green">Coordinación: ${escapeHtml(item.numero_coordinacion)}</span>
           </div>
-          <h4 style="font-size:0.98rem; margin-bottom:0.25rem;">${item.categoria_dispositivo}</h4>
-          <p style="font-size:0.86rem; font-weight:700; color:var(--text-primary); margin-bottom:0.3rem;">${item.marca_modelo}</p>
-          <p style="font-size:0.82rem;">${item.observaciones}</p>
+          <h4 style="font-size:0.98rem; margin-bottom:0.25rem;">${escapeHtml(item.categoria_dispositivo)}</h4>
+          <p style="font-size:0.86rem; font-weight:700; color:var(--text-primary); margin-bottom:0.3rem;">${escapeHtml(item.marca_modelo)}</p>
+          <p style="font-size:0.82rem;">${escapeHtml(item.observaciones)}</p>
           <div class="device-detail-box" style="margin-top:0.75rem;">
-            <p><strong>👤 Donante:</strong> ${item.donante_primer_nombre || "Estudiante UNS"}</p>
-            <p><strong>📅 Entrega en EPISI:</strong> ${item.fecha_entrega} · ${item.turno_entrega}</p>
-            <p><strong>📌 Estado:</strong> ${item.estado_dispositivo}</p>
+            <p><strong>👤 Donante:</strong> ${escapeHtml(item.donante_primer_nombre || "Estudiante UNS")}</p>
+            <p><strong>📅 Entrega en EPISI:</strong> ${escapeHtml(item.fecha_entrega)} · ${escapeHtml(item.turno_entrega)}</p>
+            <p><strong>📌 Estado:</strong> ${escapeHtml(item.estado_dispositivo)}</p>
           </div>
         </article>
       `
@@ -1029,11 +1130,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const submitBtn = universityDropoffForm.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
-    if (dropStatusMsg) {
-      dropStatusMsg.textContent = "Guardando donación en la base de datos...";
-    }
 
     try {
+      let fotoUrl = null;
+      let fotoPath = null;
+
+      if (uploadedPhotoFile) {
+        if (dropStatusMsg) {
+          dropStatusMsg.textContent = "Subiendo fotografía del dispositivo a Supabase...";
+        }
+        const uploaded = await uploadDevicePhotoToSupabase(uploadedPhotoFile);
+        fotoUrl = uploaded.fotoUrl;
+        fotoPath = uploaded.fotoPath;
+      }
+
+      if (dropStatusMsg) {
+        dropStatusMsg.textContent = "Guardando ficha y constancia en Supabase...";
+      }
+
       const result = await callSupabaseDonationRpc("registrar_donacion_uns", {
         p_donante_nombre: data.name,
         p_donante_telefono: data.phone,
@@ -1045,7 +1159,9 @@ document.addEventListener("DOMContentLoaded", () => {
         p_fecha_entrega: data.date,
         p_turno_entrega: data.shift,
         p_observaciones: data.notes,
-        p_tiene_foto: Boolean(uploadedPhotoDataUrl)
+        p_tiene_foto: Boolean(fotoUrl || uploadedPhotoDataUrl),
+        p_foto_url: fotoUrl,
+        p_foto_path: fotoPath
       });
 
       if (!result || !result.ok) {
@@ -1057,10 +1173,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const ticketId = result.donacion.codigo_raee;
+      const savedPhotoUrl = result.donacion.foto_url || fotoUrl || uploadedPhotoDataUrl;
       await loadRegisteredDevicesFromDB();
 
       if (dropStatusMsg) {
-        dropStatusMsg.textContent = `✅ ¡Donación guardada en la base de datos! Comunícate al ${data.coordinator} con tu código ${ticketId}.`;
+        dropStatusMsg.textContent = `✅ ¡Ficha y fotografía guardadas en Supabase! Comunícate al ${data.coordinator} con tu código ${ticketId}.`;
       }
 
       const waText = `Hola, registré mi donación con código *${ticketId}* para dejarla en la EPISI - UNS (${data.category}: ${data.brand}).`;
@@ -1076,42 +1193,51 @@ document.addEventListener("DOMContentLoaded", () => {
                 <img src="assets/logo-episi.png" alt="Logo EPISI" style="height:38px; width:auto; background:#fff; padding:4px; border-radius:6px;" />
                 <div>
                   <strong style="display:block; font-size:1rem;">CONSTANCIA DE DONACIÓN DE DISPOSITIVO · EPISI - UNS</strong>
-                  <span style="font-size:0.8rem; color:var(--text-muted);">Proyecto de Gestión y Reutilización de RAEE · Registrado en Base de Datos</span>
+                  <span style="font-size:0.8rem; color:var(--text-muted);">Proyecto de Gestión y Reutilización de RAEE · Guardada en Supabase</span>
                 </div>
               </div>
-              <span class="badge badge-danger" style="font-size:0.9rem; padding:0.35rem 0.75rem;">Código: ${ticketId}</span>
+              <span class="badge badge-danger" style="font-size:0.9rem; padding:0.35rem 0.75rem;">Código: ${escapeHtml(ticketId)}</span>
             </div>
 
             <div class="grid-2" style="font-size:0.88rem;">
               <div>
-                <p><strong>👤 Donante:</strong> ${data.name}</p>
-                <p><strong>📱 Teléfono del Donante:</strong> ${data.phone}</p>
-                <p><strong>📞 Línea de Coordinación UNS:</strong> ${data.coordinator} (992863544 · 960724968 · 900721790)</p>
-                <p><strong>📅 Fecha y Turno de Entrega:</strong> ${data.date} (${data.shift})</p>
+                <p><strong>👤 Donante:</strong> ${escapeHtml(data.name)}</p>
+                <p><strong>📱 Teléfono del Donante:</strong> ${escapeHtml(data.phone)}</p>
+                <p><strong>📞 Línea de Coordinación UNS:</strong> ${escapeHtml(data.coordinator)} (992863544 · 960724968 · 900721790)</p>
+                <p><strong>📅 Fecha y Turno de Entrega:</strong> ${escapeHtml(data.date)} (${escapeHtml(data.shift)})</p>
               </div>
               <div>
-                <p><strong>💻 Dispositivo donado:</strong> ${data.category}</p>
-                <p><strong>🏷️ Marca / Modelo / Cant.:</strong> ${data.brand}</p>
-                <p><strong>🔍 Estado exterior:</strong> ${data.condition}</p>
-                <p><strong>📝 Observaciones:</strong> ${data.notes}</p>
+                <p><strong>💻 Dispositivo donado:</strong> ${escapeHtml(data.category)}</p>
+                <p><strong>🏷️ Marca / Modelo / Cant.:</strong> ${escapeHtml(data.brand)}</p>
+                <p><strong>🔍 Estado exterior:</strong> ${escapeHtml(data.condition)}</p>
+                <p><strong>📝 Observaciones:</strong> ${escapeHtml(data.notes)}</p>
               </div>
             </div>
 
             ${
-              uploadedPhotoDataUrl
-                ? `<div style="margin-top:0.9rem;"><strong style="font-size:0.82rem; display:block; margin-bottom:0.3rem;">📷 Fotografía adjunta del dispositivo:</strong><img src="${uploadedPhotoDataUrl}" alt="Foto del dispositivo" style="max-height:140px; border-radius:8px; border:1px solid var(--border-color);" /></div>`
+              savedPhotoUrl
+                ? `<div style="margin-top:0.9rem;"><strong style="font-size:0.82rem; display:block; margin-bottom:0.3rem;">📷 Fotografía guardada en Supabase:</strong><img src="${escapeHtml(savedPhotoUrl)}" alt="Foto del dispositivo" style="max-height:180px; border-radius:8px; border:1px solid var(--border-color);" /></div>`
                 : ""
             }
 
             <div style="margin-top:1rem; padding-top:0.8rem; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
               <span style="font-size:0.8rem; color:var(--text-muted);">📍 Pabellón EPISI – Ciudad Universitaria UNS, Av. Pacífico 508, Nuevo Chimbote. (Donación voluntaria; no incluye reparación por encargo ni registro de contraseñas).</span>
               <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">💬 Confirmar por WhatsApp (${data.coordinator})</a>
+                <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">💬 Confirmar por WhatsApp (${escapeHtml(data.coordinator)})</a>
                 <button type="button" class="btn btn-secondary" onclick="window.print()">🖨️ Imprimir Constancia</button>
               </div>
             </div>
           </div>
         `;
+      }
+
+      universityDropoffForm.reset();
+      uploadedPhotoFile = null;
+      uploadedPhotoDataUrl = "";
+      if (dropDeliveryDate) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        dropDeliveryDate.value = tomorrow.toISOString().split("T")[0];
       }
     } catch (err) {
       if (dropStatusMsg) {

@@ -54,6 +54,82 @@
       height: 100%;
       border-radius: 999px;
     }
+    .admin-thumb {
+      width: 64px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      display: block;
+      transition: transform 0.15s ease;
+    }
+    .admin-thumb:hover {
+      transform: scale(1.06);
+    }
+    .status-select {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.45rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      max-width: 175px;
+    }
+    .ficha-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow-y: auto;
+    }
+    .ficha-modal-backdrop.open {
+      display: flex;
+    }
+    .ficha-modal-card {
+      width: 100%;
+      max-width: 760px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.25);
+      padding: 1.75rem;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .ficha-photo-preview {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      display: block;
+    }
+    @media print {
+      body.printing-ficha #adminDashboard,
+      body.printing-ficha #adminLoginScreen,
+      body.printing-ficha .no-print {
+        display: none !important;
+      }
+      body.printing-ficha .ficha-modal-backdrop {
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      body.printing-ficha .ficha-modal-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        max-height: none !important;
+        max-width: 100% !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -160,13 +236,12 @@
             <thead>
               <tr>
                 <th>Código</th>
+                <th>Foto</th>
                 <th>Donante y Contacto</th>
                 <th>Dispositivo / Marca y Modelo</th>
-                <th>Estado</th>
-                <th>Fecha y Turno de Entrega</th>
-                <th>Línea UNS</th>
-                <th>Observaciones</th>
-                <th>Registrado el</th>
+                <th>Estado y Entrega</th>
+                <th>Seguimiento</th>
+                <th>Ficha</th>
               </tr>
             </thead>
             <tbody id="tblDonationsList"></tbody>
@@ -292,12 +367,26 @@
     </main>
   </div>
 
+  <!-- MODAL PARA VER E IMPRIMIR FICHA COMPLETA Y FOTO DEL DISPOSITIVO -->
+  <div class="ficha-modal-backdrop" id="fichaModal" role="dialog" aria-modal="true" aria-labelledby="fichaModalTitle">
+    <div class="ficha-modal-card" id="fichaModalContent"></div>
+  </div>
+
   <script>
     const SUPABASE_URL = "https://yvgksayfgvidmaiswzhi.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_vhUHnfXzLIkCBZi5DzxzFg_25esHwG1";
 
     let adminCreds = null;
     let lastReportData = null;
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function formatDuration(sec) {
       const s = Math.max(0, Number(sec) || 0);
@@ -437,27 +526,103 @@
       document.getElementById("kpiPeakAndReturn").textContent = `Hora pico: ${peakLabel} · Reingreso: ${retPct} %`;
 
       document.getElementById("badgeDonationsCount").textContent = `${donaciones.length} dispositivos`;
+      const statusOptions = [
+        "Pendiente de recepción",
+        "Recibido en EPISI",
+        "En evaluación / Reutilización",
+        "Derivado a canal RAEE"
+      ];
       document.getElementById("tblDonationsList").innerHTML = donaciones.length
         ? donaciones
             .map(
-              (d) => `
+              (d) => {
+                const currentStatus = d.estado_recepcion || "Pendiente de recepción";
+                const optsHtml = statusOptions
+                  .map(
+                    (st) =>
+                      `<option value="${escapeHtml(st)}" ${st === currentStatus ? "selected" : ""}>${escapeHtml(st)}</option>`
+                  )
+                  .join("");
+                const photoHtml = d.foto_url
+                  ? `<img src="${escapeHtml(d.foto_url)}" alt="Foto ${escapeHtml(d.codigo_raee)}" class="admin-thumb" data-open-ficha="${escapeHtml(d.id)}" title="Clic para ampliar foto y ver ficha" />`
+                  : `<span class="admin-muted">Sin foto</span>`;
+                return `
               <tr>
-                <td><span class="badge badge-danger">${d.codigo_raee}</span></td>
                 <td>
-                  <strong>${d.donante_nombre}</strong><br />
-                  <small>Tel.: ${d.donante_telefono}${d.donante_email ? ` · ${d.donante_email}` : ""}</small>
+                  <span class="badge badge-danger">${escapeHtml(d.codigo_raee)}</span><br />
+                  <small class="admin-muted">${formatExactDate(d.fecha_registro)}</small>
                 </td>
-                <td><strong>${d.categoria_dispositivo}</strong><br /><small>${d.marca_modelo}</small></td>
-                <td>${d.estado_dispositivo}</td>
-                <td>${d.fecha_entrega}<br /><small>${d.turno_entrega}</small></td>
-                <td><strong>${d.numero_coordinacion}</strong></td>
-                <td style="max-width:220px;">${d.observaciones}</td>
-                <td>${formatExactDate(d.fecha_registro)}</td>
+                <td>${photoHtml}</td>
+                <td>
+                  <strong>${escapeHtml(d.donante_nombre)}</strong><br />
+                  <small>Tel.: ${escapeHtml(d.donante_telefono)}${d.donante_email ? ` · ${escapeHtml(d.donante_email)}` : ""}</small><br />
+                  <small class="admin-muted">Línea UNS: <strong>${escapeHtml(d.numero_coordinacion)}</strong></small>
+                </td>
+                <td>
+                  <strong>${escapeHtml(d.categoria_dispositivo)}</strong><br />
+                  <small>${escapeHtml(d.marca_modelo)}</small><br />
+                  <small class="admin-muted">${escapeHtml(d.observaciones)}</small>
+                </td>
+                <td>
+                  <small>${escapeHtml(d.estado_dispositivo)}</small><br />
+                  <strong>${escapeHtml(d.fecha_entrega)}</strong><br />
+                  <small>${escapeHtml(d.turno_entrega)}</small>
+                </td>
+                <td>
+                  <select class="status-select" data-donation-status-id="${escapeHtml(d.id)}" aria-label="Estado de recepción de ${escapeHtml(d.codigo_raee)}">
+                    ${optsHtml}
+                  </select>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-secondary" style="font-size:0.78rem; padding:0.42rem 0.7rem;" data-open-ficha="${escapeHtml(d.id)}">📄 Ver Ficha</button>
+                </td>
               </tr>
-            `
+            `;
+              }
             )
             .join("")
-        : `<tr><td colspan="8">Todavía no hay dispositivos donados registrados en la base de datos.</td></tr>`;
+        : `<tr><td colspan="7">Todavía no hay dispositivos donados registrados en la base de datos.</td></tr>`;
+
+      document.querySelectorAll("[data-open-ficha]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const id = el.getAttribute("data-open-ficha");
+          const item = (lastReportData?.donaciones || []).find((x) => x.id === id);
+          if (item) openFichaModal(item);
+        });
+      });
+
+      document.querySelectorAll("[data-donation-status-id]").forEach((sel) => {
+        sel.addEventListener("change", async () => {
+          const id = sel.getAttribute("data-donation-status-id");
+          const newStatus = sel.value;
+          if (!adminCreds || !id) return;
+          sel.disabled = true;
+          try {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/admin_actualizar_estado_donacion`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                apikey: SUPABASE_PUBLISHABLE_KEY
+              },
+              body: JSON.stringify({
+                p_usuario: adminCreds.user,
+                p_password: adminCreds.pass,
+                p_donacion_id: id,
+                p_estado_recepcion: newStatus
+              })
+            });
+            const data = await res.json();
+            if (data && data.ok && lastReportData && Array.isArray(lastReportData.donaciones)) {
+              const target = lastReportData.donaciones.find((x) => x.id === id);
+              if (target) target.estado_recepcion = newStatus;
+            }
+          } catch (_) {
+            alert("No se pudo actualizar el estado en Supabase.");
+          } finally {
+            sel.disabled = false;
+          }
+        });
+      });
 
       document.getElementById("tblRegDay").innerHTML = regDia.length
         ? regDia.map((r) => `<tr><td>${r.dia}</td><td><strong>${r.total}</strong></td></tr>`).join("")
@@ -515,6 +680,103 @@
             .join("")
         : `<tr><td colspan="7">Todavía no hay visitas registradas.</td></tr>`;
     }
+
+    const fichaModal = document.getElementById("fichaModal");
+    const fichaModalContent = document.getElementById("fichaModalContent");
+
+    function closeFichaModal() {
+      fichaModal?.classList.remove("open");
+      document.body.classList.remove("printing-ficha");
+    }
+
+    function openFichaModal(d) {
+      if (!fichaModal || !fichaModalContent) return;
+      const ficha = d.ficha_completa || {};
+      const foto = d.foto_url || ficha.foto_url || "";
+      const waMsg = `Hola ${d.donante_nombre}, te escribimos del proyecto RAEE EPISI - UNS respecto a tu ficha ${d.codigo_raee} (${d.categoria_dispositivo}: ${d.marca_modelo}).`;
+      const waPhone = String(d.donante_telefono || "").replace(/\D/g, "");
+      const waHref = waPhone ? `https://wa.me/51${waPhone}?text=${encodeURIComponent(waMsg)}` : "";
+
+      fichaModalContent.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; padding-bottom:1rem; border-bottom:2px solid #e2e8f0;">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <img src="assets/logo-uns.png" alt="Logo UNS" style="height:40px; width:auto;" />
+            <img src="assets/logo-episi.png" alt="Logo EPISI" style="height:40px; width:auto;" />
+            <div>
+              <h2 id="fichaModalTitle" style="font-size:1.05rem; font-weight:800; color:#0f172a; margin:0;">
+                FICHA Y CONSTANCIA DE DISPOSITIVO · EPISI - UNS
+              </h2>
+              <p style="font-size:0.8rem; color:#475569; margin:0.15rem 0 0;">
+                Proyecto de Gestión de RAEE y Reutilización · Almacenado en Supabase
+              </p>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <span class="badge badge-danger" style="font-size:0.9rem; padding:0.35rem 0.75rem;">${escapeHtml(d.codigo_raee)}</span>
+            <div style="font-size:0.75rem; color:#475569; margin-top:0.3rem;">${escapeHtml(d.estado_recepcion || "Pendiente de recepción")}</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:1.15rem; font-size:0.88rem; gap:1rem;">
+          <div style="background:#f8fafc; padding:1rem; border-radius:10px; border:1px solid #e2e8f0;">
+            <h3 style="font-size:0.86rem; text-transform:uppercase; letter-spacing:0.04em; color:#0f172a; margin-bottom:0.55rem;">Datos del Donante</h3>
+            <p style="margin-bottom:0.35rem;"><strong>Nombre:</strong> ${escapeHtml(d.donante_nombre)}</p>
+            <p style="margin-bottom:0.35rem;"><strong>Teléfono:</strong> ${escapeHtml(d.donante_telefono || "—")}</p>
+            <p style="margin-bottom:0.35rem;"><strong>Correo Gmail:</strong> ${escapeHtml(d.donante_email || "No registrado")}</p>
+            <p style="margin-bottom:0.35rem;"><strong>Línea UNS elegida:</strong> ${escapeHtml(d.numero_coordinacion)}</p>
+            <p style="margin-bottom:0;"><strong>Registrado el:</strong> ${formatExactDate(d.fecha_registro)} (Hora Perú)</p>
+          </div>
+          <div style="background:#f8fafc; padding:1rem; border-radius:10px; border:1px solid #e2e8f0;">
+            <h3 style="font-size:0.86rem; text-transform:uppercase; letter-spacing:0.04em; color:#0f172a; margin-bottom:0.55rem;">Datos del Dispositivo</h3>
+            <p style="margin-bottom:0.35rem;"><strong>Categoría:</strong> ${escapeHtml(d.categoria_dispositivo)}</p>
+            <p style="margin-bottom:0.35rem;"><strong>Marca / Modelo / Cant.:</strong> ${escapeHtml(d.marca_modelo)}</p>
+            <p style="margin-bottom:0.35rem;"><strong>Estado exterior:</strong> ${escapeHtml(d.estado_dispositivo)}</p>
+            <p style="margin-bottom:0.35rem;"><strong>Fecha y turno de entrega:</strong> ${escapeHtml(d.fecha_entrega)} · ${escapeHtml(d.turno_entrega)}</p>
+            <p style="margin-bottom:0;"><strong>Observaciones:</strong> ${escapeHtml(d.observaciones || "—")}</p>
+          </div>
+        </div>
+
+        <div style="margin-top:1.15rem;">
+          <h3 style="font-size:0.86rem; text-transform:uppercase; letter-spacing:0.04em; color:#0f172a; margin-bottom:0.5rem;">📷 Fotografía del Dispositivo</h3>
+          ${
+            foto
+              ? `<img src="${escapeHtml(foto)}" alt="Fotografía de ${escapeHtml(d.codigo_raee)}" class="ficha-photo-preview" />
+                 <div class="no-print" style="margin-top:0.45rem; text-align:right;">
+                   <a href="${escapeHtml(foto)}" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; color:#1d4ed8; font-weight:600;">🔗 Abrir imagen en tamaño completo</a>
+                 </div>`
+              : `<div style="padding:1.25rem; text-align:center; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; color:#64748b; font-size:0.86rem;">El donante no adjuntó fotografía para este dispositivo.</div>`
+          }
+        </div>
+
+        <p style="margin-top:1rem; font-size:0.78rem; color:#475569; border-top:1px solid #e2e8f0; padding-top:0.75rem;">
+          <strong>Declaración:</strong> ${escapeHtml(ficha.declaracion_voluntaria || "Donación voluntaria confirmada (no incluye reparación por encargo ni registro de contraseñas; cuentas personales y SIM/SD retiradas).")}
+        </p>
+
+        <div class="no-print" style="margin-top:1.15rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="btnPrintFichaModal">🖨️ Imprimir / Guardar PDF</button>
+            ${waHref ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">💬 Contactar al Donante</a>` : ""}
+          </div>
+          <button type="button" class="btn btn-secondary" id="btnCloseFichaModal">Cerrar</button>
+        </div>
+      `;
+
+      fichaModal.classList.add("open");
+
+      document.getElementById("btnCloseFichaModal")?.addEventListener("click", closeFichaModal);
+      document.getElementById("btnPrintFichaModal")?.addEventListener("click", () => {
+        document.body.classList.add("printing-ficha");
+        window.print();
+        setTimeout(() => document.body.classList.remove("printing-ficha"), 400);
+      });
+    }
+
+    fichaModal?.addEventListener("click", (e) => {
+      if (e.target === fichaModal) closeFichaModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && fichaModal?.classList.contains("open")) closeFichaModal();
+    });
 
     function downloadCsv(filename, headers, rows) {
       const content = "\uFEFF" + [headers.join(";"), ...rows.map((r) => r.join(";"))].join("\r\n");
@@ -580,9 +842,10 @@
       if (!lastReportData || !(lastReportData.donaciones || []).length) return;
       downloadCsv(
         "Donaciones_Dispositivos_EPISI_UNS.csv",
-        ["CODIGO_RAEE", "DONANTE", "TELEFONO", "EMAIL_GMAIL", "LINEA_COORDINACION", "CATEGORIA", "MARCA_MODELO", "ESTADO", "FECHA_ENTREGA", "TURNO", "OBSERVACIONES", "FECHA_REGISTRO_PERU"],
+        ["CODIGO_RAEE", "ESTADO_RECEPCION", "DONANTE", "TELEFONO", "EMAIL_GMAIL", "LINEA_COORDINACION", "CATEGORIA", "MARCA_MODELO", "ESTADO", "FECHA_ENTREGA", "TURNO", "OBSERVACIONES", "FOTO_URL", "FECHA_REGISTRO_PERU"],
         lastReportData.donaciones.map((d) => [
           d.codigo_raee,
+          `"${(d.estado_recepcion || "Pendiente de recepción").replace(/"/g, '""')}"`,
           `"${(d.donante_nombre || "").replace(/"/g, '""')}"`,
           d.donante_telefono || "",
           d.donante_email || "",
@@ -593,6 +856,7 @@
           d.fecha_entrega || "",
           `"${(d.turno_entrega || "").replace(/"/g, '""')}"`,
           `"${(d.observaciones || "").replace(/"/g, '""')}"`,
+          d.foto_url || "",
           formatExactDate(d.fecha_registro)
         ])
       );
