@@ -1,11 +1,11 @@
 {
   "name": "Gestión y Reutilización de RAEE · EPISI - UNS",
   "short_name": "RAEE EPISI",
-  "description": "Plataforma educativa y de recepción de donaciones RAEE de la Escuela Profesional de Ingeniería de Sistemas e Informática (Universidad Nacional del Santa).",
+  "description": "Plataforma Green IT de economía circular y recepción de donaciones RAEE de la Escuela Profesional de Ingeniería de Sistemas e Informática (Universidad Nacional del Santa).",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f8f6",
-  "theme_color": "#059669",
+  "background_color": "#ffffff",
+  "theme_color": "#0D2A36",
   "lang": "es-PE",
   "icons": [
     {

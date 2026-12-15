@@ -15,15 +15,34 @@ document.addEventListener("DOMContentLoaded", () => {
   const mainNav = document.getElementById("mainNav");
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 
-  // Inyectar miga de pan superior en los módulos 1 al 10 para orientación inmediata
+  // Inyectar miga de pan superior estilo Evernex en los módulos 1 al 10
   moduleViews.forEach((sec, idx) => {
     const viewName = sec.getAttribute("data-view");
     if (viewName && viewName !== "inicio" && !sec.querySelector(".module-top-crumb")) {
+      const titleText = sec.querySelector(".section-title")?.textContent?.trim() || `Sección ${idx}`;
       const crumb = document.createElement("div");
       crumb.className = "module-top-crumb";
-      crumb.innerHTML = `<span style="cursor:pointer; color:var(--brand-green);" data-goto-view="inicio">🏠 Inicio</span> <span>›</span> <span>Módulo ${idx} de 10</span>`;
+      crumb.innerHTML = `<span style="cursor:pointer;" data-goto-view="inicio">Inicio</span> <span>-</span> <span style="cursor:pointer;" data-goto-view="inicio">Guía Green IT EPISI</span> <span>-</span> <span>${escapeHtml(titleText)}</span>`;
       sec.insertBefore(crumb, sec.firstChild);
     }
+  });
+
+  // Barra superior de progreso de lectura (#49AE54) y botón flotante Back-to-Top
+  const readingProgressBar = document.getElementById("readingProgressBar");
+  const backToTopFab = document.getElementById("backToTopFab");
+  window.addEventListener(
+    "scroll",
+    () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      if (readingProgressBar) readingProgressBar.style.width = `${pct.toFixed(1)}%`;
+      if (backToTopFab) backToTopFab.classList.toggle("visible", scrollTop > 320);
+    },
+    { passive: true }
+  );
+  backToTopFab?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   // Fachada ligera para YouTube (ahorra ~800 KB de scripts hasta que el usuario hace clic)
@@ -221,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
       num: 1,
       icon: "📹",
       tag: "SEGURIDAD DEL HOGAR",
-      gradient: "linear-gradient(135deg, #0284c7, #0f172a)",
+      gradient: "linear-gradient(135deg, #0d2a36, #174456)",
       title: "1. Convertir un smartphone viejo en cámara de seguridad",
       videoTitle: "Así VIGILO mi CASA remotamente y en TIEMPO Real con un MÓVIL VIEJO — Alfred Camera",
       videoUrl: "https://www.youtube.com/watch?v=fVIladI5PNc",
@@ -252,7 +271,7 @@ document.addEventListener("DOMContentLoaded", () => {
       num: 2,
       icon: "🎬",
       tag: "MULTIMEDIA Y STREAMING",
-      gradient: "linear-gradient(135deg, #7c3aed, #1e1b4b)",
+      gradient: "linear-gradient(135deg, #112a36, #286e34)",
       title: "2. Crear un centro multimedia con un portátil antiguo",
       videoTitle: "INSTALAR LibreELEC — Convierte tu viejo PC en un centro multimedia Kodi",
       videoUrl: "https://www.youtube.com/watch?v=yFuytcu5BGA",
@@ -285,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
       num: 3,
       icon: "💽",
       tag: "BACKUPS Y ARCHIVOS",
-      gradient: "linear-gradient(135deg, #059669, #064e3b)",
+      gradient: "linear-gradient(135deg, #0d2a36, #2f7d38)",
       title: "3. Transformar un disco duro antiguo en almacenamiento externo",
       videoTitle: "Convierte tu disco duro viejo en un disco externo USB ¡Fácil y rápido!",
       videoUrl: "https://www.youtube.com/watch?v=RNLtc1AChnw",
@@ -316,7 +335,7 @@ document.addEventListener("DOMContentLoaded", () => {
       num: 4,
       icon: "🖼️",
       tag: "DECORACIÓN INTERACTIVA",
-      gradient: "linear-gradient(135deg, #d97706, #451a03)",
+      gradient: "linear-gradient(135deg, #123746, #0d2a36)",
       title: "4. Usar una tablet antigua como marco digital de fotos",
       videoTitle: "Crea fácil un marco digital con una tablet vieja",
       videoUrl: "https://www.youtube.com/watch?v=ypNWam-sH94",
@@ -346,7 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
       num: 5,
       icon: "🌱",
       tag: "IOT Y JARDINERÍA",
-      gradient: "linear-gradient(135deg, #16a34a, #052e16)",
+      gradient: "linear-gradient(135deg, #215e2b, #0d2a36)",
       title: "5. Crear una maceta tecnológica con sensor de humedad",
       videoTitle: "How to make a smart plant with Arduino and an HW-080 humidity sensor?",
       videoUrl: "https://www.youtube.com/watch?v=B_nb781-J4o",
@@ -383,7 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
       num: 6,
       icon: "🎮",
       tag: "EDUCACIÓN DIGITAL",
-      gradient: "linear-gradient(135deg, #0d9488, #134e4a)",
+      gradient: "linear-gradient(135deg, #174456, #0d2a36)",
       title: "6. Preparar una tablet o teléfono para aprendizaje infantil",
       videoTitle: "Tutorial de cómo descargar y usar Khan Academy Kids",
       videoUrl: "https://www.youtube.com/watch?v=bIhEjd-dR1k",
@@ -469,11 +488,11 @@ document.addEventListener("DOMContentLoaded", () => {
             <strong>🎥 Video analizado:</strong> ${item.videoTitle}
           </p>
 
-          <div style="display:flex; gap:0.55rem; flex-wrap:wrap; margin-top:0.9rem;">
-            <a href="${item.videoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-youtube" style="flex:1; font-size:0.84rem; padding:0.58rem 0.85rem;">
-              ▶️ Abrir Video en YouTube
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap; margin-top:0.95rem;">
+            <a href="${item.videoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-youtube-track" style="flex:1; font-size:0.83rem; padding:0.56rem 0.9rem;">
+              ▶️ Ver Video en YouTube
             </a>
-            <button type="button" class="btn btn-secondary toggle-tutorial-btn" data-target="tutorial-panel-${item.num}" style="flex:1; font-size:0.84rem; padding:0.58rem 0.85rem;">
+            <button type="button" class="btn btn-secondary toggle-tutorial-btn" data-target="tutorial-panel-${item.num}" style="flex:1; font-size:0.83rem; padding:0.56rem 0.9rem;">
               📖 Ver Procedimiento
             </button>
           </div>
@@ -508,7 +527,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     });
-    homeReuseGrid.querySelectorAll(".btn-youtube").forEach((link, idx) => {
+    homeReuseGrid.querySelectorAll(".btn-youtube-track").forEach((link, idx) => {
       link.addEventListener("click", () => {
         window.RAEEAnalytics?.trackEducationalEvent("tutorial_youtube", `Video #${idx + 1}`);
       });
@@ -522,7 +541,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       category: "computo",
       icon: "💻",
-      gradient: "linear-gradient(135deg, #1e3a8a, #0f172a)",
+      gradient: "linear-gradient(135deg, #0d2a36, #174456)",
       title: "Laptops, Netbooks y PCs de Escritorio",
       riskBadge: "Plomo, Litio y BFR",
       valueBadge: "Oro, Cobre, RAM y SSD",
@@ -536,7 +555,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       category: "moviles",
       icon: "📱",
-      gradient: "linear-gradient(135deg, #065f46, #0f172a)",
+      gradient: "linear-gradient(135deg, #112a36, #2d7a36)",
       title: "Smartphones, Celulares y Tablets",
       riskBadge: "Litio, Cobalto y Mercurio",
       valueBadge: "Oro, Plata y Paladio",
@@ -550,7 +569,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       category: "componentes",
       icon: "💽",
-      gradient: "linear-gradient(135deg, #0f766e, #0f172a)",
+      gradient: "linear-gradient(135deg, #123746, #1e5f6b)",
       title: "Discos Duros (HDD), SSD y Memorias RAM",
       riskBadge: "Níquel y Soldaduras",
       valueBadge: "Contactos de Oro y Aluminio",
@@ -564,7 +583,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       category: "componentes",
       icon: "🧩",
-      gradient: "linear-gradient(135deg, #991b1b, #0f172a)",
+      gradient: "linear-gradient(135deg, #0d2a36, #255c34)",
       title: "Placas Madre, Sensores y Microcontroladores",
       riskBadge: "Plomo y Cadmio",
       valueBadge: "Oro, Plata, Cobre y Sensores",
@@ -578,7 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       category: "perifericos",
       icon: "🖥️",
-      gradient: "linear-gradient(135deg, #3730a3, #0f172a)",
+      gradient: "linear-gradient(135deg, #0b2f4a, #0d2a36)",
       title: "Monitores LCD/LED y Pantallas",
       riskBadge: "Mercurio y Plomo",
       valueBadge: "Paneles LCD y Cobre",
@@ -592,7 +611,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       category: "perifericos",
       icon: "⌨️",
-      gradient: "linear-gradient(135deg, #1d4ed8, #0f172a)",
+      gradient: "linear-gradient(135deg, #174456, #0d2a36)",
       title: "Teclados, Mouses, Impresoras y Routers",
       riskBadge: "Plásticos BFR y Tóners",
       valueBadge: "Motores, Switches y Cobre",
@@ -606,7 +625,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       category: "energia",
       icon: "🔌",
-      gradient: "linear-gradient(135deg, #b45309, #0f172a)",
+      gradient: "linear-gradient(135deg, #1f4557, #0d2a36)",
       title: "Cargadores, Fuentes de Poder y Cables",
       riskBadge: "PVC y Retardantes",
       valueBadge: "Cobre Electrolítico Puro",
@@ -620,7 +639,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       category: "energia",
       icon: "🔋",
-      gradient: "linear-gradient(135deg, #be123c, #0f172a)",
+      gradient: "linear-gradient(135deg, #3b181e, #0d2a36)",
       title: "Baterías de Litio, Powerbanks y UPS",
       riskBadge: "Alto Riesgo: Litio y Plomo",
       valueBadge: "Litio, Cobalto y Níquel",

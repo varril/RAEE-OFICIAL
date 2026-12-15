@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gestión y Reutilización de RAEE · EPISI - UNS 2026-II</title>
   <meta name="description" content="Plataforma educativa de la EPISI - Universidad Nacional del Santa para promover la reutilización en casa, tutoriales paso a paso, protocolo de recepción de donaciones y manejo seguro de RAEE en Nuevo Chimbote." />
-  <meta name="theme-color" content="#059669" />
+  <meta name="theme-color" content="#0D2A36" />
   <link rel="canonical" href="https://gestion-raee-nc-oficial.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gestion-raee-nc-oficial.vercel.app/" />
@@ -19,14 +19,13 @@
   <link rel="preconnect" href="https://yvgksayfgvidmaiswzhi.supabase.co" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
       try {
         var savedTheme = localStorage.getItem("raee_episi_theme_v1");
-        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+        if (savedTheme === "dark") {
           document.documentElement.setAttribute("data-theme", "dark");
         }
         var savedScale = parseFloat(localStorage.getItem("raee_episi_font_scale_v1") || "1");
@@ -55,26 +54,31 @@
 </head>
 <body>
 
-  <!-- PANTALLA DE ENTRADA (INICIO): ACCESO Y REGISTRO CON CORREO GMAIL -->
+  <!-- BARRA SUPERIOR DE PROGRESO DE LECTURA (#49AE54) -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-bar" id="readingProgressBar"></div>
+  </div>
+
+  <!-- PANTALLA DE ENTRADA (INICIO): ESTÉTICA PETROL NAVY (#0D2A36) + BLANCO PURO -->
   <div class="auth-gate-screen" id="authGateScreen" role="main" aria-label="Acceso a la plataforma RAEE EPISI UNS">
     <div class="auth-gate-card">
       <div class="auth-gate-brand">
         <div>
           <div class="auth-gate-logos">
-            <img src="assets/logo-uns.png" alt="Logo Universidad Nacional del Santa" width="92" height="46" fetchpriority="high" />
+            <img src="assets/logo-uns.png" alt="Logo Universidad Nacional del Santa" width="88" height="44" fetchpriority="high" />
             <div class="logo-divider" aria-hidden="true"></div>
-            <img src="assets/logo-episi.png" alt="Logo EPISI" width="47" height="46" fetchpriority="high" />
+            <img src="assets/logo-episi.png" alt="Logo EPISI" width="44" height="44" fetchpriority="high" />
           </div>
-          <div style="margin-top: 1.4rem;">
-            <div class="auth-gate-kicker">Universidad Nacional del Santa · EPISI</div>
+          <div style="margin-top: 1.55rem;">
+            <div class="auth-gate-kicker">Green IT Universitario · UNS · EPISI</div>
             <h1>Gestión y Reutilización de Dispositivos Electrónicos</h1>
             <p>
-              Ingresa con tu correo de <strong>Gmail</strong> o institucional <strong>@uns.edu.pe</strong> para acceder a las guías prácticas de reutilización en casa, el protocolo de donaciones y los puntos de acopio RAEE en Nuevo Chimbote.
+              Ingresa con tu correo <strong>@gmail.com</strong> o institucional <strong>@uns.edu.pe</strong> para acceder a la guía de economía circular, tutoriales de reutilización y registro de donaciones RAEE en Nuevo Chimbote.
             </p>
             <ul class="auth-gate-highlights">
-              <li>Tutoriales paso a paso para dar nueva vida a tus equipos</li>
-              <li>Diagnóstico interactivo y almacenamiento seguro en casa</li>
-              <li>Protocolo estudiantil de donaciones en la EPISI - UNS</li>
+              <li>Seis guías prácticas paso a paso para reutilizar equipos en casa</li>
+              <li>Asistente de diagnóstico técnico y almacenamiento seguro</li>
+              <li>Trazabilidad con código único y QR para donaciones en la EPISI</li>
             </ul>
           </div>
         </div>
@@ -118,13 +122,13 @@
             </div>
           </div>
 
-          <label id="authConsentGroup" style="display:none; align-items:flex-start; gap:0.5rem; font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.85rem; cursor:pointer;">
-            <input type="checkbox" id="authConsentCheck" checked style="margin-top:0.2rem;" />
+          <label id="authConsentGroup" style="display:none; align-items:flex-start; gap:0.5rem; font-size:0.77rem; color:var(--text-secondary); margin-bottom:0.85rem; cursor:pointer;">
+            <input type="checkbox" id="authConsentCheck" checked style="margin-top:0.2rem; accent-color:var(--brand-green);" />
             <span>Acepto el registro académico de uso y participación conforme a la Ley N.º 29733 de Protección de Datos Personales.</span>
           </label>
 
-          <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.85rem; cursor:pointer;">
-            <input type="checkbox" id="authRememberCheck" checked />
+          <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.79rem; color:var(--text-secondary); margin-bottom:0.9rem; cursor:pointer;">
+            <input type="checkbox" id="authRememberCheck" checked style="accent-color:var(--brand-green);" />
             <span>Recordarme en este dispositivo (desmarca en PCs de laboratorio)</span>
           </label>
 
@@ -135,964 +139,1075 @@
     </div>
   </div>
 
-  <!-- CONTENIDO COMPLETO DE LA PLATAFORMA (SE MUESTRA AL INICIAR SESIÓN) -->
+  <!-- PLATAFORMA COMPLETA (SE MUESTRA AL AUTENTICARSE) -->
   <div id="appContentWrapper" class="app-hidden">
 
-  <div class="top-bar" role="region" aria-label="Información institucional y accesibilidad">
-    <div class="container top-bar-inner">
-      <div class="inst-badge">
-        <span class="uns-pill">UNS</span>
-        <span class="episi-pill">E.A.P.I.S.I. 2026-II</span>
-        <span>“Año de la Esperanza y el Fortalecimiento de la Democracia” · Nuevo Chimbote, Perú</span>
-      </div>
-      <div class="a11y-controls">
-        <span class="user-session-badge" title="Cuenta conectada">
-          <span id="loggedUserEmailText">usuario@gmail.com</span>
-          <button type="button" class="a11y-btn" id="btnUserLogout" style="padding:0.1rem 0.45rem; font-size:0.72rem;">Salir</button>
-        </span>
-        <span class="a11y-label">Texto:</span>
-        <button type="button" class="a11y-btn" id="btnFontDec" title="Reducir tamaño de texto">A-</button>
-        <button type="button" class="a11y-btn active" id="btnFontReset" title="Tamaño normal">A</button>
-        <button type="button" class="a11y-btn" id="btnFontInc" title="Aumentar tamaño de texto">A+</button>
-        <button type="button" class="a11y-btn" id="btnThemeToggle" title="Cambiar tema de color">🌙 Modo Oscuro</button>
+    <!-- PESTAÑA VERTICAL LATERAL DERECHA ESTILO EVERNEX -->
+    <button type="button" class="sticky-side-tab" data-goto-view="entrega-uns" aria-label="Ir a donar un dispositivo en la UNS">
+      DONAR DISPOSITIVO
+    </button>
+
+    <!-- FILA 1: TOPBAR PETROL NAVY (#112A36) CON PASTILLA SKY BLUE (#C7E8F8) -->
+    <div class="top-bar" role="region" aria-label="Barra institucional y accesibilidad">
+      <div class="container top-bar-inner">
+        <div class="inst-badge">
+          <span class="uns-pill">UNS</span>
+          <span class="episi-pill">Green IT · EPISI 2026-II</span>
+          <span>Universidad Nacional del Santa · Nuevo Chimbote, Perú</span>
+        </div>
+        <div class="a11y-controls">
+          <span class="a11y-label">Texto:</span>
+          <button type="button" class="a11y-btn" id="btnFontDec" title="Reducir tamaño de texto">A-</button>
+          <button type="button" class="a11y-btn active" id="btnFontReset" title="Tamaño normal">A</button>
+          <button type="button" class="a11y-btn" id="btnFontInc" title="Aumentar tamaño de texto">A+</button>
+          <button type="button" class="a11y-btn" id="btnThemeToggle" title="Cambiar tema de color">🌙 Modo Oscuro</button>
+          <span class="user-session-badge" title="Cuenta activa">
+            <span id="loggedUserEmailText">usuario@gmail.com</span>
+            <button type="button" class="a11y-btn" id="btnUserLogout">Salir</button>
+          </span>
+        </div>
       </div>
     </div>
-  </div>
 
-  <header class="site-header">
-    <div class="container">
-      <div class="header-top-row">
-        <div class="brand-logos-group" data-goto-view="inicio" role="button" tabindex="0" aria-label="Ir al Inicio">
-          <div class="logo-wrapper">
-            <img src="assets/logo-uns.png" alt="Logo Universidad Nacional del Santa (UNS)" class="logo-uns-img" width="88" height="44" />
-            <div class="logo-divider" aria-hidden="true"></div>
-            <img src="assets/logo-episi.png" alt="Logo Escuela Profesional de Ingeniería de Sistemas e Informática (EPISI)" class="logo-episi-img" width="45" height="44" />
+    <!-- FILA 2: NAVBAR BLANCA CON BOTÓN PÍLDORA VERDE EVERNEX Y FLECHA CIRCULAR -->
+    <header class="site-header">
+      <div class="container">
+        <div class="header-top-row">
+          <div class="brand-logos-group" data-goto-view="inicio" role="button" tabindex="0" aria-label="Ir al Inicio">
+            <div class="logo-wrapper">
+              <img src="assets/logo-uns.png" alt="Logo Universidad Nacional del Santa (UNS)" class="logo-uns-img" width="82" height="40" />
+              <div class="logo-divider" aria-hidden="true"></div>
+              <img src="assets/logo-episi.png" alt="Logo EPISI" class="logo-episi-img" width="41" height="40" />
+            </div>
+            <div class="brand-text">
+              <strong>Gestión de RAEE · EPISI</strong>
+              <span>IT Life &amp; Economía Circular · UNS</span>
+            </div>
           </div>
-          <div class="brand-text">
-            <strong>Gestión y Reutilización de RAEE · EPISI</strong>
-            <span>Universidad Nacional del Santa · Medio Ambiente y Desarrollo Sostenible</span>
+
+          <div class="header-actions">
+            <div class="contact-header-pill" data-goto-view="entrega-uns" role="button" tabindex="0" title="Números de coordinación EPISI">
+              <span class="contact-pill-icon">📞</span>
+              <span>992 863 544 · 960 724 968 · 900 721 790</span>
+            </div>
+
+            <button type="button" class="header-evernex-cta" data-goto-view="entrega-uns">
+              <span>Dejar dispositivo en UNS</span>
+              <span class="evernex-arrow-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </span>
+            </button>
+
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNav">
+              ☰ Secciones
+            </button>
           </div>
         </div>
 
-        <div class="header-actions">
-          <div class="contact-header-pill" data-goto-view="entrega-uns" role="button" tabindex="0" title="Comunícate para dejar tu dispositivo en la UNS">
-            <span class="contact-pill-icon">📞</span>
-            <span>Contacto: 992863544 · 960724968 · 900721790</span>
-          </div>
-          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNav">
-            ☰ Menú
-          </button>
-        </div>
+        <nav class="modules-nav-bar" aria-label="Menú principal">
+          <ul class="nav-menu" id="mainNav">
+            <li><button type="button" class="nav-tab-btn active" data-goto-view="inicio">Inicio</button></li>
+            <li><button type="button" class="nav-tab-btn" data-goto-view="identificacion">¿Qué son los RAEE?</button></li>
+            <li><button type="button" class="nav-tab-btn" data-goto-view="dispositivos-episi">Equipos TI</button></li>
+            <li><button type="button" class="nav-tab-btn" data-goto-view="reutilizacion-casa">Tutoriales en Casa</button></li>
+            <li><button type="button" class="nav-tab-btn" data-goto-view="diagnostico">Diagnóstico</button></li>
+            <li><button type="button" class="nav-tab-btn" data-goto-view="almacenamiento">Almacenamiento</button></li>
+            <li><button type="button" class="nav-tab-btn" data-goto-view="protocolo-donaciones">Protocolo EPISI</button></li>
+            <li><button type="button" class="nav-tab-btn" data-goto-view="puntos-recoleccion">Puntos RAEE</button></li>
+            <li><button type="button" class="nav-tab-btn" data-goto-view="calculadora">Calculadora</button></li>
+            <li><button type="button" class="nav-tab-btn" data-goto-view="fuentes">Fuentes</button></li>
+          </ul>
+        </nav>
       </div>
+    </header>
 
-      <nav class="modules-nav-bar" aria-label="Menú principal">
-        <ul class="nav-menu" id="mainNav">
-          <li><button type="button" class="nav-tab-btn active" data-goto-view="inicio">🏠 Inicio</button></li>
-          <li><button type="button" class="nav-tab-btn" data-goto-view="identificacion">1. ¿Qué son los RAEE?</button></li>
-          <li><button type="button" class="nav-tab-btn" data-goto-view="dispositivos-episi">2. Equipos EPISI</button></li>
-          <li><button type="button" class="nav-tab-btn" data-goto-view="reutilizacion-casa">3. Reutilización en Casa</button></li>
-          <li><button type="button" class="nav-tab-btn" data-goto-view="diagnostico">4. Diagnóstico</button></li>
-          <li><button type="button" class="nav-tab-btn" data-goto-view="almacenamiento">5. Separar y Almacenar</button></li>
-          <li><button type="button" class="nav-tab-btn" data-goto-view="protocolo-donaciones">6. Protocolo de Donaciones</button></li>
-          <li><button type="button" class="nav-tab-btn" data-goto-view="puntos-recoleccion">7. Puntos de Recogida</button></li>
-          <li><button type="button" class="nav-tab-btn" data-goto-view="calculadora">8. Calculadora</button></li>
-          <li><button type="button" class="nav-tab-btn" data-goto-view="fuentes">9. Fuentes</button></li>
-          <li><button type="button" class="nav-tab-btn nav-cta-uns" data-goto-view="entrega-uns">📲 Dejar Dispositivo en la UNS</button></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <section class="search-bar-section" aria-label="Buscador interactivo">
-    <div class="container">
-      <div class="search-bar-wrapper">
-        <div class="search-input-box">
-          <span class="search-icon" aria-hidden="true">🔍</span>
-          <input
-            type="search"
-            id="globalSearchInput"
-            placeholder="Buscar tutoriales o temas: ej. uso de la página, Alfred Camera, LibreELEC, HW-080, protocolo de donaciones, 992863544..."
-            aria-label="Buscar en la plataforma"
-          />
-          <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Limpiar búsqueda">✕</button>
-        </div>
-        <div class="quick-tags">
-          <button type="button" class="quick-tag" data-goto-view="reutilizacion-casa">🎬 Tutoriales en Casa</button>
-          <button type="button" class="quick-tag" data-goto-view="protocolo-donaciones">🛡️ Protocolo de Donaciones</button>
-          <button type="button" class="quick-tag" data-goto-view="entrega-uns">📞 Dejar Equipo en UNS</button>
-          <button type="button" class="quick-tag" data-goto-view="puntos-recoleccion">📍 Puntos en Chimbote</button>
-        </div>
-      </div>
-
-      <div class="search-results-panel" id="searchResultsPanel" role="region" aria-live="polite">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong id="searchResultsCount" style="font-size:0.88rem;">Resultados encontrados:</strong>
-          <button type="button" class="a11y-btn" id="closeSearchPanelBtn" style="background:var(--brand-green); color:#fff;">Cerrar</button>
-        </div>
-        <div class="search-result-list" id="searchResultsList"></div>
-      </div>
-    </div>
-  </section>
-
-  <main class="container">
-
-    <!-- VISTA 0: INICIO -->
-    <section class="module-view active" id="view-inicio" data-view="inicio">
-      <div class="module-hero-banner hero-home-banner">
+    <!-- HERO BANNER FULL-BLEED ESTILO GREEN-IT EVERNEX -->
+    <section class="evernex-hero-bleed" aria-label="Presentación principal">
+      <div class="container evernex-hero-grid">
         <div>
-          <div class="hero-logos-strip">
-            <img src="assets/logo-uns.png" alt="Logo UNS" />
-            <div class="logo-divider"></div>
-            <img src="assets/logo-episi.png" alt="Logo EPISI" />
+          <div class="evernex-hero-meta">
+            <span>🌱 Tecnología sostenible y economía circular · E.A.P.I.S.I. - UNS 2026-II</span>
           </div>
-          <div style="display:block;">
-            <span class="hero-eyebrow">🌱 Escuela Profesional de Ingeniería de Sistemas e Informática · 2026-II</span>
-          </div>
-          <h1 class="hero-title">
-            Gestión de <span class="highlight">RAEE</span> y Reutilización de Dispositivos Electrónicos en la <span class="highlight">EPISI - UNS</span>
+          <h1 class="evernex-hero-title">
+            Tecnología responsable: guía de gestión de RAEE y reutilización electrónica
           </h1>
-          <p class="hero-lead">
-            Plataforma interactiva de orientación ambiental y tecnológica de la <strong>Universidad Nacional del Santa</strong>. Explora tutoriales paso a paso con videos para reutilizar tus equipos en casa, conoce nuestro protocolo de recepción de donaciones y comunícate para entregar dispositivos en la universidad.
+          <p class="evernex-hero-lead">
+            Extiende la vida útil de tus dispositivos desde casa con tutoriales verificados, aplica prácticas seguras de almacenamiento de baterías y conoce el protocolo estudiantil de donaciones de la <strong>Universidad Nacional del Santa</strong>.
           </p>
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary" data-goto-view="reutilizacion-casa">🎬 Ver Tutoriales de Reutilización en Casa</button>
-            <button type="button" class="btn btn-secondary" data-goto-view="protocolo-donaciones">🛡️ Ver Protocolo de Donaciones EPISI</button>
-            <button type="button" class="btn btn-uns" data-goto-view="entrega-uns">📲 Dejar un Dispositivo en la UNS</button>
+            <button type="button" class="header-evernex-cta" data-goto-view="reutilizacion-casa" style="font-size:0.92rem; padding:0.46rem 0.55rem 0.46rem 1.25rem;">
+              <span>Explorar tutoriales paso a paso</span>
+              <span class="evernex-arrow-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </span>
+            </button>
+            <button type="button" class="btn btn-secondary" data-goto-view="protocolo-donaciones" style="background:rgba(199,232,248,0.14); color:#ffffff !important; border-color:rgba(199,232,248,0.38);">
+              Conocer protocolo de donaciones
+            </button>
           </div>
         </div>
 
-        <figure class="module-figure hero-team-figure">
+        <figure class="hero-team-card">
           <img
             src="assets/equipo-raee-episi.jpg"
             srcset="assets/equipo-raee-episi-640w.jpg 640w, assets/equipo-raee-episi.jpg 1024w"
-            sizes="(max-width: 992px) 100vw, 520px"
+            sizes="(max-width: 1060px) 100vw, 480px"
             width="1024"
             height="682"
             decoding="async"
             alt="Equipo de estudiantes de la EPISI - UNS promoviendo la Gestión de RAEE y Reutilización de Dispositivos Electrónicos"
           />
+          <figcaption class="hero-team-caption">Equipo estudiantil EPISI - UNS · Campaña «Reduce, Recicla, Reutiliza»</figcaption>
         </figure>
       </div>
+    </section>
 
-      <!-- TUTORIAL PARA EL USO CORRECTO DE LA PÁGINA WEB -->
-      <section class="web-tutorial-section" id="tutorial-uso-web" aria-labelledby="titulo-tutorial-web">
-        <div>
-          <span class="section-badge">▶️ Guía Rápida de Navegación</span>
-          <h2 class="section-title" id="titulo-tutorial-web" style="font-size: clamp(1.3rem, 2.2vw, 1.7rem);">
-            Tutorial para el uso correcto de la página web
-          </h2>
-          <p class="section-desc" style="font-size: 0.94rem; margin-bottom: 0.9rem;">
-            ¿Es tu primera vez en la plataforma? Mira este video explicativo para aprender a recorrer todas las secciones, encontrar tutoriales de reutilización en casa, usar el asistente de diagnóstico y coordinar la entrega de dispositivos en la <strong>EPISI - UNS</strong>.
+    <!-- BUSCADOR RÁPIDO MINIMALISTA -->
+    <section class="search-bar-section" aria-label="Buscador interactivo">
+      <div class="container">
+        <div class="search-bar-wrapper">
+          <div class="search-input-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="globalSearchInput"
+              placeholder="Buscar guías o equipos: ej. Alfred Camera, LibreELEC, disco SATA, protocolo, batería, 992863544..."
+              aria-label="Buscar en la plataforma"
+            />
+            <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Limpiar búsqueda">✕</button>
+          </div>
+          <div class="quick-tags">
+            <button type="button" class="quick-tag" data-goto-view="reutilizacion-casa">Tutoriales en Casa</button>
+            <button type="button" class="quick-tag" data-goto-view="protocolo-donaciones">Protocolo EPISI</button>
+            <button type="button" class="quick-tag" data-goto-view="calculadora">Simulador de Huella</button>
+            <button type="button" class="quick-tag" data-goto-view="entrega-uns">Dejar Equipo en UNS</button>
+          </div>
+        </div>
+
+        <div class="search-results-panel" id="searchResultsPanel" role="region" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="searchResultsCount" style="font-size:0.88rem;">Resultados encontrados:</strong>
+            <button type="button" class="btn btn-secondary" id="closeSearchPanelBtn" style="padding:0.25rem 0.75rem; font-size:0.78rem;">Cerrar</button>
+          </div>
+          <div class="search-result-list" id="searchResultsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUERPO EDITORIAL EN 2 COLUMNAS: CONTENIDO PRINCIPAL + SIDEBAR AZUL CIELO (#C7E8F8) -->
+    <div class="container evernex-guide-layout">
+      <main class="evernex-main-column">
+
+        <!-- VISTA 0: INICIO -->
+        <section class="module-view active" id="view-inicio" data-view="inicio">
+          <div class="module-top-crumb">
+            <span>Inicio</span> <span>-</span> <span>Recursos EPISI</span> <span>-</span> <span>Guía de Gestión RAEE y Reutilización</span>
+          </div>
+
+          <p class="section-desc" style="font-style:italic; margin-bottom:1.4rem;">
+            La gestión sostenible del hardware permite reducir el impacto ambiental de los residuos electrónicos sin renunciar al aprovechamiento académico y doméstico. Reparar, repotenciar y reutilizar equipos extiende su ciclo de vida útil y evita la liberación de metales pesados en nuestro entorno local en Nuevo Chimbote.
           </p>
-          <ul class="card-list" style="margin-bottom: 1.1rem;">
-            <li><strong>Navegación modular:</strong> Utiliza el menú superior o el buscador rápido para acceder a cada tema sin distracciones.</li>
-            <li><strong>Tutoriales y diagnóstico:</strong> Abre los videos paso a paso y evalúa cómo dar una segunda vida a tus equipos.</li>
-            <li><strong>Donación segura en la UNS:</strong> Revisa el protocolo de donaciones y comunícate con los números de coordinación.</li>
-          </ul>
-          <a href="https://youtu.be/IrlIWoPpPKI?si=xB5_XIocmX7f08OD" target="_blank" rel="noopener noreferrer" class="btn btn-youtube">
-            ▶️ Ver Tutorial en YouTube
-          </a>
-        </div>
 
-        <div class="video-embed-container">
-          <div
-            class="yt-lite-facade"
-            id="ytLiteTutorialWeb"
-            data-yt-id="IrlIWoPpPKI"
-            role="button"
-            tabindex="0"
-            aria-label="Reproducir video: Tutorial para el uso correcto de la página web"
-            style="background-image: url('https://i.ytimg.com/vi/IrlIWoPpPKI/hqdefault.jpg');"
-          >
-            <span class="yt-lite-play-btn" aria-hidden="true"></span>
-            <span class="yt-lite-caption">▶️ Clic para reproducir el tutorial sin salir de la plataforma</span>
-          </div>
-        </div>
-      </section>
+          <!-- CITA DESTACADA ESTILO EVERNEX -->
+          <blockquote class="evernex-pullquote">
+            <strong>¿Cuál es el propósito de esta plataforma?</strong> Orientar de manera práctica a los estudiantes de Ingeniería de Sistemas y vecinos de Nuevo Chimbote para transformar aparatos en desuso en herramientas funcionales en casa, o canalizarlos mediante donación voluntaria y puntos formales autorizados.
+          </blockquote>
 
-      <div class="stats-grid-4">
-        <div class="stat-item stat-alert">
-          <div class="stat-value">62 M t</div>
-          <div class="stat-label">RAEE generados al año en el mundo (solo 22,3 % se recicla formalmente)</div>
-          <span class="stat-source">Global E-waste Monitor (Forti et al., 2024)</span>
-        </div>
-        <div class="stat-item stat-info">
-          <div class="stat-value">+100 mil t</div>
-          <div class="stat-label">Generación anual en el Perú (~6 a 6,5 kg/hab/año; casi 100 mil t de cómputo y móviles)</div>
-          <span class="stat-source">Ministerio del Ambiente (MINAM, 2024)</span>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">25 600 t</div>
-          <div class="stat-label">RAEE reciclados formalmente en Perú en 2024 (frente a 5 700 t en 2020)</div>
-          <span class="stat-source">Sistema Oficial SIGERSOL - MINAM</span>
-        </div>
-        <div class="stat-item stat-alert">
-          <div class="stat-value">4,01 kg</div>
-          <div class="stat-label">Generación domiciliaria por habitante al año en <strong>Nuevo Chimbote</strong></div>
-          <span class="stat-source">Campos Grijalva (2026) - Tesis UNS</span>
-        </div>
-      </div>
-
-      <div style="margin-bottom: 1.2rem;">
-        <span class="section-badge">Contenido Interactivo</span>
-        <h2 class="section-title">Selecciona el Tema que deseas consultar</h2>
-        <p class="section-desc">Accede directamente a cada módulo especializado de la plataforma:</p>
-      </div>
-
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-icon">📘</div>
-          <h3>1. ¿Qué son los RAEE y Ciclo de Vida?</h3>
-          <p>Identifica qué aparatos son RAEE, las 5 fases de su ciclo de vida (ACV), sus riesgos tóxicos y los metales valiosos que contienen.</p>
-          <div style="margin-top:auto; padding-top:1rem;">
-            <button type="button" class="btn btn-secondary" style="width:100%;" data-goto-view="identificacion">Ver ¿Qué son los RAEE? →</button>
-          </div>
-        </article>
-
-        <article class="card" style="border-color:var(--brand-green);">
-          <div class="card-icon">🎬</div>
-          <h3>3. Reutilización en Casa (Tutoriales)</h3>
-          <p>Guías paso a paso con <strong>videos de YouTube en 1 clic</strong>: Alfred Camera, LibreELEC/Kodi, disco externo USB, marco digital, maceta con Arduino HW-080 y Khan Academy Kids.</p>
-          <div style="margin-top:auto; padding-top:1rem;">
-            <button type="button" class="btn btn-primary" style="width:100%;" data-goto-view="reutilizacion-casa">Ver Tutoriales Paso a Paso →</button>
-          </div>
-        </article>
-
-        <article class="card" style="border-color:var(--brand-blue);">
-          <div class="card-icon" style="background:var(--bg-accent-soft); color:var(--brand-blue);">🛡️</div>
-          <h3>6. Protocolo de Donaciones EPISI</h3>
-          <p>Conoce qué hacemos cuando nos entregas un dispositivo: registro con código, 5 destinos posibles, separación segura, protección de datos y entrega en Chimbote.</p>
-          <div style="margin-top:auto; padding-top:1rem;">
-            <button type="button" class="btn btn-secondary" style="width:100%;" data-goto-view="protocolo-donaciones">Ver Protocolo de Donaciones →</button>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-icon">💻</div>
-          <h3>2. Equipos de Ingeniería de Sistemas</h3>
-          <p>Catálogo interactivo de laptops, smartphones, discos duros, RAM, placas, monitores, periféricos y baterías.</p>
-          <div style="margin-top:auto; padding-top:1rem;">
-            <button type="button" class="btn btn-secondary" style="width:100%;" data-goto-view="dispositivos-episi">Ver Equipos EPISI →</button>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-icon">🛠️</div>
-          <h3>4. Diagnóstico y Reparación</h3>
-          <p>Asistente interactivo para saber cómo revisar, repotenciar con SSD/RAM o instalar sistemas ligeros antes de reemplazar tu equipo.</p>
-          <div style="margin-top:auto; padding-top:1rem;">
-            <button type="button" class="btn btn-secondary" style="width:100%;" data-goto-view="diagnostico">Ver Diagnóstico →</button>
-          </div>
-        </article>
-
-        <article class="card" style="border-color:var(--brand-uns);">
-          <div class="card-icon" style="background:var(--bg-danger-soft); color:var(--brand-uns);">📲</div>
-          <h3>Dejar Dispositivo en la UNS</h3>
-          <p>Comunícate a los números <strong>992863544, 960724968 o 900721790</strong> y registra el dispositivo que deseas donar en la universidad.</p>
-          <div style="margin-top:auto; padding-top:1rem;">
-            <button type="button" class="btn btn-uns" style="width:100%;" data-goto-view="entrega-uns">Ver Contacto y Entrega →</button>
-          </div>
-        </article>
-      </div>
-
-      <div class="module-pager">
-        <span class="module-step-indicator">Portada Principal · Inicio</span>
-        <button type="button" class="btn btn-primary" data-goto-view="identificacion">Siguiente: 1. ¿Qué son los RAEE? →</button>
-      </div>
-    </section>
-
-    <!-- VISTA 1 -->
-    <section class="module-view" id="view-identificacion" data-view="identificacion">
-      <div class="module-hero-banner">
-        <div>
-          <span class="section-badge">Módulo 1 · Identificación y Fundamentos</span>
-          <h2 class="section-title">¿Qué son los RAEE y por qué requieren un manejo especial?</h2>
-          <p class="section-desc">
-            Los <strong>Residuos de Aparatos Eléctricos y Electrónicos (RAEE)</strong> son todos aquellos dispositivos que necesitan corriente eléctrica o campos electromagnéticos para funcionar y que han sido descartados porque dejaron de utilizarse, presentan fallas o fueron reemplazados (D.S. N.º 009-2019-MINAM).
-          </p>
-        </div>
-        <figure class="module-figure">
-          <img src="assets/ciclo-vida-raee.png" alt="Ilustración de reciclaje electrónico, minería urbana y cuidado ambiental" width="880" height="491" loading="lazy" decoding="async" />
-          <figcaption class="module-figure-caption">De residuo peligroso a fuente de materiales valiosos mediante la Economía Circular</figcaption>
-        </figure>
-      </div>
-
-      <div class="grid-2">
-        <article class="card" style="border-top: 4px solid var(--brand-danger);">
-          <div class="card-icon" style="background:var(--bg-danger-soft); color:var(--brand-danger);">⚠️</div>
-          <h3>Riesgos a la Salud y al Ambiente (Sustancias Peligrosas)</h3>
-          <p>Según la <strong>Organización Mundial de la Salud (OMS, 2021)</strong>, cuando los equipos electrónicos se arrojan a la basura común, se entierran o se queman informalmente, liberan compuestos tóxicos que contaminan el suelo, el agua y el aire:</p>
-          <ul class="card-list">
-            <li><strong>Plomo (Pb) y Soldaduras:</strong> Presente en placas madre y monitores; afecta el sistema nervioso y renal.</li>
-            <li><strong>Mercurio (Hg) y Cadmio (Cd):</strong> Presentes en pantallas antiguas y baterías recargables; contaminan gravemente el agua.</li>
-            <li><strong>Níquel (Ni) y Litio (Li):</strong> En baterías de laptops y smartphones; riesgo de incendio si se perforan o aplastan.</li>
-            <li><strong>Retardantes de llama bromados (BFR):</strong> En carcasas y cables; al quemarse emiten dioxinas cancerígenas.</li>
-          </ul>
-        </article>
-
-        <article class="card" style="border-top: 4px solid var(--brand-green);">
-          <div class="card-icon">💎</div>
-          <h3>Oportunidad de Economía Circular y Minería Urbana</h3>
-          <p>Bajo la <strong>Teoría de la Economía Circular (PNUMA / Campos Grijalva, 2026)</strong>, un dispositivo electrónico en desuso conserva un alto valor funcional y material que debemos aprovechar antes de descartarlo:</p>
-          <ul class="card-list">
-            <li><strong>Piezas funcionales reutilizables:</strong> Módulos RAM, unidades SSD/HDD, fuentes de poder, ventiladores, pantallas y sensores.</li>
-            <li><strong>Metales preciosos:</strong> Oro (Au), plata (Ag) y paladio (Pd) en procesadores, conectores y placas de circuito impreso (recuperables solo en plantas industriales autorizadas).</li>
-            <li><strong>Metales base reciclables:</strong> Cobre electrolítico (Cu) en cables y motores; aluminio (Al) en disipadores y chasis.</li>
-            <li><strong>Ahorro energético y de carbono:</strong> Reutilizar un equipo evita la huella minera e industrial de fabricar uno nuevo.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div style="margin-top: 2rem;">
-        <h3 style="font-size:1.2rem; margin-bottom:0.4rem;">🔄 Las 5 Fases del Ciclo de Vida de un Equipo Electrónico (ACV)</h3>
-        <div class="acv-timeline">
-          <div class="acv-step"><span class="acv-step-num">Fase 1</span><h4>Extracción Minera</h4><p>Obtención intensiva de litio, cobalto, cobre y tierras raras con alto impacto en los ecosistemas.</p></div>
-          <div class="acv-step"><span class="acv-step-num">Fase 2</span><h4>Fabricación</h4><p>Ensamblaje de chips, pantallas y baterías con elevada demanda energética e hídrica.</p></div>
-          <div class="acv-step"><span class="acv-step-num">Fase 3</span><h4>Distribución</h4><p>Cadena logística internacional de importación y estrategias comerciales de reemplazo constante.</p></div>
-          <div class="acv-step" style="border-top-color: var(--brand-amber);"><span class="acv-step-num">Fase 4 · Crítica</span><h4>Uso y Obsolescencia</h4><p>Condicionado por la <strong>obsolescencia programada</strong>. La reparación y reutilización extienden esta etapa.</p></div>
-          <div class="acv-step" style="border-top-color: var(--brand-blue);"><span class="acv-step-num">Fase 5 · Decisión</span><h4>Fin de Vida (RAEE)</h4><p>Reutilizar en casa/universidad si aún funciona, o entregar a un punto autorizado si es inservible.</p></div>
-        </div>
-      </div>
-
-      <div class="module-pager">
-        <button type="button" class="btn btn-secondary" data-goto-view="inicio">← Volver a Inicio</button>
-        <span class="module-step-indicator">Módulo 1 de 10</span>
-        <button type="button" class="btn btn-primary" data-goto-view="dispositivos-episi">Siguiente: 2. Equipos EPISI →</button>
-      </div>
-    </section>
-
-    <!-- VISTA 2 -->
-    <section class="module-view" id="view-dispositivos-episi" data-view="dispositivos-episi">
-      <div style="margin-bottom: 1.5rem;">
-        <span class="section-badge">Módulo 2 · Pertinencia Académica E.A.P.I.S.I.</span>
-        <h2 class="section-title">Guía Interactiva por Tipo de Dispositivo en Ingeniería de Sistemas</h2>
-        <p class="section-desc">En el Perú, cerca de <strong>100 mil toneladas acumuladas de RAEE provienen de equipos de cómputo y celulares</strong> (MINAM, 2024). Filtra los equipos que utilizas en tus actividades académicas en la EPISI para conocer sus componentes y cómo darles un segundo uso:</p>
-      </div>
-
-      <div class="filter-tabs" role="tablist" aria-label="Filtrar dispositivos por categoría">
-        <button type="button" class="filter-tab active" data-category="todos">Todos los equipos (8)</button>
-        <button type="button" class="filter-tab" data-category="computo">💻 Laptops y PCs</button>
-        <button type="button" class="filter-tab" data-category="moviles">📱 Celulares y Tablets</button>
-        <button type="button" class="filter-tab" data-category="componentes">🧩 Componentes y Hardware</button>
-        <button type="button" class="filter-tab" data-category="perifericos">⌨️ Periféricos y Redes</button>
-        <button type="button" class="filter-tab" data-category="energia">🔋 Cargadores y Baterías</button>
-      </div>
-
-      <div class="grid-4" id="deviceCatalogGrid"></div>
-
-      <div class="module-pager">
-        <button type="button" class="btn btn-secondary" data-goto-view="identificacion">← Anterior: 1. ¿Qué son los RAEE?</button>
-        <span class="module-step-indicator">Módulo 2 de 10</span>
-        <button type="button" class="btn btn-primary" data-goto-view="reutilizacion-casa">Siguiente: 3. Reutilización en Casa →</button>
-      </div>
-    </section>
-
-    <!-- VISTA 3 -->
-    <section class="module-view" id="view-reutilizacion-casa" data-view="reutilizacion-casa">
-      <div class="module-hero-banner">
-        <div>
-          <span class="section-badge">Módulo 3 · Tutoriales Paso a Paso</span>
-          <h2 class="section-title">Reutilización en Casa: Seis Formas de Dar una Segunda Vida a Dispositivos Antiguos</h2>
-          <p class="section-desc">Cada idea cuenta con su <strong>enlace directo al video tutorial en YouTube (se abre con un clic)</strong>, la lista exacta de materiales y el <strong>procedimiento detallado paso a paso</strong> para reutilizar tus smartphones, laptops, discos duros, tablets y placas Arduino en casa.</p>
-        </div>
-        <figure class="module-figure">
-          <img src="assets/reutilizacion-casa.png" alt="Reutilización creativa de smartphones, tablets, discos duros y sensores en el hogar" width="880" height="491" loading="lazy" decoding="async" />
-          <figcaption class="module-figure-caption">Haz clic en cada video de YouTube o despliega el tutorial completo paso a paso</figcaption>
-        </figure>
-      </div>
-
-      <div class="grid-2" id="homeReuseGrid"></div>
-
-      <div class="card" style="margin-top: 1.8rem; background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary)); border-left: 5px solid var(--brand-green);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-          <div style="max-width: 760px;">
-            <h3 style="color:var(--brand-green); margin-bottom:0.35rem;">🌱 ¿Tu dispositivo ya no puede reutilizarse en casa?</h3>
-            <p style="font-size:0.92rem;">Recuerda que cuando un aparato ya no puede ser reutilizado, es crucial entregarlo de forma responsable. Revisa nuestro <strong>Protocolo de Donaciones EPISI</strong> o visita la sección de <strong>Puntos de Recogida</strong> y entrega en la universidad.</p>
-          </div>
-          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" data-goto-view="protocolo-donaciones">🛡️ Ver Protocolo de Donaciones</button>
-            <button type="button" class="btn btn-uns" data-goto-view="entrega-uns">📲 Dejar Equipo en la UNS</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="module-pager">
-        <button type="button" class="btn btn-secondary" data-goto-view="dispositivos-episi">← Anterior: 2. Equipos EPISI</button>
-        <span class="module-step-indicator">Módulo 3 de 10</span>
-        <button type="button" class="btn btn-primary" data-goto-view="diagnostico">Siguiente: 4. Diagnóstico y Reparación →</button>
-      </div>
-    </section>
-
-    <!-- VISTA 4 -->
-    <section class="module-view" id="view-diagnostico" data-view="diagnostico">
-      <div style="margin-bottom: 1.5rem;">
-        <span class="section-badge">Módulo 4 · Hábitos de Revisión y Toma de Decisiones</span>
-        <h2 class="section-title">Asistente Interactivo: ¿Cómo Revisar, Reparar o Reutilizar tu Equipo?</h2>
-        <p class="section-desc">Selecciona el dispositivo electrónico que tienes en desuso o con fallas y su síntoma actual para recibir una orientación técnica paso a paso antes de reemplazarlo o desecharlo:</p>
-      </div>
-
-      <div class="wizard-box">
-        <div class="wizard-controls">
-          <div class="form-group">
-            <label for="wizardDeviceSelect">1. ¿Qué dispositivo electrónico deseas evaluar?</label>
-            <select id="wizardDeviceSelect" class="form-control">
-              <option value="laptop">Laptop o Computadora de Escritorio</option>
-              <option value="celular">Teléfono Celular / Smartphone o Tablet</option>
-              <option value="monitor">Monitor, Impresora o Periférico (Teclado/Mouse)</option>
-              <option value="cargador">Cargador, Fuente de Poder o Cables</option>
-              <option value="almacenamiento">Disco Duro (HDD/SSD), Memoria RAM o Placa Electrónica</option>
-              <option value="bateria">Batería de Litio suelta o UPS</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="wizardStateSelect">2. ¿Cuál es su condición o síntoma actual?</label>
-            <select id="wizardStateSelect" class="form-control">
-              <option value="lento">Funciona pero está muy lento / sistema operativo obsoleto</option>
-              <option value="falla_leve">Tiene una falla parcial (batería dura poco, bisagra, puerto, cable o pantalla)</option>
-              <option value="funcional_antiguo">Funciona bien pero ya compré uno más moderno (guardado en cajón)</option>
-              <option value="inservible">No enciende / placa quemada / daño irreversible o batería hinchada</option>
-            </select>
-          </div>
-          <button type="button" class="btn btn-primary" id="btnRunDiagnosis">🔍 Diagnosticar Equipo</button>
-        </div>
-        <div class="wizard-output" id="wizardOutput" aria-live="polite"></div>
-      </div>
-
-      <div class="grid-4" style="margin-top: 1.8rem;">
-        <div class="card"><div class="card-icon">🚀</div><h3>Repotenciación (SSD + RAM)</h3><p>Cambiar un disco mecánico (HDD) por un <strong>SSD</strong> y limpiar el sistema de enfriamiento devuelve la velocidad a laptops de hace 6 a 8 años.</p></div>
-        <div class="card"><div class="card-icon">🐧</div><h3>Sistemas Ligeros (LibreELEC / Linux)</h3><p>Instalar sistemas ligeros como LibreELEC/Kodi o distribuciones Linux permite seguir usando ordenadores antiguos.</p></div>
-        <div class="card"><div class="card-icon">🔧</div><h3>Recuperación Modular</h3><p>De un equipo donado con placa dañada se pueden rescatar memorias RAM, discos SATA o SSD siguiendo el manual del modelo.</p></div>
-        <div class="card"><div class="card-icon">🤝</div><h3>Donación Universitaria</h3><p>Si el dispositivo aún funciona, comunícate con nosotros para donarlo en la UNS y apoyar a otros estudiantes.</p></div>
-      </div>
-
-      <div class="module-pager">
-        <button type="button" class="btn btn-secondary" data-goto-view="reutilizacion-casa">← Anterior: 3. Reutilización en Casa</button>
-        <span class="module-step-indicator">Módulo 4 de 10</span>
-        <button type="button" class="btn btn-primary" data-goto-view="almacenamiento">Siguiente: 5. Separar y Almacenar →</button>
-      </div>
-    </section>
-
-    <!-- VISTA 5 -->
-    <section class="module-view" id="view-almacenamiento" data-view="almacenamiento">
-      <div class="module-hero-banner">
-        <div>
-          <span class="section-badge">Módulo 5 · Manejo Seguro en el Hogar y Estudio</span>
-          <h2 class="section-title">Cómo Separar y Almacenar Temporalmente tus RAEE</h2>
-          <p class="section-desc">Mientras decides si tus dispositivos en desuso serán reutilizados en casa o donados en la universidad, sigue este protocolo para evitar accidentes con baterías, derrames tóxicos o filtración de tus datos personales.</p>
-        </div>
-        <figure class="module-figure">
-          <img src="assets/almacenamiento-seguro.png" alt="Caja organizadora con almacenamiento seguro de residuos electrónicos y baterías aisladas" width="880" height="491" loading="lazy" decoding="async" />
-          <figcaption class="module-figure-caption">Almacenamiento temporal seguro: caja seca, rotulada y con conectores de baterías aislados</figcaption>
-        </figure>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>📦 Reglas de Separación y Almacenamiento Temporal</h3>
-          <ul class="card-list" style="margin-top:0.5rem;">
-            <li><strong>1. Separa desde el origen:</strong> Nunca mezcles cables, cargadores, pilas, celulares o placas con los residuos domésticos comunes.</li>
-            <li><strong>2. Utiliza una caja exclusiva y rotulada:</strong> Destina un contenedor rígido de cartón o plástico identificado para tus equipos en tránsito.</li>
-            <li><strong>3. Ambiente seco, fresco y bajo sombra:</strong> Evita balcones húmedos, baños o lugares cercanos al calor que puedan sulfatar u oxidar las baterías.</li>
-            <li><strong>4. No quiebres pantallas ni abras fuentes:</strong> Evita romper el cristal de monitores o manipular capacitores de alto voltaje.</li>
-            <li><strong>5. Aísla los polos de las baterías:</strong> Coloca <strong>cinta aislante eléctrica</strong> sobre los contactos metálicos de las baterías extraídas.</li>
-          </ul>
-          <div class="alert-banner alert-danger">
-            <span style="font-size:1.5rem;" aria-hidden="true">🔥</span>
+          <!-- TUTORIAL PARA EL USO CORRECTO DE LA PÁGINA WEB -->
+          <section class="web-tutorial-section" id="tutorial-uso-web" aria-labelledby="titulo-tutorial-web">
             <div>
-              <strong>¡Cuidado con las baterías de Litio hinchadas!</strong>
-              <p style="font-size:0.84rem; margin-top:0.2rem;">Si notas que la batería de tu celular o laptop ha inflamado la carcasa, <strong>no la cargues, enciendas ni perfores</strong>. Aíslala en un recipiente no inflamable lejos de objetos combustibles y entrégala con prioridad en un canal autorizado.</p>
+              <span class="section-badge">Guía Rápida en Video</span>
+              <h2 class="section-title" id="titulo-tutorial-web" style="font-size: 1.45rem;">
+                Tutorial para el uso correcto de la página web
+              </h2>
+              <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 0.85rem;">
+                Recorre en pocos minutos todas las herramientas interactivas, los videos paso a paso, el asistente de diagnóstico y el registro de constancias con código QR para entregas en la <strong>EPISI - UNS</strong>.
+              </p>
+              <ul class="card-list" style="margin-bottom: 1.15rem;">
+                <li><strong>Índice lateral inteligente:</strong> Salta a cualquier sección desde el panel celeste «Ir a la sección».</li>
+                <li><strong>Reutilización verificada:</strong> Despliega materiales, conexiones y procedimientos detallados.</li>
+                <li><strong>Trazabilidad en Supabase:</strong> Genera tu ficha con código QR y verifica su recepción en tiempo real.</li>
+              </ul>
+              <a href="https://youtu.be/IrlIWoPpPKI?si=xB5_XIocmX7f08OD" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <span>Abrir tutorial en YouTube</span>
+              </a>
+            </div>
+
+            <div class="video-embed-container">
+              <div
+                class="yt-lite-facade"
+                id="ytLiteTutorialWeb"
+                data-yt-id="IrlIWoPpPKI"
+                role="button"
+                tabindex="0"
+                aria-label="Reproducir video: Tutorial para el uso correcto de la página web"
+                style="background-image: url('https://i.ytimg.com/vi/IrlIWoPpPKI/hqdefault.jpg');"
+              >
+                <span class="yt-lite-play-btn" aria-hidden="true"></span>
+                <span class="yt-lite-caption">▶️ Reproducir guía de uso en esta misma ventana</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- MÉTRICAS CLAVE -->
+          <div class="stats-grid-4">
+            <div class="stat-item stat-alert">
+              <div class="stat-value">62 M t</div>
+              <div class="stat-label">RAEE generados al año en el mundo (solo 22,3 % con reciclaje formal)</div>
+              <span class="stat-source">Global E-waste Monitor (2024)</span>
+            </div>
+            <div class="stat-item stat-info">
+              <div class="stat-value">+100 mil t</div>
+              <div class="stat-label">Generación anual en Perú (~6 a 6,5 kg/hab/año; cómputo y móviles)</div>
+              <span class="stat-source">MINAM (2024)</span>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">25 600 t</div>
+              <div class="stat-label">RAEE reciclados formalmente en Perú en 2024 (vs. 5 700 t en 2020)</div>
+              <span class="stat-source">SIGERSOL - MINAM</span>
+            </div>
+            <div class="stat-item stat-alert">
+              <div class="stat-value">4,01 kg</div>
+              <div class="stat-label">Generación domiciliaria anual por habitante en <strong>Nuevo Chimbote</strong></div>
+              <span class="stat-source">Campos Grijalva (2026) · UNS</span>
             </div>
           </div>
-        </div>
 
-        <div class="checklist-card">
-          <h3>🔐 Lista Interactiva: Preparación antes de Entregar o Donar tu Dispositivo</h3>
-          <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:0.8rem;">Marca cada paso antes de llevar tu dispositivo a la universidad o a un contenedor RAEE:</p>
-          <div id="storageChecklist">
-            <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>1. Copia de seguridad (Backup):</strong> Respaldé mis documentos, fotos y trabajos académicos de la UNS.</span></label>
-            <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>2. Cierre de sesiones:</strong> Desvinculé mis cuentas personales, correo institucional (<code>@uns.edu.pe</code>), iCloud y Microsoft.</span></label>
-            <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>3. Borrado seguro de datos:</strong> Restablecí el equipo a valores de fábrica o formateé el disco duro/SSD.</span></label>
-            <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>4. Retiro de tarjetas extraíbles:</strong> Extraje el chip SIM y la memoria MicroSD del teléfono o tablet.</span></label>
-            <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>5. Protección de baterías y cables:</strong> Enrollé los cables y cubrí con cinta aislante los terminales de batería.</span></label>
+          <!-- CAJA "PUNTOS CLAVE" CON BORDE #003A70 ESTILO EVERNEX -->
+          <div class="evernex-keypoints-box">
+            <h3>Puntos clave de nuestra estrategia de Economía Circular</h3>
+            <ul class="card-list">
+              <li><strong>Prioridad a la extensión de vida útil:</strong> Antes de reciclar o desechar un aparato funcional, evalúa su repotenciación (SSD/RAM) o un segundo rol en el hogar.</li>
+              <li><strong>Seguridad eléctrica y de datos:</strong> Nunca abras fuentes de poder ni manipules baterías hinchadas; respalda y borra siempre tus cuentas personales antes de donar.</li>
+              <li><strong>Recepción transparente en la EPISI:</strong> Solo recibimos donaciones voluntarias documentadas con código único (<code>RAEE-001</code>), sin ofrecer reparaciones por encargo.</li>
+            </ul>
           </div>
-          <div class="alert-banner alert-warning" style="margin-top:1rem;">
-            <span style="font-size:1.3rem;" aria-hidden="true">✅</span>
+
+          <div style="margin: 1.8rem 0 1.1rem;">
+            <span class="section-badge">Secciones Especializadas</span>
+            <h2 class="section-title">Explora los módulos de la guía</h2>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-icon">📘</div>
+              <h3>1. ¿Qué son los RAEE y Ciclo de Vida?</h3>
+              <p>Definición normativa D.S. N.º 009-2019-MINAM, las 5 etapas del Análisis de Ciclo de Vida (ACV), sustancias tóxicas y minería urbana.</p>
+              <div style="margin-top:auto; padding-top:1rem;">
+                <button type="button" class="btn btn-secondary" data-goto-view="identificacion">Consultar fundamentos →</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">🎬</div>
+              <h3>3. Reutilización en Casa (6 Tutoriales)</h3>
+              <p>Procedimientos paso a paso con videos en YouTube: cámara Wi-Fi Alfred, LibreELEC/Kodi, disco externo USB, marco digital, Arduino HW-080 y Khan Academy Kids.</p>
+              <div style="margin-top:auto; padding-top:1rem;">
+                <button type="button" class="btn btn-primary" data-goto-view="reutilizacion-casa">Abrir tutoriales →</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">💻</div>
+              <h3>2. Catálogo de Equipos TI (EPISI)</h3>
+              <p>Ficha interactiva de laptops, smartphones, unidades HDD/SSD, memorias RAM, placas, monitores, periféricos y baterías.</p>
+              <div style="margin-top:auto; padding-top:1rem;">
+                <button type="button" class="btn btn-secondary" data-goto-view="dispositivos-episi">Explorar catálogo →</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">🛡️</div>
+              <h3>6. Protocolo de Donaciones EPISI</h3>
+              <p>Guía operativa transparente: recepción con código, 5 destinos posibles, separación segura, protección de privacidad y Quinta Ruta en Chimbote.</p>
+              <div style="margin-top:auto; padding-top:1rem;">
+                <button type="button" class="btn btn-secondary" data-goto-view="protocolo-donaciones">Revisar protocolo →</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">🛠️</div>
+              <h3>4. Diagnóstico Técnico Interactivo</h3>
+              <p>Evalúa síntomas frecuentes de lentitud o fallas modulares para decidir entre repotenciar, reutilizar o derivar de forma segura.</p>
+              <div style="margin-top:auto; padding-top:1rem;">
+                <button type="button" class="btn btn-secondary" data-goto-view="diagnostico">Iniciar diagnóstico →</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">📲</div>
+              <h3>Dejar un Dispositivo en la UNS</h3>
+              <p>Coordina por WhatsApp al <strong>992 863 544, 960 724 968 o 900 721 790</strong> y genera tu constancia con código QR conectada a Supabase.</p>
+              <div style="margin-top:auto; padding-top:1rem;">
+                <button type="button" class="btn btn-uns" data-goto-view="entrega-uns">Registrar donación →</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="module-pager">
+            <span class="module-step-indicator">Resumen Principal · Guía Green IT EPISI</span>
+            <button type="button" class="btn btn-primary" data-goto-view="identificacion">Siguiente: 1. ¿Qué son los RAEE? →</button>
+          </div>
+        </section>
+
+        <!-- VISTA 1 -->
+        <section class="module-view" id="view-identificacion" data-view="identificacion">
+          <div class="module-hero-banner">
             <div>
-              <strong id="checklistProgressText">Progreso de preparación: 0 de 5 pasos completados (0 %)</strong>
-              <p style="font-size:0.8rem; margin-top:0.15rem;">Una vez listo tu dispositivo, revisa nuestro Protocolo de Donaciones EPISI o coordina la entrega.</p>
+              <span class="section-badge">Sección 1 · Fundamentos Ambientales</span>
+              <h2 class="section-title">¿Qué son los RAEE y por qué requieren un manejo especializado?</h2>
+              <p class="section-desc">
+                Los <strong>Residuos de Aparatos Eléctricos y Electrónicos (RAEE)</strong> comprenden todos aquellos equipos que utilizan corriente eléctrica o campos electromagnéticos y que han finalizado su uso inicial por falla, desgaste o reemplazo tecnológico (D.S. N.º 009-2019-MINAM).
+              </p>
             </div>
+            <figure class="module-figure">
+              <img src="assets/ciclo-vida-raee.png" alt="Ilustración de reciclaje electrónico, minería urbana y cuidado ambiental" width="880" height="491" loading="lazy" decoding="async" />
+              <figcaption class="module-figure-caption">Transición de residuo peligroso a valorización circular de recursos</figcaption>
+            </figure>
           </div>
-        </div>
-      </div>
 
-      <div class="module-pager">
-        <button type="button" class="btn btn-secondary" data-goto-view="diagnostico">← Anterior: 4. Diagnóstico</button>
-        <span class="module-step-indicator">Módulo 5 de 10</span>
-        <button type="button" class="btn btn-primary" data-goto-view="protocolo-donaciones">Siguiente: 6. Protocolo de Donaciones →</button>
-      </div>
-    </section>
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-icon" style="background:var(--bg-danger-soft); color:var(--brand-danger);">⚠️</div>
+              <h3>Riesgos a la Salud y al Ambiente (Sustancias Peligrosas)</h3>
+              <p>Según la <strong>Organización Mundial de la Salud (OMS, 2021)</strong>, cuando el hardware se desecha con residuos comunes o se quema informalmente, libera compuestos tóxicos persistentes:</p>
+              <ul class="card-list">
+                <li><strong>Plomo (Pb) y Soldaduras:</strong> Presente en placas base y monitores; afecta gravemente el sistema nervioso y renal.</li>
+                <li><strong>Mercurio (Hg) y Cadmio (Cd):</strong> Presentes en pantallas antiguas y acumuladores; contaminan cuerpos de agua subterráneos.</li>
+                <li><strong>Níquel (Ni) y Litio (Li):</strong> En baterías de portátiles y teléfonos; alto riesgo térmico de incendio si se perforan o aplastan.</li>
+                <li><strong>Retardantes de llama bromados (BFR):</strong> En carcasas plásticas y recubrimientos; al incinerarse emiten dioxinas cancerígenas.</li>
+              </ul>
+            </article>
 
-    <!-- VISTA 6 -->
-    <section class="module-view" id="view-protocolo-donaciones" data-view="protocolo-donaciones">
-      <div class="module-hero-banner">
-        <div>
-          <span class="section-badge">Módulo 6 · Guía Operativa del Equipo EPISI - UNS 2026-II</span>
-          <h2 class="section-title">Recepción de Donaciones, Evaluación, Separación Segura y Destino Responsable</h2>
-          <p class="section-desc">Esta guía explica con transparencia <strong>qué haremos cuando las personas nos entreguen sus dispositivos en desuso</strong>. Como estudiantes recibiremos únicamente equipos que la persona decida <strong>donar voluntariamente</strong>: los registraremos, protegeremos los datos, evaluaremos su reutilización y derivaremos responsablemente lo que no pueda aprovecharse. <em>No ofrecemos reparaciones por encargo.</em></p>
-        </div>
-        <figure class="module-figure">
-          <img src="assets/entrega-uns.png" alt="Recepción de donaciones y evaluación segura de dispositivos en la EPISI - UNS" width="880" height="491" loading="lazy" decoding="async" />
-          <figcaption class="module-figure-caption">Proyecto de Gestión y Reutilización de RAEE · EPISI · Universidad Nacional del Santa · Nuevo Chimbote · 2026-II</figcaption>
-        </figure>
-      </div>
-
-      <div class="alert-banner alert-danger" style="margin-top:0; margin-bottom:1.6rem;">
-        <span style="font-size:1.7rem;" aria-hidden="true">🛑</span>
-        <div>
-          <strong style="font-size:1rem;">Regla Principal de Seguridad:</strong>
-          <p style="font-size:0.9rem; margin-top:0.2rem;"><strong>No enciendan, carguen, abran ni desarmen</strong> un equipo si presenta batería hinchada o perforada, calor, fuga, humo, olor extraño, humedad importante o cables expuestos. Aíslenlo del resto y consulten a la persona responsable. Esta guía no sustituye la supervisión docente, un servicio técnico ni un operador autorizado de RAEE.</p>
-        </div>
-      </div>
-
-      <div class="protocol-subtabs" role="tablist" aria-label="Secciones del Protocolo de Donaciones">
-        <button type="button" class="protocol-subtab-btn active" data-protocol-tab="proto-destinos">📋 1. Guía, 5 Destinos y Recepción</button>
-        <button type="button" class="protocol-subtab-btn" data-protocol-tab="proto-separacion">🔧 2. Separación Segura y Piezas</button>
-        <button type="button" class="protocol-subtab-btn" data-protocol-tab="proto-aprovechamiento">💡 3. Ideas de Aprovechamiento</button>
-        <button type="button" class="protocol-subtab-btn" data-protocol-tab="proto-datos">🔐 4. Datos, Oro y Qué NO Abrir</button>
-        <button type="button" class="protocol-subtab-btn" data-protocol-tab="proto-chimbote">🚚 5. Quinta Ruta en Chimbote</button>
-      </div>
-
-      <div class="protocol-panel active" id="proto-destinos">
-        <div class="grid-2" style="margin-bottom:1.5rem;">
-          <article class="card">
-            <h3>🎯 Para qué sirve esta guía</h3>
-            <p>Ofrece un procedimiento de trabajo para cuando el equipo reciba un dispositivo en desuso. Como estudiantes, recibirán únicamente equipos que la persona decida <strong>donar</strong>. Su trabajo será registrarlos, proteger los datos, evaluar si pueden reutilizarse y derivar responsablemente lo que no puedan aprovechar.</p>
-            <p style="margin-top:0.65rem;"><strong>Importante:</strong> No ofrecerán reparaciones por encargo. Solo podrán intentar reparar un equipo donado cuando parezca viable y seguro, bajo supervisión, sin garantizar el resultado.</p>
-          </article>
-          <article class="card" style="border-top:4px solid var(--brand-green);">
-            <h3>📝 Recepción: Pasos Iniciales</h3>
-            <ol class="tutorial-steps-ol" style="margin-top:0.4rem;">
-              <li><strong>Código único y registro:</strong> Asignen un código único, por ejemplo <code>RAEE-001</code>, y registren fecha, tipo de dispositivo, marca/modelo si se identifica, accesorios recibidos y estado exterior.</li>
-              <li><strong>Confirmar donación voluntaria:</strong> Expliquen que no ofrecen reparación por encargo: solo evaluarán si un equipo donado puede reutilizarse o si es posible intentar repararlo, sin garantía. Si la persona solo busca desecharlo, oriéntenla hacia un punto o canal formal. Entreguen constancia de la donación y <strong>no registren contraseñas</strong>.</li>
-              <li><strong>Inspección apagado y privacidad:</strong> Inspeccionen el equipo apagado y desconectado. No revisen archivos ni cuentas personales. Si puede conservar datos, manténganlo separado hasta contar con autorización expresa para borrarlos o retirar el almacenamiento.</li>
-            </ol>
-          </article>
-        </div>
-
-        <h3 style="font-size:1.15rem; margin-bottom:0.85rem;">🧭 Cinco Destinos Posibles para cada Dispositivo Recibido</h3>
-        <div class="grid-3">
-          <div class="card"><span class="badge badge-green" style="align-self:flex-start; margin-bottom:0.45rem;">Destino 1</span><h4>Reutilizar el equipo completo</h4><p>Si fue donado, funciona y es seguro; antes, acuerden y documenten el tratamiento de los datos que pudiera contener.</p></div>
-          <div class="card"><span class="badge badge-blue" style="align-self:flex-start; margin-bottom:0.45rem;">Destino 2</span><h4>Intentar reparar solo equipos donados</h4><p>Únicamente si la falla parece solucionable de manera segura, con herramientas y supervisión adecuadas. Nunca recibir equipos por encargo ni prometer reparación.</p></div>
-          <div class="card"><span class="badge badge-green" style="align-self:flex-start; margin-bottom:0.45rem;">Destino 3</span><h4>Recuperar componentes modulares</h4><p>Retirar piezas que estén diseñadas para extraerse y que puedan probarse para un uso posterior.</p></div>
-          <div class="card"><span class="badge badge-amber" style="align-self:flex-start; margin-bottom:0.45rem;">Destino 4</span><h4>Mantener separado y en evaluación</h4><p>Si no se conoce su estado, contiene datos personales o presenta un posible riesgo.</p></div>
-          <div class="card" style="border-color:var(--brand-uns);"><span class="badge badge-danger" style="align-self:flex-start; margin-bottom:0.45rem;">Destino 5 · Quinta Ruta</span><h4>Derivar a canal autorizado RAEE</h4><p>Entregarlo a una campaña, punto o empresa autorizada para RAEE cuando no sea seguro o aprovechable por el equipo estudiantil.</p></div>
-        </div>
-      </div>
-
-      <div class="protocol-panel" id="proto-separacion">
-        <div class="card" style="margin-bottom:1.5rem;">
-          <h3>🔧 1. Cómo separar las piezas de forma segura</h3>
-          <p style="margin-bottom:0.8rem;">El procedimiento depende de la marca y el modelo. <strong>Consulten la guía de servicio del fabricante antes de abrir el aparato.</strong> Si no disponen de esa guía, no fuercen tapas ni conectores: registren el dispositivo y derívenlo para evaluación técnica.</p>
-          <div class="grid-3">
-            <div class="wizard-step-card"><h4>1. Preparar el área</h4><p>Usen una mesa seca, limpia y despejada, con buena iluminación. Retiren alimentos y bebidas. Trabajen con protección contra descargas electrostáticas y herramientas apropiadas, bajo supervisión.</p></div>
-            <div class="wizard-step-card"><h4>2. Desconectar todo</h4><p>Apaguen el dispositivo y desenchufen la corriente, cargador, red y periféricos. Retiren accesorios externos sin cortar cables. No trabajen con el equipo conectado.</p></div>
-            <div class="wizard-step-card"><h4>3. Tratar la batería con cautela</h4><p>Retiren solamente una batería externa diseñada para extraerse sin abrir el equipo y si está intacta. No perforen, doblen, calienten, aplasten ni despeguen una batería interna. Si está hinchada o dañada, no la manipulen.</p></div>
-            <div class="wizard-step-card"><h4>4. Documentar antes de abrir</h4><p>Fotografíen el estado exterior y, si la apertura está autorizada, el interior antes de retirar piezas. Guarden los tornillos por separado y etiqueten cada conjunto con el código del dispositivo.</p></div>
-            <div class="wizard-step-card"><h4>5. Retirar solo módulos reemplazables</h4><p>Sigan los seguros, tornillos y conectores que indique la guía del modelo. Sujeten los conectores, no tiren de los cables; no hagan palanca sobre placas ni apliquen calor para despegar piezas.</p></div>
-            <div class="wizard-step-card"><h4>6. Clasificar y guardar</h4><p>Coloquen cada pieza en una bolsa o bandeja identificada y marquen su estado: <strong>«por probar»</strong>, <strong>«reutilizable»</strong> o <strong>«no reutilizar»</strong>. No mezclen piezas con residuos comunes.</p></div>
+            <article class="card">
+              <div class="card-icon">💎</div>
+              <h3>Economía Circular y Minería Urbana</h3>
+              <p>Desde el enfoque de <strong>Economía Circular (PNUMA / Campos Grijalva, 2026)</strong>, cada equipo electrónico conserva valor funcional y material recuperable:</p>
+              <ul class="card-list">
+                <li><strong>Componentes modulares reutilizables:</strong> Memorias RAM, discos SSD/HDD, tarjetas de red, disipadores y sensores.</li>
+                <li><strong>Metales preciosos:</strong> Oro (Au), plata (Ag) y paladio (Pd) en contactos y microprocesadores (recuperables únicamente mediante procesos industriales formales).</li>
+                <li><strong>Metales conductores reciclables:</strong> Cobre electrolítico (Cu) en cableado y bobinas; aluminio (Al) en chasis.</li>
+                <li><strong>Reducción de huella de carbono:</strong> Extender la vida útil evita la extracción minera e industrial de fabricar equipos nuevos.</li>
+              </ul>
+            </article>
           </div>
-        </div>
-        <h3 style="font-size:1.15rem; margin-bottom:0.75rem;">🧩 Componentes que podrían aprovecharse (sujeto a compatibilidad, pruebas y autorización)</h3>
-        <div class="grid-3">
-          <article class="card" style="border-top:4px solid var(--brand-green);"><h3>🖥️ Computadora de escritorio</h3><ul class="card-list"><li>Memoria RAM, unidad SSD o disco duro, tarjeta Wi‑Fi, tarjetas de expansión, ventiladores, disipadores, cables internos y carcasa, si están completos y pueden probarse.</li><li><strong>⚠️ Fuente de poder:</strong> No se abre. Si se considera reutilizarla como unidad completa, debe revisarla y probarla personal capacitado.</li></ul></article>
-          <article class="card" style="border-top:4px solid var(--brand-blue);"><h3>💻 Laptop</h3><ul class="card-list"><li>RAM, SSD o unidad de almacenamiento y tarjeta Wi‑Fi cuando el manual del modelo indica que son reemplazables y pueden retirarse sin forzar.</li><li><strong>⚠️ Piezas delicadas:</strong> Teclado, pantalla, parlantes o ventilador pueden requerir desmontaje especializado; no los fuercen ni despeguen con calor durante una actividad básica.</li></ul></article>
-          <article class="card" style="border-top:4px solid var(--brand-uns);"><h3>📱 Celular o tablet</h3><ul class="card-list"><li>En una actividad estudiantil básica, <strong>no separen pantalla, batería ni componentes internos</strong>.</li><li>Mantengan el equipo completo y entréguenlo a un técnico o canal formal si no tienen capacitación específica.</li></ul></article>
-        </div>
-      </div>
 
-      <div class="protocol-panel" id="proto-aprovechamiento">
-        <div class="grid-2">
-          <article class="card"><h3>2.1. Priorizar el equipo completo cuando funcione</h3><p>Antes de desmontar una donación, comprueben externamente si puede seguir usándose como equipo completo. Si funciona y es seguro, el grupo puede proponer a la universidad un uso académico o una transferencia a un programa o destinatario autorizado.</p><p style="margin-top:0.55rem;"><strong>Restricción:</strong> No lo anuncien para venta ni lo entreguen a terceros sin aprobación institucional y sin resolver antes los datos personales.</p></article>
-          <article class="card"><h3>2.2. Reutilizar un disco duro como almacenamiento externo</h3><p>Para un disco mecánico SATA de 2,5 pulgadas montado en una carcasa USB compatible, identifiquen primero el modelo, interfaz y tamaño exacto:</p><ol class="tutorial-steps-ol" style="margin-top:0.5rem;"><li>Confirmen que la donación incluye autorización para evaluar el disco y tratar los datos almacenados. No abran archivos ni lo formateen para «probarlo».</li><li>Si aún está dentro del equipo, retírenlo solo con autorización, supervisión y la guía de servicio del modelo.</li><li>Con un disco sin datos que deban conservarse, conecten suavemente los conectores compatibles de la carcasa, ciérrenla sin forzar y prueben con archivos no importantes.</li><li>Si hace clic repetidamente, se desconecta o contiene información irremplazable, detengan las pruebas y manténganlo bajo custodia para evaluación técnica.</li></ol></article>
-          <article class="card"><h3>2.3. Practicar identificación de componentes, no desmontaje indiscriminado</h3><p>Con un equipo completamente apagado y desconectado, el grupo puede observar piezas modulares (RAM, HDD/SSD, ventilador, cables, unidad óptica y tarjeta Wi‑Fi) siempre con autorización expresa, un docente o técnico presente y el manual exacto del modelo. Si algo no se libera suavemente, deténganse.</p><div class="alert-banner alert-warning" style="margin-top:0.8rem;"><span>⚠️</span><p style="font-size:0.83rem;"><strong>Límite de la práctica:</strong> No abrir fuentes de poder, baterías, monitores ni equipos antiguos con tubos; no cortar cables, romper placas ni aplicar calor.</p></div></article>
-          <article class="card"><h3>2.4. Recuperación industrial de metales: observar, no reproducir</h3><p>Las plantas industriales usan maquinaria y procesos controlados para separar fracciones de placas, cables y baterías. Esos ejemplos sirven para comprender que la recuperación de materiales es una etapa industrial distinta de retirar un repuesto.</p><p style="margin-top:0.55rem;"><strong>El grupo no debe triturar, fundir, quemar ni tratar químicamente placas, cables o baterías.</strong> Dejen esas fracciones intactas y coordinen su entrega a un canal autorizado para RAEE.</p></article>
-        </div>
-      </div>
-
-      <div class="protocol-panel" id="proto-datos">
-        <div class="grid-2">
-          <article class="card" style="border-top:4px solid var(--brand-blue);"><h3>🔐 Protección de datos personales</h3><p>Discos, SSD, celulares y tablets pueden guardar información personal o institucional. <strong>No los conecten, exploren, copien ni formateen sin autorización expresa de quien dona.</strong></p><p style="margin-top:0.55rem;">Antes de aceptar la donación, expliquen quién se encargará del respaldo y borrado seguro si se considera reutilizar el equipo. Registren el consentimiento y el resultado. Si no hay autorización para tratar los datos, no accedan a ellos y deriven el dispositivo sin manipularlo.</p><h4 style="margin-top:1rem; font-size:0.96rem; color:var(--brand-green);">🧪 Cómo probar un repuesto</h4><p style="margin-top:0.3rem;">Una pieza visualmente intacta no está automáticamente lista para usarse. Una persona capacitada debe comprobar compatibilidad y funcionamiento con herramientas apropiadas. Hasta entonces, etiqueten el componente como <strong>«por probar»</strong> y no lo instalen en equipos de otras personas.</p></article>
-          <article class="card" style="border-top:4px solid var(--brand-danger);"><h3>🚫 Qué NO abrir ni procesar en el aula</h3><ul class="card-list"><li><strong>Fuentes de poder, cargadores sellados, monitores, pantallas y equipos antiguos con tubos:</strong> no se abren como práctica básica por riesgo eléctrico o materiales peligrosos.</li><li><strong>Baterías hinchadas, con fuga, perforadas o calientes:</strong> no se cargan ni desarman; se aíslan y se deriva su manejo a personal competente.</li><li><strong>Placas, cables o carcasas:</strong> no se queman, trituran, calientan ni tratan con ácidos.</li></ul><div class="alert-banner alert-danger" style="margin-top:0.9rem;"><span>⚠️</span><div><strong>Sobre el oro y otros metales de alto valor (OMS):</strong><p style="font-size:0.83rem; margin-top:0.2rem;">Recuperar oro de contactos y placas requiere procesos industriales controlados. La OMS identifica la quema y los baños ácidos como riesgos graves para la salud y el ambiente. <strong>No intenten extraer oro en casa o en el aula</strong>: conserven las placas intactas y derívenlas a un gestor autorizado.</p></div></div></article>
-        </div>
-      </div>
-
-      <div class="protocol-panel" id="proto-chimbote">
-        <div class="grid-2">
-          <article class="card" style="border-top:4px solid var(--brand-green);"><h3>🚚 4. Quinta ruta: Entregar lo no aprovechable en Chimbote</h3><p style="margin-bottom:0.75rem;">Si el dispositivo no funciona, no puede repararse o no es seguro para el equipo estudiantil, no lo mezclen con la basura común. Manténganlo identificado en un lugar seco, protegido y con acceso controlado, y consulten a:</p><ol class="tutorial-steps-ol"><li><strong>Municipalidad Provincial del Santa (Gerencia de Gestión Ambiental):</strong> Pregunten si hay una campaña o punto de recepción vigente, qué tipos de aparatos aceptan, en qué fecha y lugar, y quién realizará el tratamiento posterior.</li><li><strong>Mapa de puntos de acopio «Trae tu RAEE» del MINAM:</strong> Úsenlo como punto de partida y confirmen directamente con el punto que sigue operativo y acepta ese tipo de residuo.</li><li><strong>Registro de Empresas Operadoras de Residuos Sólidos (EO-RS) del MINAM:</strong> Si no hay punto municipal activo, verifiquen que la empresa esté activa y que su autorización incluya específicamente el manejo de <strong>RAEE</strong>.</li><li><strong>Constancia de entrega:</strong> Entreguen el equipo según las instrucciones del receptor y pidan constancia, comprobante o registro anotando el código RAEE, fecha, entidad receptora y destino declarado.</li></ol></article>
-          <article class="card"><h3>✅ Qué datos confirmar antes de trasladar los equipos</h3><ul class="card-list"><li>Nombre del punto o empresa que recibirá los RAEE y ubicación confirmada.</li><li>Tipos de equipos aceptados, condiciones de entrega y horario vigente.</li><li>Si reciben unidades con baterías dañadas o si requieren manejo separado.</li><li>Qué constancia entregarán y cuál será el destino final del material.</li></ul><div class="alert-banner alert-warning" style="margin-top:1.1rem;"><span style="font-size:1.3rem;">📅</span><div><strong>No usar teléfonos o fechas antiguos:</strong><p style="font-size:0.84rem; margin-top:0.2rem;">La Municipalidad Provincial del Santa publicó una campaña <em>RAEEcicla-Chimbote</em> para el 28 y 29 de diciembre de 2021. Esa publicación acredita una campaña pasada, no una convocatoria vigente; confirmen siempre una nueva fecha y contacto oficial con la municipalidad.</p></div></div></article>
-        </div>
-      </div>
-
-      <div class="module-pager">
-        <button type="button" class="btn btn-secondary" data-goto-view="almacenamiento">← Anterior: 5. Separar y Almacenar</button>
-        <span class="module-step-indicator">Módulo 6 de 10</span>
-        <button type="button" class="btn btn-primary" data-goto-view="puntos-recoleccion">Siguiente: 7. Puntos de Recogida →</button>
-      </div>
-    </section>
-
-    <!-- VISTA 7 -->
-    <section class="module-view" id="view-puntos-recoleccion" data-view="puntos-recoleccion">
-      <div class="module-hero-banner">
-        <div>
-          <span class="section-badge">Módulo 7 · Disposición Final Responsable</span>
-          <h2 class="section-title">Puntos de Recogida Autorizados en Nuevo Chimbote y la UNS</h2>
-          <p class="section-desc">Cuando un aparato electrónico ya no puede ser reparado ni reutilizado en casa, es fundamental entregarlo en un canal formal para evitar que termine en botaderos informales o en la basura municipal.</p>
-        </div>
-        <figure class="module-figure">
-          <img src="assets/entrega-uns.png" alt="Punto universitario de recolección de dispositivos electrónicos RAEE" width="880" height="491" loading="lazy" decoding="async" />
-          <figcaption class="module-figure-caption">Entrega responsable de dispositivos electrónicos en el campus universitario y puntos autorizados</figcaption>
-        </figure>
-      </div>
-
-      <div class="grid-3">
-        <article class="card" style="border-top: 4px solid var(--brand-uns);">
-          <div class="device-card-meta"><span class="badge badge-danger">Campus UNS · Canal Universitario</span><span class="badge badge-green">Donación y Evaluación</span></div>
-          <h3>1. Recepción del Proyecto EPISI - UNS</h3>
-          <p><strong>Ubicación:</strong> Escuela Profesional de Ingeniería de Sistemas e Informática (EPISI) – Ciudad Universitaria UNS, Av. Pacífico 508, Nuevo Chimbote.</p>
-          <ul class="card-list"><li><strong>¿Qué recibe?:</strong> Donaciones voluntarias de laptops, celulares, tablets, discos duros, RAM, placas, monitores y periféricos.</li><li><strong>¿Cómo coordinar?:</strong> Comunícate a los números <strong>992863544, 960724968 o 900721790</strong>.</li></ul>
-          <div style="margin-top:auto; padding-top:1rem;"><button type="button" class="btn btn-uns" style="width:100%;" data-goto-view="entrega-uns">📲 Ver Números y Dejar Equipo →</button></div>
-        </article>
-        <article class="card" style="border-top: 4px solid var(--brand-blue);">
-          <div class="device-card-meta"><span class="badge badge-blue">Puntos Permanentes · Nuevo Chimbote</span><span class="badge badge-green">Equipos Móviles y Accesorios</span></div>
-          <h3>2. Contenedores de Operadoras en Centros Comerciales</h3>
-          <p><strong>Ubicación:</strong> Módulos de atención al cliente en <strong>Real Plaza Nuevo Chimbote</strong> (Av. Pacífico) y centro de Chimbote.</p>
-          <ul class="card-list"><li><strong>¿Qué recibe?:</strong> Celulares inservibles, baterías de celulares, cargadores, cables USB, audífonos y módems/routers antiguos.</li><li><strong>Modalidad:</strong> Depósito directo y gratuito en los contenedores especializados de reciclaje electrónico.</li></ul>
-        </article>
-        <article class="card" style="border-top: 4px solid var(--brand-green);">
-          <div class="device-card-meta"><span class="badge badge-amber">Canales Oficiales MINAM / MPS</span><span class="badge badge-green">RAEE Medianos y Grandes</span></div>
-          <h3>3. Campañas «Trae tu RAEE» y Municipalidad</h3>
-          <p><strong>Consulta vigente:</strong> Gerencia de Gestión Ambiental de la <strong>Municipalidad Provincial del Santa</strong>, mapa <strong>«Trae tu RAEE» del MINAM</strong> y registro de EO-RS autorizadas para RAEE.</p>
-          <ul class="card-list"><li><strong>¿Qué recibe?:</strong> CPUs de escritorio, monitores, impresoras, televisores, estabilizadores y electrodomésticos.</li><li><strong>Recomendación:</strong> Confirma siempre horarios y aceptación vigente antes del traslado.</li></ul>
-        </article>
-      </div>
-
-      <div class="module-pager">
-        <button type="button" class="btn btn-secondary" data-goto-view="protocolo-donaciones">← Anterior: 6. Protocolo de Donaciones</button>
-        <span class="module-step-indicator">Módulo 7 de 10</span>
-        <button type="button" class="btn btn-primary" data-goto-view="calculadora">Siguiente: 8. Calculadora RAEE →</button>
-      </div>
-    </section>
-
-    <!-- VISTA 8 -->
-    <section class="module-view" id="view-calculadora" data-view="calculadora">
-      <div style="margin-bottom: 1.5rem;">
-        <span class="section-badge">Módulo 8 · Cuantificación de Impacto Ambiental</span>
-        <h2 class="section-title">Calculadora de Peso e Impacto RAEE Personal</h2>
-        <p class="section-desc">Calcula cuántos kilogramos de residuos electrónicos tienes acumulados en casa, compáralos con el promedio anual por habitante de Nuevo Chimbote (<strong>4,01 kg/hab/año</strong>, Campos Grijalva, 2026) y descubre cuántos recursos se pueden recuperar:</p>
-      </div>
-
-      <div class="calc-grid">
-        <div class="calc-inputs">
-          <div class="calc-item"><div class="calc-item-info"><strong>💻 Laptops en desuso</strong><span>Peso prom.: 2,10 kg c/u</span></div><input type="number" min="0" max="50" value="1" class="calc-input" data-weight="2.1" data-copper="180" data-gold="0.22" aria-label="Cantidad de laptops" /></div>
-          <div class="calc-item"><div class="calc-item-info"><strong>📱 Celulares / Smartphones</strong><span>Peso prom.: 0,18 kg c/u</span></div><input type="number" min="0" max="50" value="2" class="calc-input" data-weight="0.18" data-copper="16" data-gold="0.034" aria-label="Cantidad de celulares" /></div>
-          <div class="calc-item"><div class="calc-item-info"><strong>🖥️ Monitores / Tablets</strong><span>Peso prom.: 2,50 kg c/u</span></div><input type="number" min="0" max="50" value="0" class="calc-input" data-weight="2.5" data-copper="160" data-gold="0.09" aria-label="Cantidad de monitores o tablets" /></div>
-          <div class="calc-item"><div class="calc-item-info"><strong>🔌 Cargadores y Cables</strong><span>Peso prom.: 0,25 kg c/u</span></div><input type="number" min="0" max="100" value="3" class="calc-input" data-weight="0.25" data-copper="65" data-gold="0.002" aria-label="Cantidad de cargadores" /></div>
-          <div class="calc-item"><div class="calc-item-info"><strong>⌨️ Teclados / Mouses / Routers</strong><span>Peso prom.: 0,45 kg c/u</span></div><input type="number" min="0" max="50" value="2" class="calc-input" data-weight="0.45" data-copper="35" data-gold="0.008" aria-label="Cantidad de periféricos" /></div>
-          <div class="calc-item"><div class="calc-item-info"><strong>🧩 Discos Duros / Placas / RAM</strong><span>Peso prom.: 0,40 kg c/u</span></div><input type="number" min="0" max="50" value="1" class="calc-input" data-weight="0.40" data-copper="45" data-gold="0.08" aria-label="Cantidad de discos o placas" /></div>
-        </div>
-
-        <div class="calc-result-panel" aria-live="polite">
-          <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em; color:#a7f3d0; font-weight:700;">Resultado de tu Huella RAEE</span>
-          <div class="calc-total-weight" id="calcTotalWeight">4,51 kg</div>
-          <p style="font-size:0.86rem; color:#d1fae5; margin-top:0.25rem;" id="calcComparisonText"></p>
-          <div class="calc-metrics-list">
-            <div class="calc-metric-box"><strong id="calcCopperValue">512 g de Cobre y Aluminio</strong><div style="font-size:0.8rem; color:#cbd5e1;">Metales conductores recuperables mediante valorización industrial.</div></div>
-            <div class="calc-metric-box"><strong id="calcPreciousValue">0,39 g de Oro, Plata y Paladio</strong><div style="font-size:0.8rem; color:#cbd5e1;">Presentes en contactos y placas electrónicas (gestión autorizada).</div></div>
-            <div class="calc-metric-box"><strong id="calcWaterSaved">~18 040 litros de agua protegidos</strong><div style="font-size:0.8rem; color:#cbd5e1;">Evitados de contaminación por metales pesados al no desecharlos en la basura común.</div></div>
-          </div>
-          <div style="margin-top:1.2rem; display:grid; gap:0.55rem;">
-            <button type="button" class="btn btn-secondary" id="btnResetCalculator" style="width:100%; background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.28);">🔄 Poner todo en 0 para calcular desde cero</button>
-            <button type="button" class="btn btn-uns" id="btnTransferCalcToDonation" style="width:100%;">📲 Dejar estos Dispositivos en la UNS →</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="module-pager">
-        <button type="button" class="btn btn-secondary" data-goto-view="puntos-recoleccion">← Anterior: 7. Puntos de Recogida</button>
-        <span class="module-step-indicator">Módulo 8 de 10</span>
-        <button type="button" class="btn btn-primary" data-goto-view="fuentes">Siguiente: 9. Fuentes Oficiales →</button>
-      </div>
-    </section>
-
-    <!-- VISTA 9 -->
-    <section class="module-view" id="view-fuentes" data-view="fuentes">
-      <div style="margin-bottom: 1.5rem;">
-        <span class="section-badge">Módulo 9 · Confiabilidad y Respaldo Científico</span>
-        <h2 class="section-title">Fuentes Oficiales, Marco Normativo y Bibliografía Verificada</h2>
-        <p class="section-desc">Toda la información presentada en esta plataforma está respaldada por organismos internacionales, la normativa ambiental vigente del Perú y estudios desarrollados en la Universidad Nacional del Santa:</p>
-      </div>
-
-      <div class="ref-list">
-        <div class="ref-card"><strong>1. UNITAR & Unión Internacional de Telecomunicaciones (Forti et al., 2024)</strong><p><em>The Global E-waste Monitor 2024.</em> Reporta una generación mundial de 62 millones de toneladas de RAEE y un 22,3 % de recolección y reciclaje formal.</p><a href="https://ewastemonitor.info/the-global-e-waste-monitor-2024/" target="_blank" rel="noopener noreferrer">https://ewastemonitor.info/the-global-e-waste-monitor-2024/</a></div>
-        <div class="ref-card"><strong>2. Campos Grijalva, A. K. (2026) — Estudio Local en Nuevo Chimbote (UNS)</strong><p><em>Cuantificación y valorización de residuos de aparatos eléctricos y electrónicos domiciliarios y propuesta de un plan de gestión con enfoque en economía circular, en el distrito de Nuevo Chimbote, Áncash-Perú, 2024</em> [Tesis de maestría, Universidad Nacional del Santa].</p><a href="https://repositorio.uns.edu.pe/handle/20.500.14278/5359" target="_blank" rel="noopener noreferrer">https://repositorio.uns.edu.pe/handle/20.500.14278/5359</a></div>
-        <div class="ref-card"><strong>3. Ministerio del Ambiente del Perú — Decreto Supremo N.º 009-2019-MINAM</strong><p><em>Régimen Especial de Gestión y Manejo de Residuos de Aparatos Eléctricos y Electrónicos (RAEE)</em> y Decreto Legislativo N.º 1278 (Ley de Gestión Integral de Residuos Sólidos).</p><a href="https://www.gob.pe/institucion/minam/normas-legales/354138-009-2019-minam" target="_blank" rel="noopener noreferrer">https://www.gob.pe/institucion/minam/normas-legales/354138-009-2019-minam</a></div>
-        <div class="ref-card"><strong>4. Organización Mundial de la Salud — OMS / WHO (2021)</strong><p><em>Soaring e-waste affects the health of millions of children, WHO warns.</em> Advierte sobre los riesgos de la quema, baños ácidos y exposición a plomo, mercurio, cadmio y retardantes bromados.</p><a href="https://www.who.int/news/item/15-06-2021-soaring-e-waste-affects-the-health-of-millions-of-children-who-warns" target="_blank" rel="noopener noreferrer">https://www.who.int/news/item/15-06-2021-soaring-e-waste-affects-the-health-of-millions-of-children-who-warns</a></div>
-        <div class="ref-card"><strong>5. Ministerio del Ambiente del Perú — Campaña «Trae tu RAEE» y Registro EO-RS</strong><p><em>Mapa oficial de puntos de acopio RAEE y registro de Empresas Operadoras de Residuos Sólidos autorizadas por el MINAM.</em></p><a href="https://www.gob.pe/institucion/minam/campa%C3%B1as/80682trae-tu-raee" target="_blank" rel="noopener noreferrer">https://www.gob.pe/institucion/minam/campañas/80682trae-tu-raee</a></div>
-        <div class="ref-card"><strong>6. Programa de las Naciones Unidas para el Medio Ambiente (PNUMA) y CEPLAN</strong><p><em>Circularity (Economía Circular)</em> y <em>Observatorio Nacional de Prospectiva: Incremento de los residuos sólidos</em>.</p><a href="https://www.unep.org/circularity" target="_blank" rel="noopener noreferrer">https://www.unep.org/circularity</a></div>
-      </div>
-
-      <div class="module-pager">
-        <button type="button" class="btn btn-secondary" data-goto-view="calculadora">← Anterior: 8. Calculadora RAEE</button>
-        <span class="module-step-indicator">Módulo 9 de 10</span>
-        <button type="button" class="btn btn-uns" data-goto-view="entrega-uns">Siguiente: 📲 Dejar Dispositivo en la UNS →</button>
-      </div>
-    </section>
-
-    <!-- VISTA 10 -->
-    <section class="module-view" id="view-entrega-uns" data-view="entrega-uns">
-      <div class="module-hero-banner">
-        <div>
-          <span class="section-badge">Módulo 10 · Recepción Universitaria E.A.P.I.S.I. - UNS</span>
-          <h2 class="section-title">Dejar un Dispositivo en la Universidad: Comunícate con Nosotros</h2>
-          <p class="section-desc">¿Tienes una laptop, celular, tablet, disco duro, placa o cargador que deseas <strong>donar voluntariamente</strong> en la <strong>Escuela Profesional de Ingeniería de Sistemas e Informática (UNS)</strong>? Comunícate directamente a los siguientes números telefónicos y de WhatsApp o registra los datos de tu equipo abajo:</p>
-        </div>
-        <figure class="module-figure">
-          <img src="assets/entrega-uns.png" alt="Entrega de dispositivos electrónicos en la Universidad Nacional del Santa" width="880" height="491" loading="lazy" decoding="async" />
-          <figcaption class="module-figure-caption">Punto de Recepción EPISI – Ciudad Universitaria UNS (Av. Pacífico 508, Nuevo Chimbote)</figcaption>
-        </figure>
-      </div>
-
-      <!-- BANNER EN VIVO DE TRANSPARENCIA DE IMPACTO Y AVISOS DE CAMPAÑA -->
-      <div class="impact-strip" id="liveImpactBanner">
-        <div>
-          <strong>🌱 Transparencia EPISI en tiempo real:</strong>
-          <span id="liveImpactSummaryText">Consultando impacto acumulado en Supabase...</span>
-        </div>
-        <span class="badge badge-green" id="liveCampaignStatusBadge">Campaña 2026-II Activa</span>
-      </div>
-
-      <div class="contact-box-card">
-        <h3 style="font-size:1.18rem; margin-bottom:0.35rem;">📞 Comunícate a los siguientes números para dejar tu dispositivo en la universidad:</h3>
-        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1.2rem;">Llámanos o escríbenos por WhatsApp a cualquiera de nuestros tres números oficiales de coordinación en la <strong>EPISI - UNS</strong>:</p>
-        <div class="grid-3">
-          <div class="card" style="border-top: 4px solid var(--brand-green); padding: 1.25rem;">
-            <span class="badge badge-green" style="align-self:flex-start; margin-bottom:0.5rem;">Línea de Coordinación 1</span>
-            <h4 style="font-size:1.45rem; font-weight:800; color:var(--text-primary); letter-spacing:0.02em; margin-bottom:0.25rem;">📱 992 863 544</h4>
-            <p style="font-size:0.84rem; margin-bottom:1rem;">Recepción de donaciones y coordinación de entrega en el pabellón de la EPISI - UNS.</p>
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:auto;">
-              <a href="https://wa.me/51992863544?text=Hola,%20deseo%20coordinar%20la%20donaci%C3%B3n%20de%20un%20dispositivo%20electr%C3%B3nico%20en%20la%20EPISI%20-%20UNS." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1; font-size:0.84rem; padding:0.55rem 0.75rem;">💬 WhatsApp</a>
-              <a href="tel:+51992863544" class="btn btn-secondary" style="flex:1; font-size:0.84rem; padding:0.55rem 0.75rem;">📞 Llamar</a>
-            </div>
-          </div>
-          <div class="card" style="border-top: 4px solid var(--brand-uns); padding: 1.25rem;">
-            <span class="badge badge-danger" style="align-self:flex-start; margin-bottom:0.5rem;">Línea de Coordinación 2</span>
-            <h4 style="font-size:1.45rem; font-weight:800; color:var(--text-primary); letter-spacing:0.02em; margin-bottom:0.25rem;">📱 960 724 968</h4>
-            <p style="font-size:0.84rem; margin-bottom:1rem;">Orientación para donación estudiantil, reutilización académica y acopio responsable de RAEE.</p>
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:auto;">
-              <a href="https://wa.me/51960724968?text=Hola,%20deseo%20coordinar%20la%20donaci%C3%B3n%20de%20un%20dispositivo%20electr%C3%B3nico%20en%20la%20EPISI%20-%20UNS." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1; font-size:0.84rem; padding:0.55rem 0.75rem;">💬 WhatsApp</a>
-              <a href="tel:+51960724968" class="btn btn-secondary" style="flex:1; font-size:0.84rem; padding:0.55rem 0.75rem;">📞 Llamar</a>
-            </div>
-          </div>
-          <div class="card" style="border-top: 4px solid var(--brand-blue); padding: 1.25rem;">
-            <span class="badge badge-blue" style="align-self:flex-start; margin-bottom:0.5rem;">Línea de Coordinación 3</span>
-            <h4 style="font-size:1.45rem; font-weight:800; color:var(--text-primary); letter-spacing:0.02em; margin-bottom:0.25rem;">📱 900 721 790</h4>
-            <p style="font-size:0.84rem; margin-bottom:1rem;">Recepción de componentes de cómputo, periféricos, celulares y equipos en desuso en Ciudad Universitaria.</p>
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:auto;">
-              <a href="https://wa.me/51900721790?text=Hola,%20deseo%20coordinar%20la%20donaci%C3%B3n%20de%20un%20dispositivo%20electr%C3%B3nico%20en%20la%20EPISI%20-%20UNS." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1; font-size:0.84rem; padding:0.55rem 0.75rem;">💬 WhatsApp</a>
-              <a href="tel:+51900721790" class="btn btn-secondary" style="flex:1; font-size:0.84rem; padding:0.55rem 0.75rem;">📞 Llamar</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="padding:1.75rem;">
-        <h3 style="font-size:1.2rem; margin-bottom:0.35rem;">📝 Registra el Dispositivo que deseas donar en la Universidad (EPISI - UNS)</h3>
-        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1.3rem;">Recuerda que recibimos únicamente donaciones voluntarias (no reparación por encargo). Completa los datos y genera tu constancia con código único (ej. <code>RAEE-001</code>):</p>
-
-        <form id="universityDropoffForm">
-          <div class="grid-3">
-            <div class="form-group"><label for="dropUserName">Tu Nombre y Apellidos:</label><input type="text" id="dropUserName" class="form-control" placeholder="Escribe tu nombre completo" required /></div>
-            <div class="form-group"><label for="dropUserPhone">Tu Número de Celular / Contacto:</label><input type="tel" id="dropUserPhone" class="form-control" placeholder="Ej. 987654321" pattern="[0-9 +()-]{7,15}" title="Ingresa un número telefónico válido (7 a 15 dígitos)" required /></div>
-            <div class="form-group">
-              <label for="dropCoordinatorNumber">Número de coordinación a contactar:</label>
-              <select id="dropCoordinatorNumber" class="form-control" required>
-                <option value="992863544">📞 992 863 544 (Coordinación EPISI 1)</option>
-                <option value="960724968">📞 960 724 968 (Coordinación EPISI 2)</option>
-                <option value="900721790">📞 900 721 790 (Coordinación EPISI 3)</option>
-              </select>
+          <div style="margin-top: 2rem;">
+            <h3 style="font-size:1.18rem; margin-bottom:0.5rem;">Las 5 fases del Ciclo de Vida de un Equipo Electrónico (ACV)</h3>
+            <div class="acv-timeline">
+              <div class="acv-step"><span class="acv-step-num">Fase 1</span><h4>Extracción</h4><p>Minería intensiva de litio, cobalto, cobre y tierras raras.</p></div>
+              <div class="acv-step"><span class="acv-step-num">Fase 2</span><h4>Fabricación</h4><p>Manufactura de semiconductores y baterías con alta huella hídrica.</p></div>
+              <div class="acv-step"><span class="acv-step-num">Fase 3</span><h4>Distribución</h4><p>Transporte global y ciclos comerciales de renovación acelerada.</p></div>
+              <div class="acv-step" style="border-top-color: var(--brand-amber);"><span class="acv-step-num">Fase 4 · Clave</span><h4>Uso Activo</h4><p>La repotenciación y reparación derrotan la obsolescencia prematura.</p></div>
+              <div class="acv-step" style="border-top-color: var(--brand-navy);"><span class="acv-step-num">Fase 5 · Destino</span><h4>Fin de Vida</h4><p>Reutilización doméstica/académica o entrega a gestor RAEE autorizado.</p></div>
             </div>
           </div>
 
-          <div class="grid-3" style="margin-top:1rem;">
-            <div class="form-group">
-              <label for="dropDeviceCategory">¿Qué dispositivo vas a dejar en la universidad?</label>
-              <select id="dropDeviceCategory" class="form-control" required>
-                <option value="Laptop / Ordenador Portátil">💻 Laptop / Ordenador Portátil</option>
-                <option value="Smartphone / Teléfono Celular">📱 Smartphone / Teléfono Celular</option>
-                <option value="Tablet / Marco Digital">📟 Tablet / Marco Digital</option>
-                <option value="Disco Duro (HDD/SSD) o Memoria RAM">💽 Disco Duro (HDD/SSD) o Memoria RAM</option>
-                <option value="Placa Madre, Arduino o Componentes">🧩 Placa Madre, Arduino o Componentes DIY</option>
-                <option value="Monitor, Teclado, Mouse o Router">🖥️ Monitor, Teclado, Mouse o Router</option>
-                <option value="Cargadores, Cables o Batería Aislada">🔌 Cargadores, Cables o Batería Aislada</option>
-              </select>
+          <div class="module-pager">
+            <button type="button" class="btn btn-secondary" data-goto-view="inicio">← Volver a Inicio</button>
+            <span class="module-step-indicator">Sección 1 de 10</span>
+            <button type="button" class="btn btn-primary" data-goto-view="dispositivos-episi">Siguiente: 2. Equipos TI →</button>
+          </div>
+        </section>
+
+        <!-- VISTA 2 -->
+        <section class="module-view" id="view-dispositivos-episi" data-view="dispositivos-episi">
+          <div style="margin-bottom: 1.5rem;">
+            <span class="section-badge">Sección 2 · Infraestructura Académica E.A.P.I.S.I.</span>
+            <h2 class="section-title">Guía por Tipo de Dispositivo en Ingeniería de Sistemas</h2>
+            <p class="section-desc">En el Perú, cerca de <strong>100 mil toneladas acumuladas de RAEE corresponden a equipos informáticos y telecomunicaciones</strong> (MINAM, 2024). Filtra cada familia de hardware para revisar sus materiales críticos y alternativas de aprovechamiento:</p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar dispositivos por categoría">
+            <button type="button" class="filter-tab active" data-category="todos">Todos (8)</button>
+            <button type="button" class="filter-tab" data-category="computo">Laptops y PCs</button>
+            <button type="button" class="filter-tab" data-category="moviles">Celulares y Tablets</button>
+            <button type="button" class="filter-tab" data-category="componentes">Componentes</button>
+            <button type="button" class="filter-tab" data-category="perifericos">Periféricos y Redes</button>
+            <button type="button" class="filter-tab" data-category="energia">Energía y Baterías</button>
+          </div>
+
+          <div class="grid-2" id="deviceCatalogGrid"></div>
+
+          <div class="module-pager">
+            <button type="button" class="btn btn-secondary" data-goto-view="identificacion">← Anterior: 1. ¿Qué son los RAEE?</button>
+            <span class="module-step-indicator">Sección 2 de 10</span>
+            <button type="button" class="btn btn-primary" data-goto-view="reutilizacion-casa">Siguiente: 3. Tutoriales en Casa →</button>
+          </div>
+        </section>
+
+        <!-- VISTA 3 -->
+        <section class="module-view" id="view-reutilizacion-casa" data-view="reutilizacion-casa">
+          <div class="module-hero-banner">
+            <div>
+              <span class="section-badge">Sección 3 · Guías Prácticas Paso a Paso</span>
+              <h2 class="section-title">Reutilización en Casa: Seis Proyectos para Dar Segunda Vida a tus Equipos</h2>
+              <p class="section-desc">Cada guía incluye su <strong>video verificado en YouTube</strong>, listado exacto de requisitos y <strong>procedimiento técnico desplegable</strong> para reaprovechar teléfonos, portátiles, discos SATA, tablets y microcontroladores Arduino.</p>
             </div>
-            <div class="form-group"><label for="dropDeviceBrand">Marca, Modelo y Cantidad:</label><input type="text" id="dropDeviceBrand" class="form-control" placeholder="Ej. 1 Laptop Lenovo / 2 celulares Samsung" required /></div>
-            <div class="form-group">
-              <label for="dropDeviceCondition">Estado exterior del dispositivo:</label>
-              <select id="dropDeviceCondition" class="form-control" required>
-                <option value="Operativo (Para donación o reutilización académica)">✅ Operativo (Para donación o reutilización académica)</option>
-                <option value="Con falla (Para evaluación estudiantil bajo supervisión)">🛠️ Con falla (Para evaluación estudiantil bajo supervisión)</option>
-                <option value="Inservible (Para derivación a canal formal RAEE)">♻️ Inservible (Para derivación a canal formal RAEE)</option>
-              </select>
+            <figure class="module-figure">
+              <img src="assets/reutilizacion-casa.png" alt="Reutilización creativa de smartphones, tablets, discos duros y sensores en el hogar" width="880" height="491" loading="lazy" decoding="async" />
+              <figcaption class="module-figure-caption">Abre el video explicativo o despliega los pasos detallados</figcaption>
+            </figure>
+          </div>
+
+          <div class="grid-2" id="homeReuseGrid"></div>
+
+          <div class="evernex-keypoints-box" style="margin-top: 1.85rem;">
+            <h3>¿Tu equipo ya no admite reutilización doméstica?</h3>
+            <p style="font-size:0.9rem; margin-bottom:0.9rem;">Si el dispositivo presenta fallas mayores o ya no lo necesitas en casa, puedes donarlo voluntariamente en la universidad bajo nuestro protocolo estudiantil o llevarlo a un canal formal autorizado.</p>
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" data-goto-view="protocolo-donaciones">Ver Protocolo EPISI</button>
+              <button type="button" class="btn btn-primary" data-goto-view="entrega-uns">Coordinar entrega en la UNS →</button>
             </div>
           </div>
 
-          <div class="grid-3" style="margin-top:1rem;">
-            <div class="form-group"><label for="dropDeliveryDate">Fecha estimada de entrega en EPISI - UNS:</label><input type="date" id="dropDeliveryDate" class="form-control" required /></div>
-            <div class="form-group">
-              <label for="dropDeliveryShift">Turno de entrega en el Pabellón EPISI:</label>
-              <select id="dropDeliveryShift" class="form-control" required>
-                <option value="Mañana (08:30 a.m. - 12:30 p.m.)">Mañana (08:30 a.m. - 12:30 p.m.)</option>
-                <option value="Tarde (02:30 p.m. - 06:00 p.m.)">Tarde (02:30 p.m. - 06:00 p.m.)</option>
-              </select>
+          <div class="module-pager">
+            <button type="button" class="btn btn-secondary" data-goto-view="dispositivos-episi">← Anterior: 2. Equipos TI</button>
+            <span class="module-step-indicator">Sección 3 de 10</span>
+            <button type="button" class="btn btn-primary" data-goto-view="diagnostico">Siguiente: 4. Diagnóstico →</button>
+          </div>
+        </section>
+
+        <!-- VISTA 4 -->
+        <section class="module-view" id="view-diagnostico" data-view="diagnostico">
+          <div style="margin-bottom: 1.5rem;">
+            <span class="section-badge">Sección 4 · Toma de Decisiones Técnicas</span>
+            <h2 class="section-title">Asistente Interactivo de Diagnóstico y Extensión de Vida Útil</h2>
+            <p class="section-desc">Selecciona el tipo de aparato y su condición actual para obtener la ruta recomendada antes de sustituirlo o descartarlo:</p>
+          </div>
+
+          <div class="wizard-box">
+            <div class="wizard-controls">
+              <div class="form-group">
+                <label for="wizardDeviceSelect">1. Dispositivo a evaluar</label>
+                <select id="wizardDeviceSelect" class="form-control">
+                  <option value="laptop">Laptop o Computadora de Escritorio</option>
+                  <option value="celular">Teléfono Celular / Smartphone o Tablet</option>
+                  <option value="monitor">Monitor, Impresora o Periférico (Teclado/Mouse)</option>
+                  <option value="cargador">Cargador, Fuente de Poder o Cables</option>
+                  <option value="almacenamiento">Disco Duro (HDD/SSD), Memoria RAM o Placa Electrónica</option>
+                  <option value="bateria">Batería de Litio suelta o UPS</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="wizardStateSelect">2. Síntoma o estado actual</label>
+                <select id="wizardStateSelect" class="form-control">
+                  <option value="lento">Funciona pero está lento / sistema antiguo</option>
+                  <option value="falla_leve">Falla parcial (batería agotada, puerto, cable o bisagra)</option>
+                  <option value="funcional_antiguo">Funciona bien pero fue reemplazado (guardado)</option>
+                  <option value="inservible">No enciende / daño irreversible / batería hinchada</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" id="btnRunDiagnosis">Diagnosticar →</button>
             </div>
-            <div class="form-group">
-              <label for="dropDevicePhoto">Foto del dispositivo (Opcional, máx. 15 MB):</label>
-              <input type="file" id="dropDevicePhoto" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" />
-              <div class="photo-preview-box" id="dropPhotoPreviewBox">
-                <img id="dropPhotoPreviewImg" src="" alt="Vista previa de foto" width="58" height="58" />
-                <div style="font-size:0.78rem;">
-                  <strong id="dropPhotoPreviewName" style="display:block; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">foto.jpg</strong>
-                  <button type="button" id="btnRemoveSelectedPhoto" style="background:none; border:none; color:var(--brand-danger); font-weight:700; cursor:pointer; padding:0;">✕ Quitar foto</button>
+            <div class="wizard-output" id="wizardOutput" aria-live="polite"></div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 1.65rem;">
+            <div class="card"><div class="card-icon">🚀</div><h3>Migración a SSD + RAM</h3><p>Sustituir un disco mecánico por una unidad sólida <strong>SSD</strong> y realizar mantenimiento térmico devuelve fluidez a portátiles de 6 a 8 años.</p></div>
+            <div class="card"><div class="card-icon">🐧</div><h3>Sistemas Operativos Ligeros</h3><p>Distribuciones GNU/Linux ligeras o LibreELEC permiten prolongar varios años el servicio de equipos con recursos modestos.</p></div>
+            <div class="card"><div class="card-icon">🔧</div><h3>Aprovechamiento Modular</h3><p>De un ordenador donado con placa averiada pueden recuperarse memorias RAM, unidades SATA/SSD y tarjetas Wi-Fi siguiendo la guía del fabricante.</p></div>
+            <div class="card"><div class="card-icon">🤝</div><h3>Donación Académica</h3><p>Un equipo funcional que ya no utilizas puede apoyar prácticas de laboratorio e investigación estudiantil en la EPISI - UNS.</p></div>
+          </div>
+
+          <div class="module-pager">
+            <button type="button" class="btn btn-secondary" data-goto-view="reutilizacion-casa">← Anterior: 3. Tutoriales en Casa</button>
+            <span class="module-step-indicator">Sección 4 de 10</span>
+            <button type="button" class="btn btn-primary" data-goto-view="almacenamiento">Siguiente: 5. Almacenamiento →</button>
+          </div>
+        </section>
+
+        <!-- VISTA 5 -->
+        <section class="module-view" id="view-almacenamiento" data-view="almacenamiento">
+          <div class="module-hero-banner">
+            <div>
+              <span class="section-badge">Sección 5 · Seguridad en el Hogar y Privacidad</span>
+              <h2 class="section-title">Separación y Almacenamiento Temporal Seguro de RAEE</h2>
+              <p class="section-desc">Mientras defines si un equipo será reutilizado o entregado en un punto formal, aplica estas medidas preventivas para evitar riesgos térmicos en baterías y proteger tu información personal.</p>
+            </div>
+            <figure class="module-figure">
+              <img src="assets/almacenamiento-seguro.png" alt="Caja organizadora con almacenamiento seguro de residuos electrónicos y baterías aisladas" width="880" height="491" loading="lazy" decoding="async" />
+              <figcaption class="module-figure-caption">Contenedor seco, identificado y con terminales de baterías aislados</figcaption>
+            </figure>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Reglas de Separación Física</h3>
+              <ul class="card-list">
+                <li><strong>1. Segregación desde el origen:</strong> Nunca mezcles cables, cargadores, baterías, teléfonos o tarjetas electrónicas con la basura doméstica.</li>
+                <li><strong>2. Contenedor rígido y rotulado:</strong> Destina una caja seca de plástico o cartón firme exclusivamente para aparatos en tránsito.</li>
+                <li><strong>3. Lugar fresco, seco y bajo sombra:</strong> Evita ambientes húmedos o expuestos al sol que aceleren la corrosión o hinchamiento de celdas.</li>
+                <li><strong>4. Integridad de pantallas y fuentes:</strong> No golpees paneles LCD ni abras fuentes de alimentación con capacitores de alto voltaje.</li>
+                <li><strong>5. Aislamiento de contactos:</strong> Cubre con <strong>cinta aislante eléctrica</strong> los bornes metálicos de baterías extraídas.</li>
+              </ul>
+              <div class="alert-banner alert-danger">
+                <span style="font-size:1.4rem;" aria-hidden="true">🔥</span>
+                <div>
+                  <strong>Alerta ante baterías de Litio hinchadas</strong>
+                  <p style="font-size:0.83rem; margin-top:0.2rem;">Si la carcasa de tu celular o laptop presenta abultamiento, <strong>no lo conectes, enciendas ni presiones</strong>. Colócalo en un recipiente no inflamable lejos de materiales combustibles y prioriza su derivación especializada.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="checklist-card">
+              <h3>Lista de Verificación antes de Donar o Entregar</h3>
+              <p style="font-size:0.86rem; color:var(--text-body); margin-bottom:0.85rem;">Tu progreso queda guardado automáticamente en este navegador:</p>
+              <div id="storageChecklist">
+                <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>1. Copia de respaldo:</strong> Guardé mis archivos personales y trabajos académicos de la UNS.</span></label>
+                <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>2. Desvinculación de cuentas:</strong> Cerré sesión en Google, correo institucional (<code>@uns.edu.pe</code>), iCloud y Microsoft.</span></label>
+                <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>3. Restablecimiento seguro:</strong> Restauré valores de fábrica o formateé la unidad de almacenamiento.</span></label>
+                <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>4. Retiro de memorias extraíbles:</strong> Extraje tarjeta SIM y tarjeta MicroSD del dispositivo móvil.</span></label>
+                <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>5. Embalaje preventivo:</strong> Ordené los cables sin doblarlos en exceso y aislé polos expuestos.</span></label>
+              </div>
+              <div class="alert-banner alert-warning">
+                <span style="font-size:1.25rem;" aria-hidden="true">✅</span>
+                <div>
+                  <strong id="checklistProgressText">Progreso de preparación: 0 de 5 pasos completados (0 %)</strong>
+                  <p style="font-size:0.8rem; margin-top:0.15rem;">Completados los 5 puntos, tu dispositivo está listo para entregarse con total seguridad.</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="alert-banner alert-danger" id="batterySafetyHint" style="display:none; margin-top:0.85rem;">
-            <span style="font-size:1.35rem;" aria-hidden="true">⚠️</span>
-            <div style="font-size:0.84rem;">
-              <strong>Protocolo obligatorio para baterías:</strong> Cubre los contactos metálicos con cinta aislante. Si la batería está <strong>hinchada, perforada o caliente</strong>, NO la transportes en mochila cerrada ni la cargues; infórmalo por WhatsApp antes de trasladarla.
+          <div class="module-pager">
+            <button type="button" class="btn btn-secondary" data-goto-view="diagnostico">← Anterior: 4. Diagnóstico</button>
+            <span class="module-step-indicator">Sección 5 de 10</span>
+            <button type="button" class="btn btn-primary" data-goto-view="protocolo-donaciones">Siguiente: 6. Protocolo EPISI →</button>
+          </div>
+        </section>
+
+        <!-- VISTA 6 -->
+        <section class="module-view" id="view-protocolo-donaciones" data-view="protocolo-donaciones">
+          <div class="module-hero-banner">
+            <div>
+              <span class="section-badge">Sección 6 · Guía Operativa Estudiantil EPISI - UNS</span>
+              <h2 class="section-title">Protocolo de Recepción de Donaciones, Evaluación y Destino Responsable</h2>
+              <p class="section-desc">Explicamos con total transparencia el tratamiento de cada equipo entregado. Recibimos únicamente <strong>donaciones voluntarias</strong>: asignamos código trazable, protegemos la privacidad, evaluamos su aprovechamiento académico y derivamos lo no reutilizable. <em>No realizamos reparaciones por encargo.</em></p>
+            </div>
+            <figure class="module-figure">
+              <img src="assets/entrega-uns.png" alt="Recepción de donaciones y evaluación segura de dispositivos en la EPISI - UNS" width="880" height="491" loading="lazy" decoding="async" />
+              <figcaption class="module-figure-caption">Trazabilidad responsable · E.A.P.I.S.I. · Universidad Nacional del Santa</figcaption>
+            </figure>
+          </div>
+
+          <div class="alert-banner alert-danger" style="margin-top:0; margin-bottom:1.5rem;">
+            <span style="font-size:1.5rem;" aria-hidden="true">🛑</span>
+            <div>
+              <strong>Regla Principal de Seguridad en Mesa</strong>
+              <p style="font-size:0.86rem; margin-top:0.2rem;"><strong>No encender, cargar, abrir ni desmontar</strong> ningún aparato que presente batería hinchada o perforada, temperatura elevada, fugas, humo, humedad interna o cables pelados. Se aísla de inmediato bajo supervisión responsable.</p>
             </div>
           </div>
 
-          <div class="form-group" style="margin-top:1rem;">
-            <label for="dropDeviceNotes">Descripción u observaciones (accesorios incluidos, estado de la batería, etc.):</label>
-            <input type="text" id="dropDeviceNotes" class="form-control" placeholder="Ej. Incluye su cargador original, sin batería hinchada, cuentas cerradas..." required />
+          <div class="protocol-subtabs" role="tablist" aria-label="Secciones del Protocolo de Donaciones">
+            <button type="button" class="protocol-subtab-btn active" data-protocol-tab="proto-destinos">1. Recepción y 5 Destinos</button>
+            <button type="button" class="protocol-subtab-btn" data-protocol-tab="proto-separacion">2. Separación Segura</button>
+            <button type="button" class="protocol-subtab-btn" data-protocol-tab="proto-aprovechamiento">3. Aprovechamiento</button>
+            <button type="button" class="protocol-subtab-btn" data-protocol-tab="proto-datos">4. Datos, Oro y Límites</button>
+            <button type="button" class="protocol-subtab-btn" data-protocol-tab="proto-chimbote">5. Quinta Ruta Chimbote</button>
           </div>
 
-          <label class="check-item" style="margin-top:0.8rem;">
-            <input type="checkbox" id="dropDataWipedConfirm" required />
-            <span>Confirmo que dono este equipo voluntariamente (entiendo que no es un servicio de reparación por encargo) y que retiré mis cuentas personales y tarjetas SIM/SD.</span>
-          </label>
+          <div class="protocol-panel active" id="proto-destinos">
+            <div class="grid-2" style="margin-bottom:1.5rem;">
+              <article class="card">
+                <h3>Alcance del Procedimiento</h3>
+                <p>Establece el estándar ético y técnico del equipo estudiantil al recibir un aparato en desuso. Toda entrega es una <strong>donación voluntaria</strong> destinada a reutilización académica o canalización ambiental formal.</p>
+                <p style="margin-top:0.6rem;"><strong>Aclaración importante:</strong> Nunca se reciben equipos por encargo de reparación ni se solicitan contraseñas personales.</p>
+              </article>
+              <article class="card">
+                <h3>Pasos Iniciales en Mesa</h3>
+                <ol class="tutorial-steps-ol" style="margin-top:0.35rem;">
+                  <li><strong>Codificación única:</strong> Asignar identificador correlativo (ej. <code>RAEE-001</code>), fotografiando estado exterior y registrando accesorios.</li>
+                  <li><strong>Constancia voluntaria:</strong> Emitir constancia con código QR confirmando que es donación voluntaria sin registro de claves.</li>
+                  <li><strong>Inspección desconectado:</strong> Evaluar externamente apagado. No explorar archivos personales; custodiar hasta contar con autorización de borrado.</li>
+                </ol>
+              </article>
+            </div>
 
-          <div style="margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center;">
-            <button type="submit" class="btn btn-uns">📥 Registrar Donación y Generar Constancia</button>
-            <button type="button" class="btn btn-primary" id="btnSendWhatsAppDirect">💬 Enviar Ficha por WhatsApp</button>
-            <span id="dropStatusMsg" style="font-size:0.9rem; font-weight:700; color:var(--brand-green);"></span>
+            <h3 style="font-size:1.12rem; margin-bottom:0.85rem;">Cinco Destinos Oficiales para cada Dispositivo Recibido</h3>
+            <div class="grid-3">
+              <div class="card"><span class="badge badge-green" style="align-self:flex-start; margin-bottom:0.45rem;">Destino 1</span><h4>Reutilizar equipo completo</h4><p>Si funciona y es seguro, destinándolo a prácticas académicas con datos previamente saneados.</p></div>
+              <div class="card"><span class="badge badge-blue" style="align-self:flex-start; margin-bottom:0.45rem;">Destino 2</span><h4>Reparación de equipo donado</h4><p>Solo si la falla es menor, segura y supervisada, con herramientas adecuadas y sin compromiso comercial.</p></div>
+              <div class="card"><span class="badge badge-green" style="align-self:flex-start; margin-bottom:0.45rem;">Destino 3</span><h4>Recuperar piezas modulares</h4><p>Extraer únicamente módulos diseñados para reemplazo (RAM, SSD/HDD, Wi-Fi) para pruebas controladas.</p></div>
+              <div class="card"><span class="badge badge-amber" style="align-self:flex-start; margin-bottom:0.45rem;">Destino 4</span><h4>Custodia en evaluación</h4><p>Mantener separado cuando requiere verificación técnica adicional o confirmación sobre almacenamiento.</p></div>
+              <div class="card"><span class="badge badge-danger" style="align-self:flex-start; margin-bottom:0.45rem;">Destino 5 · Quinta Ruta</span><h4>Derivar a canal formal RAEE</h4><p>Entregar a campaña municipal o EO-RS autorizada por MINAM cuando no sea seguro ni aprovechable.</p></div>
+            </div>
           </div>
-        </form>
 
-        <div id="generatedTicketContainer" style="display:none;"></div>
-      </div>
-
-      <!-- PANEL PERSONAL DEL USUARIO: MIS DONACIONES Y CONSTANCIAS -->
-      <div class="card" id="myDonationsSection" style="margin-top:1.75rem; border-left:4px solid var(--brand-blue);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
-          <div>
-            <h3 style="font-size:1.1rem; margin-bottom:0.15rem;">👤 Mis Donaciones y Constancias Registradas</h3>
-            <p style="font-size:0.84rem; color:var(--text-muted); margin:0;">Consulta el estado real de tus equipos en la EPISI, vuelve a imprimir tu constancia con QR o reprograma entregas pendientes.</p>
+          <div class="protocol-panel" id="proto-separacion">
+            <div class="card" style="margin-bottom:1.4rem;">
+              <h3>Procedimiento de Separación Modular Segura</h3>
+              <p style="margin-bottom:0.85rem;"><strong>Consultar siempre el manual de servicio del fabricante antes de abrir.</strong> Si no se dispone del manual o las tapas ofrecen resistencia, no forzar y derivar entero.</p>
+              <div class="grid-3">
+                <div class="wizard-step-card"><h4>1. Área despejada</h4><p>Mesa seca, limpia e iluminada, sin líquidos, con descarga electrostática controlada y supervisión.</p></div>
+                <div class="wizard-step-card"><h4>2. Desconexión total</h4><p>Equipo apagado y sin adaptador de corriente ni periféricos. Retirar cables sujetando el conector.</p></div>
+                <div class="wizard-step-card"><h4>3. Cautela con baterías</h4><p>Solo retirar baterías externas extraíbles intactas. Jamás despegar ni palanquear celdas internas adheridas.</p></div>
+                <div class="wizard-step-card"><h4>4. Registro fotográfico</h4><p>Fotografiar antes de extraer piezas y guardar tornillería etiquetada con el código <code>RAEE-XXX</code>.</p></div>
+                <div class="wizard-step-card"><h4>5. Módulos estándar</h4><p>Liberar seguros de RAM, SSD o HDD suavemente, sin aplicar calor ni hacer palanca sobre circuitos.</p></div>
+                <div class="wizard-step-card"><h4>6. Clasificación en sub-inventario</h4><p>Rotular cada pieza en bolsa antiestática como <strong>«Por probar»</strong>, <strong>«Reutilizable»</strong> o <strong>«No reutilizar»</strong>.</p></div>
+              </div>
+            </div>
+            <div class="grid-3">
+              <article class="card"><h3>PC de Escritorio</h3><ul class="card-list"><li>RAM, SSD/HDD, tarjetas PCIe/Wi-Fi, ventiladores, cables SATA y gabinete.</li><li><strong>Fuente ATX:</strong> Nunca se abre por riesgo de descarga en capacitores.</li></ul></article>
+              <article class="card"><h3>Laptop</h3><ul class="card-list"><li>Módulos RAM, unidad SATA/NVMe y tarjeta inalámbrica accesible por tapa de mantenimiento.</li><li><strong>Pantallas y teclados pegados:</strong> No forzar ni calentar en prácticas básicas.</li></ul></article>
+              <article class="card"><h3>Celular o Tablet</h3><ul class="card-list"><li><strong>No desmontar pantalla ni batería interna</strong> en actividades estudiantiles básicas.</li><li>Evaluar como unidad completa o derivar íntegro a gestor autorizado.</li></ul></article>
+            </div>
           </div>
-          <span class="badge badge-blue" id="myDonationsCountBadge">0 registradas</span>
-        </div>
-        <div id="myDonationsList" class="grid-2"></div>
-      </div>
 
-      <!-- VERIFICADOR PÚBLICO DE CONSTANCIAS Y CÓDIGOS QR -->
-      <div class="card" id="verifyCertificateSection" style="margin-top:1.35rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem;">
-          <div>
-            <h3 style="font-size:1.05rem; margin-bottom:0.15rem;">🔎 Verificador Oficial de Constancias RAEE (Código o QR)</h3>
-            <p style="font-size:0.83rem; color:var(--text-muted); margin:0;">Comprueba la validez y el estado de cualquier código emitido (ej. <code>RAEE-001</code>).</p>
+          <div class="protocol-panel" id="proto-aprovechamiento">
+            <div class="grid-2">
+              <article class="card"><h3>Priorizar el equipo completo funcional</h3><p>Antes de extraer repuestos, verificar si el equipo completo puede cumplir funciones educativas o de laboratorio con aprobación institucional y datos saneados.</p></article>
+              <article class="card"><h3>Conversión de disco SATA 2,5" a unidad externa</h3><ol class="tutorial-steps-ol" style="margin-top:0.4rem;"><li>Confirmar autorización expresa sobre el tratamiento de datos sin explorar carpetas privadas.</li><li>Montar suavemente en carcasa USB compatible sin inclinar pines SATA.</li><li>Probar lectura/escritura con archivos neutros; si presenta ruidos mecánicos repetitivos, suspender uso.</li></ol></article>
+              <article class="card"><h3>Identificación didáctica de hardware</h3><p>Reconocimiento supervisado de arquitectura interna (buses, ranuras, disipación) con el equipo desconectado, sin romper sellos de fuentes ni pantallas.</p></article>
+              <article class="card"><h3>Recuperación metalúrgica: etapa industrial</h3><p>La separación de fracciones metálicas de placas y baterías corresponde exclusivamente a plantas autorizadas. <strong>Prohibido triturar, quemar o usar químicos en aula o casa.</strong></p></article>
+            </div>
           </div>
-          <form id="verifyCertificateForm" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <input type="text" id="verifyCodeInput" class="form-control" placeholder="Ej. RAEE-001" style="width:165px;" required />
-            <button type="submit" class="btn btn-secondary">Verificar código</button>
-          </form>
-        </div>
-        <div id="verifyCertificateResult" style="margin-top:0.75rem; display:none;"></div>
-      </div>
 
-      <div class="card" id="publicDonationsCard" style="margin-top:1.75rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
-          <h3>📦 Dispositivos Registrados para Entrega en la EPISI - UNS</h3>
-          <span class="badge badge-green" id="totalRegisteredDevicesBadge">0 equipos registrados en BD</span>
-        </div>
-        <div id="registeredDevicesList" class="grid-3"></div>
-      </div>
-
-      <div class="module-pager">
-        <button type="button" class="btn btn-secondary" data-goto-view="fuentes">← Anterior: 9. Fuentes Oficiales</button>
-        <span class="module-step-indicator">Módulo 10 de 10</span>
-        <button type="button" class="btn btn-primary" data-goto-view="inicio">🏠 Volver al Inicio</button>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div style="display:inline-flex; align-items:center; gap:0.8rem; background:#ffffff; padding:0.4rem 0.8rem; border-radius:8px; margin-bottom:0.85rem;">
-            <img src="assets/logo-uns.png" alt="Logo UNS" style="height:36px; width:auto;" />
-            <div style="width:1px; height:26px; background:#cbd5e1;"></div>
-            <img src="assets/logo-episi.png" alt="Logo EPISI" style="height:36px; width:auto;" />
+          <div class="protocol-panel" id="proto-datos">
+            <div class="grid-2">
+              <article class="card"><h3>Confidencialidad y Protección de Datos</h3><p>Unidades HDD, SSD y móviles pueden almacenar información sensible. <strong>No conectar, copiar ni formatear sin consentimiento documentado del donante.</strong></p><p style="margin-top:0.55rem;">Todo repuesto extraído permanece etiquetado como <strong>«Por probar»</strong> hasta superar verificación técnica supervisada.</p></article>
+              <article class="card"><h3>Qué NO abrir ni procesar jamás</h3><ul class="card-list"><li><strong>Fuentes de poder, cargadores sellados, monitores y CRT:</strong> riesgo eléctrico y componentes peligrosos.</li><li><strong>Baterías abultadas, calientes o con fuga:</strong> aislamiento inmediato sin manipulación.</li><li><strong>Extracción casera de oro (alerta OMS):</strong> la quema y baños ácidos generan vapores altamente tóxicos; conservar placas intactas para gestor formal.</li></ul></article>
+            </div>
           </div>
-          <h4>UNIVERSIDAD NACIONAL DEL SANTA (UNS)</h4>
-          <p style="margin-bottom:0.5rem;">
-            <strong>Escuela Profesional de Ingeniería de Sistemas e Informática (E.A.P.I.S.I.)</strong><br />
-            <em>«Gestión de residuos de aparatos eléctricos y electrónicos (RAEE) y página web para promover la reutilización y el aprovechamiento de dispositivos electrónicos en E.A.P.I.S.I 2026-II»</em>
-          </p>
-          <p style="color:#94a3b8; font-size:0.82rem;">
-            <strong>Curso:</strong> Medio Ambiente y Desarrollo Sostenible · <strong>Docente:</strong> Mg. Jose David Medina Moreno<br />
-            <strong>Contacto Recepción RAEE:</strong> 992863544 · 960724968 · 900721790
-          </p>
-        </div>
 
-        <div>
-          <h4>Autores del Proyecto</h4>
-          <ul class="footer-authors">
-            <li>• Córdova Ramírez Luis Danilo</li>
-            <li>• Ramírez Espada Jesús Sebastián</li>
-            <li>• Silva Llaure Patrick Christoper</li>
-            <li>• Vásquez Flores Gerardo Raphael</li>
-            <li>• Vargas Cárdenas Roberto José Sebastián</li>
-            <li>• Ventura Ávila Jaime Fabrizio</li>
-          </ul>
-        </div>
+          <div class="protocol-panel" id="proto-chimbote">
+            <div class="grid-2">
+              <article class="card"><h3>Quinta Ruta: Derivación Formal en Chimbote</h3><ol class="tutorial-steps-ol"><li><strong>Municipalidad Provincial del Santa (Gestión Ambiental):</strong> Consultar campañas o puntos de acopio RAEE vigentes y entidad operadora responsable.</li><li><strong>Mapa oficial «Trae tu RAEE» (MINAM):</strong> Verificar puntos activos y categorías aceptadas antes del traslado.</li><li><strong>Registro EO-RS autorizadas por MINAM:</strong> Confirmar habilitación vigente específica para manejo de RAEE.</li><li><strong>Acta de entrega:</strong> Registrar códigos <code>RAEE-XXX</code>, peso total, fecha y comprobante en el módulo de Quinta Ruta del panel administrativo.</li></ol></article>
+              <article class="card"><h3>Verificación previa al traslado</h3><ul class="card-list"><li>Dirección exacta, horario actualizado y categorías admitidas.</li><li>Protocolo separado si existen baterías con daño físico.</li><li>Emisión de cargo o constancia de recepción ambiental.</li><li><strong>Nota histórica:</strong> Verificar siempre convocatorias del año en curso (no guiarse por afiches antiguos como campañas de 2021).</li></ul></article>
+            </div>
+          </div>
 
-        <div>
-          <h4>Navegación de la Plataforma</h4>
-          <ul class="footer-authors">
-            <li><a href="#identificacion" data-goto-view="identificacion" style="color:#6ee7b7;">1. ¿Qué son los RAEE?</a></li>
-            <li><a href="#dispositivos-episi" data-goto-view="dispositivos-episi" style="color:#6ee7b7;">2. Equipos EPISI</a></li>
-            <li><a href="#reutilizacion-casa" data-goto-view="reutilizacion-casa" style="color:#6ee7b7;">3. Reutilización en Casa (Tutoriales)</a></li>
-            <li><a href="#diagnostico" data-goto-view="diagnostico" style="color:#6ee7b7;">4. Diagnóstico y Reparación</a></li>
-            <li><a href="#almacenamiento" data-goto-view="almacenamiento" style="color:#6ee7b7;">5. Separar y Almacenar</a></li>
-            <li><a href="#protocolo-donaciones" data-goto-view="protocolo-donaciones" style="color:#6ee7b7;">6. Protocolo de Donaciones EPISI</a></li>
-            <li><a href="#puntos-recoleccion" data-goto-view="puntos-recoleccion" style="color:#6ee7b7;">7. Puntos de Recogida</a></li>
-            <li><a href="#entrega-uns" data-goto-view="entrega-uns" style="color:#f87171; font-weight:700;">📲 Dejar Dispositivo en la UNS</a></li>
-          </ul>
-        </div>
-      </div>
+          <div class="module-pager">
+            <button type="button" class="btn btn-secondary" data-goto-view="almacenamiento">← Anterior: 5. Almacenamiento</button>
+            <span class="module-step-indicator">Sección 6 de 10</span>
+            <button type="button" class="btn btn-primary" data-goto-view="puntos-recoleccion">Siguiente: 7. Puntos RAEE →</button>
+          </div>
+        </section>
 
-      <div class="footer-bottom">
-        <span>📍 Distrito de Nuevo Chimbote, Provincia del Santa, Región Áncash – Perú · 2026</span>
-        <span>Plataforma Web Educativa · EPISI - UNS · Conectada a Supabase</span>
-      </div>
+        <!-- VISTA 7 -->
+        <section class="module-view" id="view-puntos-recoleccion" data-view="puntos-recoleccion">
+          <div class="module-hero-banner">
+            <div>
+              <span class="section-badge">Sección 7 · Canales Formales en Nuevo Chimbote</span>
+              <h2 class="section-title">Puntos de Recogida Autorizados en Nuevo Chimbote y Campus UNS</h2>
+              <p class="section-desc">Canaliza tus aparatos inservibles o en desuso a través de puntos formales verificables para impedir la contaminación en botaderos informales.</p>
+            </div>
+            <figure class="module-figure">
+              <img src="assets/entrega-uns.png" alt="Punto universitario de recolección de dispositivos electrónicos RAEE" width="880" height="491" loading="lazy" decoding="async" />
+              <figcaption class="module-figure-caption">Red universitaria, centros comerciales y campañas oficiales MINAM</figcaption>
+            </figure>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="device-card-meta"><span class="badge badge-green">Campus UNS</span><span class="badge badge-blue">Donación Voluntaria</span></div>
+              <h3>1. Recepción Estudiantil EPISI - UNS</h3>
+              <p><strong>Dirección:</strong> Escuela Profesional de Ingeniería de Sistemas e Informática – Ciudad Universitaria UNS, Av. Pacífico 508, Nuevo Chimbote.</p>
+              <ul class="card-list"><li><strong>Recibe:</strong> Laptops, celulares, tablets, discos, RAM, placas, monitores y periféricos donados.</li><li><strong>Contacto:</strong> <strong>992 863 544 · 960 724 968 · 900 721 790</strong>.</li></ul>
+              <div style="margin-top:auto; padding-top:1rem;"><button type="button" class="btn btn-primary" style="width:100%;" data-goto-view="entrega-uns">Coordinar entrega →</button></div>
+            </article>
+
+            <article class="card">
+              <div class="device-card-meta"><span class="badge badge-blue">Permanente</span><span class="badge badge-green">Móviles y Accesorios</span></div>
+              <h3>2. Contenedores de Operadoras Móviles</h3>
+              <p><strong>Dirección:</strong> Centros de atención en <strong>Real Plaza Nuevo Chimbote</strong> (Av. Pacífico) y centro de Chimbote.</p>
+              <ul class="card-list"><li><strong>Recibe:</strong> Teléfonos en desuso, baterías móviles, cargadores, cables USB, audífonos y módems antiguos.</li><li><strong>Acceso:</strong> Depósito directo gratuito en buzones especializados RAEE.</li></ul>
+            </article>
+
+            <article class="card">
+              <div class="device-card-meta"><span class="badge badge-amber">MINAM / MPS</span><span class="badge badge-green">Equipos Medianos y Grandes</span></div>
+              <h3>3. Campañas «Trae tu RAEE» y Municipalidad</h3>
+              <p><strong>Consulta oficial:</strong> Gerencia de Gestión Ambiental de la <strong>Municipalidad Provincial del Santa</strong>, portal <strong>«Trae tu RAEE» (MINAM)</strong> y padrón EO-RS.</p>
+              <ul class="card-list"><li><strong>Recibe:</strong> CPUs, monitores, impresoras, televisores, UPS y electrodomésticos.</li><li><strong>Recomendación:</strong> Confirmar fechas vigentes de campaña antes de trasladar lotes.</li></ul>
+            </article>
+          </div>
+
+          <div class="module-pager">
+            <button type="button" class="btn btn-secondary" data-goto-view="protocolo-donaciones">← Anterior: 6. Protocolo EPISI</button>
+            <span class="module-step-indicator">Sección 7 de 10</span>
+            <button type="button" class="btn btn-primary" data-goto-view="calculadora">Siguiente: 8. Calculadora →</button>
+          </div>
+        </section>
+
+        <!-- VISTA 8 -->
+        <section class="module-view" id="view-calculadora" data-view="calculadora">
+          <div style="margin-bottom: 1.5rem;">
+            <span class="section-badge">Sección 8 · Simulador de Valorización Ambiental</span>
+            <h2 class="section-title">Calculadora de Peso e Impacto RAEE Domiciliario</h2>
+            <p class="section-desc">Estima los kilogramos de hardware acumulados en tu hogar, compáralos con el indicador local de Nuevo Chimbote (<strong>4,01 kg/hab/año</strong>, Campos Grijalva, 2026) y cuantifica los materiales recuperables:</p>
+          </div>
+
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="calc-item"><div class="calc-item-info"><strong>💻 Laptops en desuso</strong><span>Peso prom.: 2,10 kg c/u</span></div><input type="number" min="0" max="50" value="1" class="calc-input" data-weight="2.1" data-copper="180" data-gold="0.22" aria-label="Cantidad de laptops" /></div>
+              <div class="calc-item"><div class="calc-item-info"><strong>📱 Smartphones / Celulares</strong><span>Peso prom.: 0,18 kg c/u</span></div><input type="number" min="0" max="50" value="2" class="calc-input" data-weight="0.18" data-copper="16" data-gold="0.034" aria-label="Cantidad de celulares" /></div>
+              <div class="calc-item"><div class="calc-item-info"><strong>🖥️ Monitores / Tablets</strong><span>Peso prom.: 2,50 kg c/u</span></div><input type="number" min="0" max="50" value="0" class="calc-input" data-weight="2.5" data-copper="160" data-gold="0.09" aria-label="Cantidad de monitores o tablets" /></div>
+              <div class="calc-item"><div class="calc-item-info"><strong>🔌 Cargadores y Cables</strong><span>Peso prom.: 0,25 kg c/u</span></div><input type="number" min="0" max="100" value="3" class="calc-input" data-weight="0.25" data-copper="65" data-gold="0.002" aria-label="Cantidad de cargadores" /></div>
+              <div class="calc-item"><div class="calc-item-info"><strong>⌨️ Teclados / Mouses / Routers</strong><span>Peso prom.: 0,45 kg c/u</span></div><input type="number" min="0" max="50" value="2" class="calc-input" data-weight="0.45" data-copper="35" data-gold="0.008" aria-label="Cantidad de periféricos" /></div>
+              <div class="calc-item"><div class="calc-item-info"><strong>🧩 Discos Duros / Placas / RAM</strong><span>Peso prom.: 0,40 kg c/u</span></div><input type="number" min="0" max="50" value="1" class="calc-input" data-weight="0.40" data-copper="45" data-gold="0.08" aria-label="Cantidad de discos o placas" /></div>
+            </div>
+
+            <div class="calc-result-panel" aria-live="polite">
+              <span style="font-size:0.76rem; text-transform:uppercase; letter-spacing:0.07em; color:#c7e8f8; font-weight:500;">Balance de tu Huella Electrónica</span>
+              <div class="calc-total-weight" id="calcTotalWeight">4,51 kg</div>
+              <p style="font-size:0.84rem; color:#e2f1f8; margin-top:0.25rem;" id="calcComparisonText"></p>
+              <div class="calc-metrics-list">
+                <div class="calc-metric-box"><strong id="calcCopperValue">512 g de Cobre y Aluminio</strong><div style="font-size:0.78rem; color:#c7e8f8;">Metales conductores recuperables en cadenas formales.</div></div>
+                <div class="calc-metric-box"><strong id="calcPreciousValue">0,39 g de Oro, Plata y Paladio</strong><div style="font-size:0.78rem; color:#c7e8f8;">Contenidos en contactos y placas impresas.</div></div>
+                <div class="calc-metric-box"><strong id="calcWaterSaved">~18 040 litros de agua protegidos</strong><div style="font-size:0.78rem; color:#c7e8f8;">Libres de lixiviados de metales pesados al evitar botaderos.</div></div>
+              </div>
+              <div style="margin-top:1.25rem; display:grid; gap:0.55rem;">
+                <button type="button" class="btn btn-secondary" id="btnResetCalculator" style="width:100%; background:rgba(199,232,248,0.12); color:#ffffff !important; border-color:rgba(199,232,248,0.32);">Poner contadores en 0</button>
+                <button type="button" class="btn btn-primary" id="btnTransferCalcToDonation" style="width:100%;">Donar estos equipos en la UNS →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-pager">
+            <button type="button" class="btn btn-secondary" data-goto-view="puntos-recoleccion">← Anterior: 7. Puntos RAEE</button>
+            <span class="module-step-indicator">Sección 8 de 10</span>
+            <button type="button" class="btn btn-primary" data-goto-view="fuentes">Siguiente: 9. Fuentes →</button>
+          </div>
+        </section>
+
+        <!-- VISTA 9 -->
+        <section class="module-view" id="view-fuentes" data-view="fuentes">
+          <div style="margin-bottom: 1.5rem;">
+            <span class="section-badge">Sección 9 · Respaldo Científico y Normativo</span>
+            <h2 class="section-title">Referencias Oficiales, Marco Legal y Estudios Locales</h2>
+            <p class="section-desc">Información contrastada con reportes internacionales, legislación ambiental peruana e investigación desarrollada en la Universidad Nacional del Santa:</p>
+          </div>
+
+          <div class="ref-list">
+            <div class="ref-card"><strong>1. UNITAR &amp; UIT (Forti et al., 2024)</strong><p><em>The Global E-waste Monitor 2024.</em> Documenta 62 millones de toneladas anuales de RAEE y una tasa global de reciclaje formal del 22,3 %.</p><a href="https://ewastemonitor.info/the-global-e-waste-monitor-2024/" target="_blank" rel="noopener noreferrer">ewastemonitor.info/the-global-e-waste-monitor-2024</a></div>
+            <div class="ref-card"><strong>2. Campos Grijalva, A. K. (2026) — Tesis UNS</strong><p><em>Cuantificación y valorización de RAEE domiciliarios y propuesta de plan de gestión con enfoque en economía circular en Nuevo Chimbote</em> [Universidad Nacional del Santa].</p><a href="https://repositorio.uns.edu.pe/handle/20.500.14278/5359" target="_blank" rel="noopener noreferrer">repositorio.uns.edu.pe/handle/20.500.14278/5359</a></div>
+            <div class="ref-card"><strong>3. MINAM — Decreto Supremo N.º 009-2019-MINAM</strong><p><em>Régimen Especial de Gestión y Manejo de Residuos de Aparatos Eléctricos y Electrónicos</em> y D.L. N.º 1278.</p><a href="https://www.gob.pe/institucion/minam/normas-legales/354138-009-2019-minam" target="_blank" rel="noopener noreferrer">gob.pe/institucion/minam/normas-legales/354138-009-2019-minam</a></div>
+            <div class="ref-card"><strong>4. Organización Mundial de la Salud — OMS (2021)</strong><p><em>Soaring e-waste affects the health of millions of children.</em> Evidencia riesgos tóxicos por quema, ácidos y exposición a plomo y mercurio.</p><a href="https://www.who.int/news/item/15-06-2021-soaring-e-waste-affects-the-health-of-millions-of-children-who-warns" target="_blank" rel="noopener noreferrer">who.int/news/item/15-06-2021-soaring-e-waste</a></div>
+            <div class="ref-card"><strong>5. MINAM — Campaña «Trae tu RAEE» y Registro EO-RS</strong><p>Directorio oficial de puntos de acopio y empresas operadoras autorizadas en el Perú.</p><a href="https://www.gob.pe/institucion/minam/campa%C3%B1as/80682trae-tu-raee" target="_blank" rel="noopener noreferrer">gob.pe/institucion/minam/campañas/80682trae-tu-raee</a></div>
+            <div class="ref-card"><strong>6. PNUMA &amp; CEPLAN</strong><p>Lineamientos internacionales de <em>Circularity</em> y prospectiva nacional sobre residuos tecnológicos.</p><a href="https://www.unep.org/circularity" target="_blank" rel="noopener noreferrer">unep.org/circularity</a></div>
+          </div>
+
+          <div class="module-pager">
+            <button type="button" class="btn btn-secondary" data-goto-view="calculadora">← Anterior: 8. Calculadora</button>
+            <span class="module-step-indicator">Sección 9 de 10</span>
+            <button type="button" class="btn btn-primary" data-goto-view="entrega-uns">Siguiente: Dejar Dispositivo en la UNS →</button>
+          </div>
+        </section>
+
+        <!-- VISTA 10 -->
+        <section class="module-view" id="view-entrega-uns" data-view="entrega-uns">
+          <div class="module-hero-banner">
+            <div>
+              <span class="section-badge">Sección 10 · Recepción Universitaria E.A.P.I.S.I. - UNS</span>
+              <h2 class="section-title">Dejar un Dispositivo en la Universidad: Coordinación y Registro</h2>
+              <p class="section-desc">¿Deseas <strong>donar voluntariamente</strong> una laptop, teléfono, tablet, unidad de disco, placa o periférico en la <strong>EPISI - UNS</strong>? Comunícate con nuestras tres líneas oficiales o registra la ficha técnica de tu dispositivo abajo:</p>
+            </div>
+            <figure class="module-figure">
+              <img src="assets/entrega-uns.png" alt="Entrega de dispositivos electrónicos en la Universidad Nacional del Santa" width="880" height="491" loading="lazy" decoding="async" />
+              <figcaption class="module-figure-caption">Pabellón EPISI – Ciudad Universitaria UNS (Av. Pacífico 508)</figcaption>
+            </figure>
+          </div>
+
+          <!-- INDICADOR DE IMPACTO EN TIEMPO REAL DESDE SUPABASE -->
+          <div class="impact-strip" id="liveImpactBanner">
+            <div>
+              <strong>🌱 Transparencia EPISI en vivo:</strong>
+              <span id="liveImpactSummaryText">Consultando registros acumulados en Supabase...</span>
+            </div>
+            <span class="badge badge-green" id="liveCampaignStatusBadge">Campaña 2026-II Activa</span>
+          </div>
+
+          <div class="contact-box-card">
+            <h3 style="font-size:1.12rem; margin-bottom:0.3rem;">Canales directos de coordinación telefónica y WhatsApp</h3>
+            <p style="font-size:0.88rem; color:var(--text-body); margin-bottom:1.15rem;">Comunícate a cualquiera de los siguientes números del equipo coordinador en la <strong>EPISI - UNS</strong>:</p>
+            <div class="grid-3">
+              <div class="card" style="padding: 1.25rem;">
+                <span class="badge badge-green" style="align-self:flex-start; margin-bottom:0.5rem;">Coordinación 1</span>
+                <h4 style="font-size:1.35rem; font-weight:500; margin-bottom:0.25rem;">992 863 544</h4>
+                <p style="font-size:0.82rem; margin-bottom:1rem;">Recepción de donaciones y programación de entrega en el pabellón EPISI.</p>
+                <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:auto;">
+                  <a href="https://wa.me/51992863544?text=Hola,%20deseo%20coordinar%20la%20donaci%C3%B3n%20de%20un%20dispositivo%20electr%C3%B3nico%20en%20la%20EPISI%20-%20UNS." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1; font-size:0.82rem; padding:0.5rem 0.7rem;">WhatsApp</a>
+                  <a href="tel:+51992863544" class="btn btn-secondary" style="flex:1; font-size:0.82rem; padding:0.5rem 0.7rem;">Llamar</a>
+                </div>
+              </div>
+              <div class="card" style="padding: 1.25rem;">
+                <span class="badge badge-blue" style="align-self:flex-start; margin-bottom:0.5rem;">Coordinación 2</span>
+                <h4 style="font-size:1.35rem; font-weight:500; margin-bottom:0.25rem;">960 724 968</h4>
+                <p style="font-size:0.82rem; margin-bottom:1rem;">Orientación sobre protocolo estudiantil, reutilización académica y acopio seguro.</p>
+                <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:auto;">
+                  <a href="https://wa.me/51960724968?text=Hola,%20deseo%20coordinar%20la%20donaci%C3%B3n%20de%20un%20dispositivo%20electr%C3%B3nico%20en%20la%20EPISI%20-%20UNS." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1; font-size:0.82rem; padding:0.5rem 0.7rem;">WhatsApp</a>
+                  <a href="tel:+51960724968" class="btn btn-secondary" style="flex:1; font-size:0.82rem; padding:0.5rem 0.7rem;">Llamar</a>
+                </div>
+              </div>
+              <div class="card" style="padding: 1.25rem;">
+                <span class="badge badge-green" style="align-self:flex-start; margin-bottom:0.5rem;">Coordinación 3</span>
+                <h4 style="font-size:1.35rem; font-weight:500; margin-bottom:0.25rem;">900 721 790</h4>
+                <p style="font-size:0.82rem; margin-bottom:1rem;">Recepción de componentes modulares, periféricos y equipos móviles en Ciudad Universitaria.</p>
+                <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:auto;">
+                  <a href="https://wa.me/51900721790?text=Hola,%20deseo%20coordinar%20la%20donaci%C3%B3n%20de%20un%20dispositivo%20electr%C3%B3nico%20en%20la%20EPISI%20-%20UNS." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1; font-size:0.82rem; padding:0.5rem 0.7rem;">WhatsApp</a>
+                  <a href="tel:+51900721790" class="btn btn-secondary" style="flex:1; font-size:0.82rem; padding:0.5rem 0.7rem;">Llamar</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FORMULARIO CONECTADO A SUPABASE -->
+          <div class="card" style="padding:1.75rem;">
+            <h3 style="font-size:1.18rem; margin-bottom:0.35rem;">Registra el Dispositivo que deseas donar en la Universidad (EPISI - UNS)</h3>
+            <p style="font-size:0.88rem; color:var(--text-body); margin-bottom:1.3rem;">Recibimos exclusivamente donaciones voluntarias (no reparación por encargo). Al registrar tu equipo se guarda su ficha y fotografía en Supabase y se emite tu constancia con código QR (ej. <code>RAEE-001</code>):</p>
+
+            <form id="universityDropoffForm">
+              <div class="grid-3">
+                <div class="form-group"><label for="dropUserName">Nombre y apellidos</label><input type="text" id="dropUserName" class="form-control" placeholder="Escribe tu nombre completo" required /></div>
+                <div class="form-group"><label for="dropUserPhone">Teléfono / Celular</label><input type="tel" id="dropUserPhone" class="form-control" placeholder="Ej. 987654321" pattern="[0-9 +()-]{7,15}" title="Ingresa un número telefónico válido (7 a 15 dígitos)" required /></div>
+                <div class="form-group">
+                  <label for="dropCoordinatorNumber">Línea UNS a contactar</label>
+                  <select id="dropCoordinatorNumber" class="form-control" required>
+                    <option value="992863544">992 863 544 (Coordinación 1)</option>
+                    <option value="960724968">960 724 968 (Coordinación 2)</option>
+                    <option value="900721790">900 721 790 (Coordinación 3)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-3" style="margin-top:1rem;">
+                <div class="form-group">
+                  <label for="dropDeviceCategory">Categoría del dispositivo</label>
+                  <select id="dropDeviceCategory" class="form-control" required>
+                    <option value="Laptop / Ordenador Portátil">Laptop / Ordenador Portátil</option>
+                    <option value="Smartphone / Teléfono Celular">Smartphone / Teléfono Celular</option>
+                    <option value="Tablet / Marco Digital">Tablet / Marco Digital</option>
+                    <option value="Disco Duro (HDD/SSD) o Memoria RAM">Disco Duro (HDD/SSD) o Memoria RAM</option>
+                    <option value="Placa Madre, Arduino o Componentes">Placa Madre, Arduino o Componentes DIY</option>
+                    <option value="Monitor, Teclado, Mouse o Router">Monitor, Teclado, Mouse o Router</option>
+                    <option value="Cargadores, Cables o Batería Aislada">Cargadores, Cables o Batería Aislada</option>
+                  </select>
+                </div>
+                <div class="form-group"><label for="dropDeviceBrand">Marca, modelo y cantidad</label><input type="text" id="dropDeviceBrand" class="form-control" placeholder="Ej. 1 Laptop Lenovo / 2 celulares Samsung" required /></div>
+                <div class="form-group">
+                  <label for="dropDeviceCondition">Condición exterior</label>
+                  <select id="dropDeviceCondition" class="form-control" required>
+                    <option value="Operativo (Para donación o reutilización académica)">Operativo (Reutilización académica)</option>
+                    <option value="Con falla (Para evaluación estudiantil bajo supervisión)">Con falla (Evaluación supervisada)</option>
+                    <option value="Inservible (Para derivación a canal formal RAEE)">Inservible (Derivación formal RAEE)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-3" style="margin-top:1rem;">
+                <div class="form-group"><label for="dropDeliveryDate">Fecha estimada de entrega</label><input type="date" id="dropDeliveryDate" class="form-control" required /></div>
+                <div class="form-group">
+                  <label for="dropDeliveryShift">Turno en Pabellón EPISI</label>
+                  <select id="dropDeliveryShift" class="form-control" required>
+                    <option value="Mañana (08:30 a.m. - 12:30 p.m.)">Mañana (08:30 a.m. - 12:30 p.m.)</option>
+                    <option value="Tarde (02:30 p.m. - 06:00 p.m.)">Tarde (02:30 p.m. - 06:00 p.m.)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="dropDevicePhoto">Fotografía del equipo (Opcional)</label>
+                  <input type="file" id="dropDevicePhoto" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" />
+                  <div class="photo-preview-box" id="dropPhotoPreviewBox">
+                    <img id="dropPhotoPreviewImg" src="" alt="Vista previa de foto" width="56" height="56" />
+                    <div style="font-size:0.78rem;">
+                      <strong id="dropPhotoPreviewName" style="display:block; max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">foto.jpg</strong>
+                      <button type="button" id="btnRemoveSelectedPhoto" style="background:none; border:none; color:var(--brand-danger); font-weight:500; cursor:pointer; padding:0;">✕ Quitar foto</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="alert-banner alert-danger" id="batterySafetyHint" style="display:none; margin-top:0.85rem;">
+                <span style="font-size:1.3rem;" aria-hidden="true">⚠️</span>
+                <div style="font-size:0.83rem;">
+                  <strong>Protocolo de seguridad para baterías:</strong> Aísla los contactos metálicos con cinta eléctrica. Si presenta <strong>hinchamiento, fuga o temperatura anormal</strong>, no la transportes en mochila cerrada; comunícalo primero por WhatsApp.
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top:1rem;">
+                <label for="dropDeviceNotes">Accesorios incluidos y observaciones</label>
+                <input type="text" id="dropDeviceNotes" class="form-control" placeholder="Ej. Incluye cargador original, batería intacta, cuentas personales cerradas..." required />
+              </div>
+
+              <label class="check-item" style="margin-top:0.85rem;">
+                <input type="checkbox" id="dropDataWipedConfirm" required />
+                <span>Confirmo que dono este dispositivo voluntariamente (entiendo que no es servicio de reparación por encargo) y que desvinculé mis cuentas personales y tarjetas SIM/SD.</span>
+              </label>
+
+              <div style="margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:0.8rem; align-items:center;">
+                <button type="submit" class="btn btn-primary">Registrar Donación y Emitir Constancia →</button>
+                <button type="button" class="btn btn-secondary" id="btnSendWhatsAppDirect">Consultar por WhatsApp</button>
+                <span id="dropStatusMsg" style="font-size:0.88rem; font-weight:500; color:var(--brand-green);"></span>
+              </div>
+            </form>
+
+            <div id="generatedTicketContainer" style="display:none;"></div>
+          </div>
+
+          <!-- MIS DONACIONES -->
+          <div class="card" id="myDonationsSection" style="margin-top:1.6rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+              <div>
+                <h3 style="font-size:1.08rem; margin-bottom:0.15rem;">Mis Donaciones y Constancias Registradas</h3>
+                <p style="font-size:0.83rem; color:var(--text-muted); margin:0;">Revisa el seguimiento de tus equipos en la EPISI, reimprime tu constancia QR o reprograma citas pendientes.</p>
+              </div>
+              <span class="badge badge-blue" id="myDonationsCountBadge">0 registradas</span>
+            </div>
+            <div id="myDonationsList" class="grid-2"></div>
+          </div>
+
+          <!-- VERIFICADOR DE CÓDIGOS QR -->
+          <div class="card" id="verifyCertificateSection" style="margin-top:1.35rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem;">
+              <div>
+                <h3 style="font-size:1.04rem; margin-bottom:0.15rem;">Verificador Oficial de Constancias RAEE</h3>
+                <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">Valida cualquier código institucional emitido por la plataforma (ej. <code>RAEE-001</code>).</p>
+              </div>
+              <form id="verifyCertificateForm" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <input type="text" id="verifyCodeInput" class="form-control" placeholder="Ej. RAEE-001" style="width:165px;" required />
+                <button type="submit" class="btn btn-secondary">Verificar</button>
+              </form>
+            </div>
+            <div id="verifyCertificateResult" style="margin-top:0.75rem; display:none;"></div>
+          </div>
+
+          <!-- REGISTROS PÚBLICOS EN BD -->
+          <div class="card" id="publicDonationsCard" style="margin-top:1.6rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+              <h3>Últimos Dispositivos Registrados por la Comunidad UNS</h3>
+              <span class="badge badge-green" id="totalRegisteredDevicesBadge">Consultando BD...</span>
+            </div>
+            <div id="registeredDevicesList" class="grid-2"></div>
+          </div>
+
+          <div class="module-pager">
+            <button type="button" class="btn btn-secondary" data-goto-view="fuentes">← Anterior: 9. Fuentes</button>
+            <span class="module-step-indicator">Sección 10 de 10</span>
+            <button type="button" class="btn btn-primary" data-goto-view="inicio">Volver al Inicio →</button>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- COLUMNA DERECHA: SIDEBAR AZUL CIELO (#C7E8F8) FIJO ESTILO EVERNEX -->
+      <aside class="evernex-sky-sidebar" aria-label="Índice de secciones de la guía">
+        <h2 class="sky-sidebar-title">Ir a la sección</h2>
+        <ul class="sky-toc-list">
+          <li><button type="button" class="nav-tab-btn active" data-goto-view="inicio">Resumen e introducción</button></li>
+          <li><button type="button" class="nav-tab-btn" data-goto-view="identificacion">1. ¿Qué son los RAEE y ACV?</button></li>
+          <li><button type="button" class="nav-tab-btn" data-goto-view="dispositivos-episi">2. Catálogo de equipos TI</button></li>
+          <li><button type="button" class="nav-tab-btn" data-goto-view="reutilizacion-casa">3. Tutoriales de reutilización</button></li>
+          <li><button type="button" class="nav-tab-btn" data-goto-view="diagnostico">4. Diagnóstico técnico</button></li>
+          <li><button type="button" class="nav-tab-btn" data-goto-view="almacenamiento">5. Separar y almacenar</button></li>
+          <li><button type="button" class="nav-tab-btn" data-goto-view="protocolo-donaciones">6. Protocolo de donaciones</button></li>
+          <li><button type="button" class="nav-tab-btn" data-goto-view="puntos-recoleccion">7. Puntos de recogida</button></li>
+          <li><button type="button" class="nav-tab-btn" data-goto-view="calculadora">8. Simulador de huella RAEE</button></li>
+          <li><button type="button" class="nav-tab-btn" data-goto-view="fuentes">9. Fuentes y normativa</button></li>
+          <li><button type="button" class="nav-tab-btn" data-goto-view="entrega-uns">10. Dejar equipo en la UNS</button></li>
+        </ul>
+
+        <div class="sky-frosted-cta">
+          <h3>Obtén más valor ambiental de tus equipos en desuso</h3>
+          <p>Coordina tu donación voluntaria en el pabellón EPISI (<strong>992 863 544 · 960 724 968 · 900 721 790</strong>) y genera tu ficha con código QR.</p>
+          <button type="button" class="header-evernex-cta" data-goto-view="entrega-uns" style="width:100%; justify-content:space-between;">
+            <span>Comenzar registro</span>
+            <span class="evernex-arrow-circle" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </button>
+        </div>
+      </aside>
     </div>
-  </footer>
+
+    <!-- FOOTER CORPORATIVO DE 2 NIVELES EN PETROL NAVY (#0D2A36) ESTILO EVERNEX -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="evernex-upper-footer">
+          <div>
+            <h2>Impulsa la economía circular tecnológica en nuestra universidad</h2>
+            <p>
+              Cada laptop, smartphone, disco duro o componente gestionado responsablemente reduce la contaminación por metales pesados en Nuevo Chimbote y fortalece el aprendizaje práctico en la EPISI.
+            </p>
+            <button type="button" class="evernex-footer-outline-cta" data-goto-view="entrega-uns">
+              <span>Registrar donación en Ciudad Universitaria</span>
+              <span class="evernex-arrow-circle" style="border-color:currentColor;" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="evernex-footer-boxes">
+            <button type="button" class="evernex-footer-box" data-goto-view="reutilizacion-casa">
+              <span class="evernex-footer-box-icon" aria-hidden="true">🎬</span>
+              <span>Tutoriales Paso a Paso</span>
+            </button>
+            <button type="button" class="evernex-footer-box" data-goto-view="diagnostico">
+              <span class="evernex-footer-box-icon" aria-hidden="true">🛠️</span>
+              <span>Diagnóstico Técnico</span>
+            </button>
+            <button type="button" class="evernex-footer-box" data-goto-view="protocolo-donaciones">
+              <span class="evernex-footer-box-icon" aria-hidden="true">🛡️</span>
+              <span>Protocolo EPISI</span>
+            </button>
+            <button type="button" class="evernex-footer-box" data-goto-view="calculadora">
+              <span class="evernex-footer-box-icon" aria-hidden="true">🌱</span>
+              <span>Simulador de Impacto</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-grid">
+          <div>
+            <div style="display:inline-flex; align-items:center; gap:0.75rem; background:#ffffff; padding:0.38rem 0.8rem; border-radius:10px; margin-bottom:0.9rem;">
+              <img src="assets/logo-uns.png" alt="Logo UNS" width="74" height="36" style="height:34px; width:auto;" />
+              <div style="width:1px; height:24px; background:#cbd5e1;"></div>
+              <img src="assets/logo-episi.png" alt="Logo EPISI" width="35" height="34" style="height:34px; width:auto;" />
+            </div>
+            <h4>Universidad Nacional del Santa · E.A.P.I.S.I.</h4>
+            <p style="font-size:0.84rem; line-height:1.6; margin-bottom:0.55rem; color:#c7e8f8;">
+              <em>«Gestión de residuos de aparatos eléctricos y electrónicos (RAEE) y página web para promover la reutilización y el aprovechamiento de dispositivos electrónicos en E.A.P.I.S.I 2026-II»</em>
+            </p>
+            <p style="font-size:0.8rem; color:#9ec5d8;">
+              Curso: Medio Ambiente y Desarrollo Sostenible · Docente: Mg. Jose David Medina Moreno<br />
+              Líneas de coordinación: 992 863 544 · 960 724 968 · 900 721 790
+            </p>
+          </div>
+
+          <div>
+            <h4>Equipo Desarrollador</h4>
+            <ul class="footer-authors">
+              <li>Córdova Ramírez Luis Danilo</li>
+              <li>Ramírez Espada Jesús Sebastián</li>
+              <li>Silva Llaure Patrick Christoper</li>
+              <li>Vásquez Flores Gerardo Raphael</li>
+              <li>Vargas Cárdenas Roberto José Sebastián</li>
+              <li>Ventura Ávila Jaime Fabrizio</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Secciones de la Guía</h4>
+            <ul class="footer-authors">
+              <li><a href="#identificacion" data-goto-view="identificacion">1. ¿Qué son los RAEE?</a></li>
+              <li><a href="#dispositivos-episi" data-goto-view="dispositivos-episi">2. Catálogo de Equipos TI</a></li>
+              <li><a href="#reutilizacion-casa" data-goto-view="reutilizacion-casa">3. Reutilización en Casa</a></li>
+              <li><a href="#diagnostico" data-goto-view="diagnostico">4. Diagnóstico y Reparación</a></li>
+              <li><a href="#almacenamiento" data-goto-view="almacenamiento">5. Separación Segura</a></li>
+              <li><a href="#protocolo-donaciones" data-goto-view="protocolo-donaciones">6. Protocolo de Donaciones</a></li>
+              <li><a href="#puntos-recoleccion" data-goto-view="puntos-recoleccion">7. Puntos Autorizados</a></li>
+              <li><a href="#entrega-uns" data-goto-view="entrega-uns" style="color:#49ae54 !important; font-weight:500;">10. Dejar Dispositivo en la UNS</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Distrito de Nuevo Chimbote, Provincia del Santa, Áncash – Perú · 2026</span>
+          <span>Plataforma Green IT · EPISI - UNS · Respaldada en Supabase</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- BOTÓN CIRCULAR BACK-TO-TOP ESTILO EVERNEX -->
+    <button type="button" class="back-to-top-fab" id="backToTopFab" aria-label="Volver arriba" title="Volver arriba">↑</button>
 
   </div>
 
