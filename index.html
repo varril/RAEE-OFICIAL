@@ -5,14 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gestión y Reutilización de RAEE · EPISI - UNS 2026-II</title>
   <meta name="description" content="Plataforma educativa de la EPISI - Universidad Nacional del Santa para promover la reutilización en casa, tutoriales paso a paso, protocolo de recepción de donaciones y manejo seguro de RAEE en Nuevo Chimbote." />
+  <meta name="theme-color" content="#059669" />
+  <link rel="canonical" href="https://gestion-raee-nc-oficial.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gestion-raee-nc-oficial.vercel.app/" />
   <meta property="og:title" content="Gestión y Reutilización de RAEE · EPISI - UNS 2026-II" />
   <meta property="og:description" content="Tutoriales paso a paso de reutilización en casa, protocolo estudiantil de recepción de donaciones y puntos de acopio RAEE en Nuevo Chimbote." />
-  <meta property="og:image" content="assets/equipo-raee-episi.jpg" />
+  <meta property="og:image" content="https://gestion-raee-nc-oficial.vercel.app/assets/equipo-raee-episi.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/logo-episi.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://yvgksayfgvidmaiswzhi.supabase.co" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("raee_episi_theme_v1");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+        var savedScale = parseFloat(localStorage.getItem("raee_episi_font_scale_v1") || "1");
+        if (savedScale >= 0.85 && savedScale <= 1.25) {
+          document.documentElement.style.setProperty("--font-scale", String(savedScale));
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Proyecto Gestión y Reutilización de RAEE · EPISI - Universidad Nacional del Santa",
+      "url": "https://gestion-raee-nc-oficial.vercel.app/",
+      "logo": "https://gestion-raee-nc-oficial.vercel.app/assets/logo-episi.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Pacífico 508, Ciudad Universitaria UNS",
+        "addressLocality": "Nuevo Chimbote",
+        "addressRegion": "Áncash",
+        "addressCountry": "PE"
+      }
+    }
+  </script>
 </head>
 <body>
 
@@ -22,15 +61,15 @@
       <div class="auth-gate-brand">
         <div>
           <div class="auth-gate-logos">
-            <img src="assets/logo-uns.png" alt="Logo Universidad Nacional del Santa" />
+            <img src="assets/logo-uns.png" alt="Logo Universidad Nacional del Santa" width="92" height="46" fetchpriority="high" />
             <div class="logo-divider" aria-hidden="true"></div>
-            <img src="assets/logo-episi.png" alt="Logo EPISI" />
+            <img src="assets/logo-episi.png" alt="Logo EPISI" width="47" height="46" fetchpriority="high" />
           </div>
           <div style="margin-top: 1.4rem;">
             <div class="auth-gate-kicker">Universidad Nacional del Santa · EPISI</div>
             <h1>Gestión y Reutilización de Dispositivos Electrónicos</h1>
             <p>
-              Ingresa con tu correo de Gmail para acceder a las guías prácticas de reutilización en casa, el protocolo de recepción de donaciones y los puntos de acopio RAEE en Nuevo Chimbote.
+              Ingresa con tu correo de <strong>Gmail</strong> o institucional <strong>@uns.edu.pe</strong> para acceder a las guías prácticas de reutilización en casa, el protocolo de donaciones y los puntos de acopio RAEE en Nuevo Chimbote.
             </p>
             <ul class="auth-gate-highlights">
               <li>Tutoriales paso a paso para dar nueva vida a tus equipos</li>
@@ -56,15 +95,38 @@
             <input type="text" id="authFullName" placeholder="Ej. Ana Torres Mendoza" autocomplete="name" />
           </div>
 
+          <div class="auth-field" id="authRoleGroup" style="display:none;">
+            <label for="authMemberRole">Vínculo con la comunidad</label>
+            <select id="authMemberRole">
+              <option value="Estudiante EPISI">Estudiante EPISI - UNS</option>
+              <option value="Estudiante otra escuela UNS">Estudiante de otra escuela UNS</option>
+              <option value="Docente / Administrativo UNS">Docente o Administrativo UNS</option>
+              <option value="Vecino de Nuevo Chimbote">Vecino / Público de Nuevo Chimbote</option>
+            </select>
+          </div>
+
           <div class="auth-field">
-            <label for="authGmailInput">Correo de Gmail</label>
-            <input type="email" id="authGmailInput" placeholder="tucorreo@gmail.com" autocomplete="email" required />
+            <label for="authGmailInput">Correo Gmail o Institucional UNS</label>
+            <input type="email" id="authGmailInput" placeholder="tucorreo@gmail.com o @uns.edu.pe" autocomplete="email" required />
           </div>
 
           <div class="auth-field">
             <label for="authPasswordInput">Contraseña personal</label>
-            <input type="password" id="authPasswordInput" placeholder="Mínimo 6 caracteres" autocomplete="current-password" required />
+            <div class="pass-input-wrap">
+              <input type="password" id="authPasswordInput" placeholder="Mínimo 6 caracteres" autocomplete="current-password" required />
+              <button type="button" class="pass-toggle-btn" id="btnToggleAuthPass" aria-label="Mostrar contraseña" title="Mostrar u ocultar contraseña">👁️</button>
+            </div>
           </div>
+
+          <label id="authConsentGroup" style="display:none; align-items:flex-start; gap:0.5rem; font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.85rem; cursor:pointer;">
+            <input type="checkbox" id="authConsentCheck" checked style="margin-top:0.2rem;" />
+            <span>Acepto el registro académico de uso y participación conforme a la Ley N.º 29733 de Protección de Datos Personales.</span>
+          </label>
+
+          <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.85rem; cursor:pointer;">
+            <input type="checkbox" id="authRememberCheck" checked />
+            <span>Recordarme en este dispositivo (desmarca en PCs de laboratorio)</span>
+          </label>
 
           <button type="submit" class="auth-submit-btn" id="authSubmitBtn">Iniciar sesión</button>
           <div class="auth-feedback" id="authFeedback" role="alert" aria-live="polite"></div>
@@ -102,9 +164,9 @@
       <div class="header-top-row">
         <div class="brand-logos-group" data-goto-view="inicio" role="button" tabindex="0" aria-label="Ir al Inicio">
           <div class="logo-wrapper">
-            <img src="assets/logo-uns.png" alt="Logo Universidad Nacional del Santa (UNS)" class="logo-uns-img" />
+            <img src="assets/logo-uns.png" alt="Logo Universidad Nacional del Santa (UNS)" class="logo-uns-img" width="88" height="44" />
             <div class="logo-divider" aria-hidden="true"></div>
-            <img src="assets/logo-episi.png" alt="Logo Escuela Profesional de Ingeniería de Sistemas e Informática (EPISI)" class="logo-episi-img" />
+            <img src="assets/logo-episi.png" alt="Logo Escuela Profesional de Ingeniería de Sistemas e Informática (EPISI)" class="logo-episi-img" width="45" height="44" />
           </div>
           <div class="brand-text">
             <strong>Gestión y Reutilización de RAEE · EPISI</strong>
@@ -113,7 +175,7 @@
         </div>
 
         <div class="header-actions">
-          <div class="contact-header-pill" data-goto-view="entrega-uns" title="Comunícate para dejar tu dispositivo en la UNS">
+          <div class="contact-header-pill" data-goto-view="entrega-uns" role="button" tabindex="0" title="Comunícate para dejar tu dispositivo en la UNS">
             <span class="contact-pill-icon">📞</span>
             <span>Contacto: 992863544 · 960724968 · 900721790</span>
           </div>
@@ -200,7 +262,15 @@
         </div>
 
         <figure class="module-figure hero-team-figure">
-          <img src="assets/equipo-raee-episi.jpg" alt="Equipo de estudiantes de la EPISI - UNS promoviendo la Gestión de RAEE y Reutilización de Dispositivos Electrónicos" />
+          <img
+            src="assets/equipo-raee-episi.jpg"
+            srcset="assets/equipo-raee-episi-640w.jpg 640w, assets/equipo-raee-episi.jpg 1024w"
+            sizes="(max-width: 992px) 100vw, 520px"
+            width="1024"
+            height="682"
+            decoding="async"
+            alt="Equipo de estudiantes de la EPISI - UNS promoviendo la Gestión de RAEE y Reutilización de Dispositivos Electrónicos"
+          />
         </figure>
       </div>
 
@@ -225,13 +295,18 @@
         </div>
 
         <div class="video-embed-container">
-          <iframe
-            src="https://www.youtube.com/embed/IrlIWoPpPKI"
-            title="Tutorial para el uso correcto de la página web — Gestión de RAEE EPISI UNS"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
+          <div
+            class="yt-lite-facade"
+            id="ytLiteTutorialWeb"
+            data-yt-id="IrlIWoPpPKI"
+            role="button"
+            tabindex="0"
+            aria-label="Reproducir video: Tutorial para el uso correcto de la página web"
+            style="background-image: url('https://i.ytimg.com/vi/IrlIWoPpPKI/hqdefault.jpg');"
+          >
+            <span class="yt-lite-play-btn" aria-hidden="true"></span>
+            <span class="yt-lite-caption">▶️ Clic para reproducir el tutorial sin salir de la plataforma</span>
+          </div>
         </div>
       </section>
 
@@ -337,7 +412,7 @@
           </p>
         </div>
         <figure class="module-figure">
-          <img src="assets/ciclo-vida-raee.png" alt="Ilustración de reciclaje electrónico, minería urbana y cuidado ambiental" onerror="this.style.display='none'" />
+          <img src="assets/ciclo-vida-raee.png" alt="Ilustración de reciclaje electrónico, minería urbana y cuidado ambiental" width="880" height="491" loading="lazy" decoding="async" />
           <figcaption class="module-figure-caption">De residuo peligroso a fuente de materiales valiosos mediante la Economía Circular</figcaption>
         </figure>
       </div>
@@ -421,7 +496,7 @@
           <p class="section-desc">Cada idea cuenta con su <strong>enlace directo al video tutorial en YouTube (se abre con un clic)</strong>, la lista exacta de materiales y el <strong>procedimiento detallado paso a paso</strong> para reutilizar tus smartphones, laptops, discos duros, tablets y placas Arduino en casa.</p>
         </div>
         <figure class="module-figure">
-          <img src="assets/reutilizacion-casa.png" alt="Reutilización creativa de smartphones, tablets, discos duros y sensores en el hogar" onerror="this.style.display='none'" />
+          <img src="assets/reutilizacion-casa.png" alt="Reutilización creativa de smartphones, tablets, discos duros y sensores en el hogar" width="880" height="491" loading="lazy" decoding="async" />
           <figcaption class="module-figure-caption">Haz clic en cada video de YouTube o despliega el tutorial completo paso a paso</figcaption>
         </figure>
       </div>
@@ -506,7 +581,7 @@
           <p class="section-desc">Mientras decides si tus dispositivos en desuso serán reutilizados en casa o donados en la universidad, sigue este protocolo para evitar accidentes con baterías, derrames tóxicos o filtración de tus datos personales.</p>
         </div>
         <figure class="module-figure">
-          <img src="assets/almacenamiento-seguro.png" alt="Caja organizadora con almacenamiento seguro de residuos electrónicos y baterías aisladas" onerror="this.style.display='none'" />
+          <img src="assets/almacenamiento-seguro.png" alt="Caja organizadora con almacenamiento seguro de residuos electrónicos y baterías aisladas" width="880" height="491" loading="lazy" decoding="async" />
           <figcaption class="module-figure-caption">Almacenamiento temporal seguro: caja seca, rotulada y con conectores de baterías aislados</figcaption>
         </figure>
       </div>
@@ -535,7 +610,7 @@
           <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:0.8rem;">Marca cada paso antes de llevar tu dispositivo a la universidad o a un contenedor RAEE:</p>
           <div id="storageChecklist">
             <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>1. Copia de seguridad (Backup):</strong> Respaldé mis documentos, fotos y trabajos académicos de la UNS.</span></label>
-            <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>2. Cierre de sesiones:</strong> Desvinculé mis cuentas personales, correo institucional (`@uns.edu.pe`), iCloud y Microsoft.</span></label>
+            <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>2. Cierre de sesiones:</strong> Desvinculé mis cuentas personales, correo institucional (<code>@uns.edu.pe</code>), iCloud y Microsoft.</span></label>
             <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>3. Borrado seguro de datos:</strong> Restablecí el equipo a valores de fábrica o formateé el disco duro/SSD.</span></label>
             <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>4. Retiro de tarjetas extraíbles:</strong> Extraje el chip SIM y la memoria MicroSD del teléfono o tablet.</span></label>
             <label class="check-item"><input type="checkbox" class="storage-check" /><span><strong>5. Protección de baterías y cables:</strong> Enrollé los cables y cubrí con cinta aislante los terminales de batería.</span></label>
@@ -566,7 +641,7 @@
           <p class="section-desc">Esta guía explica con transparencia <strong>qué haremos cuando las personas nos entreguen sus dispositivos en desuso</strong>. Como estudiantes recibiremos únicamente equipos que la persona decida <strong>donar voluntariamente</strong>: los registraremos, protegeremos los datos, evaluaremos su reutilización y derivaremos responsablemente lo que no pueda aprovecharse. <em>No ofrecemos reparaciones por encargo.</em></p>
         </div>
         <figure class="module-figure">
-          <img src="assets/entrega-uns.png" alt="Recepción de donaciones y evaluación segura de dispositivos en la EPISI - UNS" onerror="this.style.display='none'" />
+          <img src="assets/entrega-uns.png" alt="Recepción de donaciones y evaluación segura de dispositivos en la EPISI - UNS" width="880" height="491" loading="lazy" decoding="async" />
           <figcaption class="module-figure-caption">Proyecto de Gestión y Reutilización de RAEE · EPISI · Universidad Nacional del Santa · Nuevo Chimbote · 2026-II</figcaption>
         </figure>
       </div>
@@ -674,7 +749,7 @@
           <p class="section-desc">Cuando un aparato electrónico ya no puede ser reparado ni reutilizado en casa, es fundamental entregarlo en un canal formal para evitar que termine en botaderos informales o en la basura municipal.</p>
         </div>
         <figure class="module-figure">
-          <img src="assets/entrega-uns.png" alt="Punto universitario de recolección de dispositivos electrónicos RAEE" onerror="this.style.display='none'" />
+          <img src="assets/entrega-uns.png" alt="Punto universitario de recolección de dispositivos electrónicos RAEE" width="880" height="491" loading="lazy" decoding="async" />
           <figcaption class="module-figure-caption">Entrega responsable de dispositivos electrónicos en el campus universitario y puntos autorizados</figcaption>
         </figure>
       </div>
@@ -735,7 +810,10 @@
             <div class="calc-metric-box"><strong id="calcPreciousValue">0,39 g de Oro, Plata y Paladio</strong><div style="font-size:0.8rem; color:#cbd5e1;">Presentes en contactos y placas electrónicas (gestión autorizada).</div></div>
             <div class="calc-metric-box"><strong id="calcWaterSaved">~18 040 litros de agua protegidos</strong><div style="font-size:0.8rem; color:#cbd5e1;">Evitados de contaminación por metales pesados al no desecharlos en la basura común.</div></div>
           </div>
-          <div style="margin-top:1.2rem;"><button type="button" class="btn btn-uns" style="width:100%;" data-goto-view="entrega-uns">📲 Dejar estos Dispositivos en la UNS →</button></div>
+          <div style="margin-top:1.2rem; display:grid; gap:0.55rem;">
+            <button type="button" class="btn btn-secondary" id="btnResetCalculator" style="width:100%; background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.28);">🔄 Poner todo en 0 para calcular desde cero</button>
+            <button type="button" class="btn btn-uns" id="btnTransferCalcToDonation" style="width:100%;">📲 Dejar estos Dispositivos en la UNS →</button>
+          </div>
         </div>
       </div>
 
@@ -779,9 +857,18 @@
           <p class="section-desc">¿Tienes una laptop, celular, tablet, disco duro, placa o cargador que deseas <strong>donar voluntariamente</strong> en la <strong>Escuela Profesional de Ingeniería de Sistemas e Informática (UNS)</strong>? Comunícate directamente a los siguientes números telefónicos y de WhatsApp o registra los datos de tu equipo abajo:</p>
         </div>
         <figure class="module-figure">
-          <img src="assets/entrega-uns.png" alt="Entrega de dispositivos electrónicos en la Universidad Nacional del Santa" onerror="this.style.display='none'" />
+          <img src="assets/entrega-uns.png" alt="Entrega de dispositivos electrónicos en la Universidad Nacional del Santa" width="880" height="491" loading="lazy" decoding="async" />
           <figcaption class="module-figure-caption">Punto de Recepción EPISI – Ciudad Universitaria UNS (Av. Pacífico 508, Nuevo Chimbote)</figcaption>
         </figure>
+      </div>
+
+      <!-- BANNER EN VIVO DE TRANSPARENCIA DE IMPACTO Y AVISOS DE CAMPAÑA -->
+      <div class="impact-strip" id="liveImpactBanner">
+        <div>
+          <strong>🌱 Transparencia EPISI en tiempo real:</strong>
+          <span id="liveImpactSummaryText">Consultando impacto acumulado en Supabase...</span>
+        </div>
+        <span class="badge badge-green" id="liveCampaignStatusBadge">Campaña 2026-II Activa</span>
       </div>
 
       <div class="contact-box-card">
@@ -825,7 +912,7 @@
         <form id="universityDropoffForm">
           <div class="grid-3">
             <div class="form-group"><label for="dropUserName">Tu Nombre y Apellidos:</label><input type="text" id="dropUserName" class="form-control" placeholder="Escribe tu nombre completo" required /></div>
-            <div class="form-group"><label for="dropUserPhone">Tu Número de Celular / Contacto:</label><input type="tel" id="dropUserPhone" class="form-control" placeholder="Ej. 987654321" required /></div>
+            <div class="form-group"><label for="dropUserPhone">Tu Número de Celular / Contacto:</label><input type="tel" id="dropUserPhone" class="form-control" placeholder="Ej. 987654321" pattern="[0-9 +()-]{7,15}" title="Ingresa un número telefónico válido (7 a 15 dígitos)" required /></div>
             <div class="form-group">
               <label for="dropCoordinatorNumber">Número de coordinación a contactar:</label>
               <select id="dropCoordinatorNumber" class="form-control" required>
@@ -869,7 +956,24 @@
                 <option value="Tarde (02:30 p.m. - 06:00 p.m.)">Tarde (02:30 p.m. - 06:00 p.m.)</option>
               </select>
             </div>
-            <div class="form-group"><label for="dropDevicePhoto">Foto del dispositivo (Opcional):</label><input type="file" id="dropDevicePhoto" class="form-control" accept="image/*" /></div>
+            <div class="form-group">
+              <label for="dropDevicePhoto">Foto del dispositivo (Opcional, máx. 15 MB):</label>
+              <input type="file" id="dropDevicePhoto" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" />
+              <div class="photo-preview-box" id="dropPhotoPreviewBox">
+                <img id="dropPhotoPreviewImg" src="" alt="Vista previa de foto" width="58" height="58" />
+                <div style="font-size:0.78rem;">
+                  <strong id="dropPhotoPreviewName" style="display:block; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">foto.jpg</strong>
+                  <button type="button" id="btnRemoveSelectedPhoto" style="background:none; border:none; color:var(--brand-danger); font-weight:700; cursor:pointer; padding:0;">✕ Quitar foto</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-banner alert-danger" id="batterySafetyHint" style="display:none; margin-top:0.85rem;">
+            <span style="font-size:1.35rem;" aria-hidden="true">⚠️</span>
+            <div style="font-size:0.84rem;">
+              <strong>Protocolo obligatorio para baterías:</strong> Cubre los contactos metálicos con cinta aislante. Si la batería está <strong>hinchada, perforada o caliente</strong>, NO la transportes en mochila cerrada ni la cargues; infórmalo por WhatsApp antes de trasladarla.
+            </div>
           </div>
 
           <div class="form-group" style="margin-top:1rem;">
@@ -892,7 +996,34 @@
         <div id="generatedTicketContainer" style="display:none;"></div>
       </div>
 
-      <div class="card" style="margin-top:1.75rem;">
+      <!-- PANEL PERSONAL DEL USUARIO: MIS DONACIONES Y CONSTANCIAS -->
+      <div class="card" id="myDonationsSection" style="margin-top:1.75rem; border-left:4px solid var(--brand-blue);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+          <div>
+            <h3 style="font-size:1.1rem; margin-bottom:0.15rem;">👤 Mis Donaciones y Constancias Registradas</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin:0;">Consulta el estado real de tus equipos en la EPISI, vuelve a imprimir tu constancia con QR o reprograma entregas pendientes.</p>
+          </div>
+          <span class="badge badge-blue" id="myDonationsCountBadge">0 registradas</span>
+        </div>
+        <div id="myDonationsList" class="grid-2"></div>
+      </div>
+
+      <!-- VERIFICADOR PÚBLICO DE CONSTANCIAS Y CÓDIGOS QR -->
+      <div class="card" id="verifyCertificateSection" style="margin-top:1.35rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem;">
+          <div>
+            <h3 style="font-size:1.05rem; margin-bottom:0.15rem;">🔎 Verificador Oficial de Constancias RAEE (Código o QR)</h3>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin:0;">Comprueba la validez y el estado de cualquier código emitido (ej. <code>RAEE-001</code>).</p>
+          </div>
+          <form id="verifyCertificateForm" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <input type="text" id="verifyCodeInput" class="form-control" placeholder="Ej. RAEE-001" style="width:165px;" required />
+            <button type="submit" class="btn btn-secondary">Verificar código</button>
+          </form>
+        </div>
+        <div id="verifyCertificateResult" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <div class="card" id="publicDonationsCard" style="margin-top:1.75rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
           <h3>📦 Dispositivos Registrados para Entrega en la EPISI - UNS</h3>
           <span class="badge badge-green" id="totalRegisteredDevicesBadge">0 equipos registrados en BD</span>
@@ -965,7 +1096,15 @@
 
   </div>
 
-  <script src="analytics-supabase.js"></script>
-  <script src="app.js"></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="analytics-supabase.js" defer></script>
+  <script src="app.js" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

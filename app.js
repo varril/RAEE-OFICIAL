@@ -4,15 +4,46 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  const Core = window.RAEESupabase;
+  const escapeHtml = Core ? Core.escapeHtml : (v) => String(v ?? "");
+
   /* =========================================================================
-     1. SISTEMA DE NAVEGACIÓN POR VISTAS INDEPENDIENTES + TRACKING SUPABASE
+     1. SISTEMA DE NAVEGACIÓN POR VISTAS INDEPENDIENTES + HISTORIAL + TECLADO
      ========================================================================= */
   const moduleViews = document.querySelectorAll(".module-view");
   const navTabBtns = document.querySelectorAll(".nav-tab-btn");
   const mainNav = document.getElementById("mainNav");
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 
-  function showView(viewKey, pushHash = true) {
+  // Inyectar miga de pan superior en los módulos 1 al 10 para orientación inmediata
+  moduleViews.forEach((sec, idx) => {
+    const viewName = sec.getAttribute("data-view");
+    if (viewName && viewName !== "inicio" && !sec.querySelector(".module-top-crumb")) {
+      const crumb = document.createElement("div");
+      crumb.className = "module-top-crumb";
+      crumb.innerHTML = `<span style="cursor:pointer; color:var(--brand-green);" data-goto-view="inicio">🏠 Inicio</span> <span>›</span> <span>Módulo ${idx} de 10</span>`;
+      sec.insertBefore(crumb, sec.firstChild);
+    }
+  });
+
+  // Fachada ligera para YouTube (ahorra ~800 KB de scripts hasta que el usuario hace clic)
+  const ytLite = document.getElementById("ytLiteTutorialWeb");
+  function activateYtLite() {
+    if (!ytLite || ytLite.dataset.loaded === "1") return;
+    ytLite.dataset.loaded = "1";
+    const vid = ytLite.getAttribute("data-yt-id") || "IrlIWoPpPKI";
+    ytLite.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?autoplay=1&rel=0" title="Tutorial para el uso correcto de la página web — Gestión de RAEE EPISI UNS" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="width:100%; height:100%; border:0; aspect-ratio:16/9; border-radius:12px;"></iframe>`;
+    window.RAEEAnalytics?.trackEducationalEvent("video_guia", "tutorial_uso_web");
+  }
+  ytLite?.addEventListener("click", activateYtLite);
+  ytLite?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      activateYtLite();
+    }
+  });
+
+  function showView(viewKey, historyMode = "push") {
     if (!viewKey) return;
     let found = false;
 
@@ -28,11 +59,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!found) return;
 
     navTabBtns.forEach((btn) => {
-      if (btn.getAttribute("data-goto-view") === viewKey) {
-        btn.classList.add("active");
-      } else {
-        btn.classList.remove("active");
-      }
+      const active = btn.getAttribute("data-goto-view") === viewKey;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-current", active ? "page" : "false");
     });
 
     if (mainNav?.classList.contains("open")) {
@@ -40,14 +69,23 @@ document.addEventListener("DOMContentLoaded", () => {
       mobileMenuBtn?.setAttribute("aria-expanded", "false");
     }
 
-    if (pushHash) {
+    if (historyMode === "push") {
       try {
-        history.replaceState(null, "", `#${viewKey}`);
+        if (window.location.hash !== `#${viewKey}`) {
+          history.pushState({ viewKey }, "", `#${viewKey}`);
+        }
       } catch (_) {}
+      window.RAEEAnalytics?.trackView(viewKey);
+    } else if (historyMode === "pop") {
       window.RAEEAnalytics?.trackView(viewKey);
     }
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (viewKey === "entrega-uns") {
+      ensureDonationsDataLoaded();
+    }
+
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
   }
 
   document.addEventListener("click", (e) => {
@@ -55,49 +93,103 @@ document.addEventListener("DOMContentLoaded", () => {
     if (trigger) {
       e.preventDefault();
       const targetKey = trigger.getAttribute("data-goto-view");
-      showView(targetKey);
+      showView(targetKey, "push");
       document.getElementById("searchResultsPanel")?.classList.remove("visible");
+      return;
+    }
+
+    // Cerrar buscador o menú móvil al hacer clic fuera
+    const searchPanel = document.getElementById("searchResultsPanel");
+    if (searchPanel?.classList.contains("visible") && !e.target.closest(".search-bar-section")) {
+      searchPanel.classList.remove("visible");
+    }
+    if (mainNav?.classList.contains("open") && !e.target.closest(".site-header")) {
+      mainNav.classList.remove("open");
+      mobileMenuBtn?.setAttribute("aria-expanded", "false");
     }
   });
 
-  const initialHash = window.location.hash.replace("#", "").trim();
-  if (initialHash) {
-    showView(initialHash, false);
-  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.getElementById("searchResultsPanel")?.classList.remove("visible");
+      if (mainNav?.classList.contains("open")) {
+        mainNav.classList.remove("open");
+        mobileMenuBtn?.setAttribute("aria-expanded", "false");
+      }
+      return;
+    }
+    if (e.key === "Enter" || e.key === " ") {
+      const trigger = e.target.closest("[data-goto-view][role='button']");
+      if (trigger) {
+        e.preventDefault();
+        showView(trigger.getAttribute("data-goto-view"), "push");
+      }
+    }
+  });
+
+  window.addEventListener("popstate", () => {
+    const hashKey = window.location.hash.replace("#", "").trim() || "inicio";
+    showView(hashKey, "pop");
+  });
 
   /* =========================================================================
-     2. SUB-PESTAÑAS DEL PROTOCOLO DE DONACIONES (MÓDULO 6)
+     2. SUB-PESTAÑAS DEL PROTOCOLO DE DONACIONES (MÓDULO 6) CON ARIA
      ========================================================================= */
   const protocolBtns = document.querySelectorAll(".protocol-subtab-btn");
   const protocolPanels = document.querySelectorAll(".protocol-panel");
 
-  protocolBtns.forEach((btn) => {
+  protocolBtns.forEach((btn, idx) => {
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
     btn.addEventListener("click", () => {
       const targetId = btn.getAttribute("data-protocol-tab");
-      protocolBtns.forEach((b) => b.classList.remove("active"));
+      protocolBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
       protocolPanels.forEach((p) => {
-        if (p.id === targetId) p.classList.add("active");
-        else p.classList.remove("active");
+        p.classList.toggle("active", p.id === targetId);
       });
       window.RAEEAnalytics?.trackInteraction();
     });
   });
 
   /* =========================================================================
-     3. CONTROLES DE ACCESIBILIDAD Y MODO OSCURO
+     3. CONTROLES DE ACCESIBILIDAD Y MODO OSCURO CON PERSISTENCIA
      ========================================================================= */
   const btnFontDec = document.getElementById("btnFontDec");
   const btnFontReset = document.getElementById("btnFontReset");
   const btnFontInc = document.getElementById("btnFontInc");
   const btnThemeToggle = document.getElementById("btnThemeToggle");
+  const THEME_KEY = "raee_episi_theme_v1";
+  const SCALE_KEY = "raee_episi_font_scale_v1";
 
-  function setFontScale(scale, activeBtn) {
+  function syncThemeButtonLabel() {
+    if (!btnThemeToggle) return;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    btnThemeToggle.textContent = isDark ? "☀️ Modo Claro" : "🌙 Modo Oscuro";
+  }
+  syncThemeButtonLabel();
+
+  function setFontScale(scale, activeBtn, persist = true) {
     document.documentElement.style.setProperty("--font-scale", String(scale));
     [btnFontDec, btnFontReset, btnFontInc].forEach((b) => b?.classList.remove("active"));
     activeBtn?.classList.add("active");
-    window.RAEEAnalytics?.trackInteraction();
+    if (persist) {
+      try {
+        localStorage.setItem(SCALE_KEY, String(scale));
+      } catch (_) {}
+      window.RAEEAnalytics?.trackInteraction();
+    }
   }
+
+  try {
+    const savedScale = parseFloat(localStorage.getItem(SCALE_KEY) || "1");
+    if (savedScale === 0.92) setFontScale(0.92, btnFontDec, false);
+    else if (savedScale === 1.12) setFontScale(1.12, btnFontInc, false);
+  } catch (_) {}
 
   btnFontDec?.addEventListener("click", () => setFontScale(0.92, btnFontDec));
   btnFontReset?.addEventListener("click", () => setFontScale(1, btnFontReset));
@@ -107,11 +199,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     if (isDark) {
       document.documentElement.removeAttribute("data-theme");
-      btnThemeToggle.textContent = "🌙 Modo Oscuro";
+      try { localStorage.setItem(THEME_KEY, "light"); } catch (_) {}
     } else {
       document.documentElement.setAttribute("data-theme", "dark");
-      btnThemeToggle.textContent = "☀️ Modo Claro";
+      try { localStorage.setItem(THEME_KEY, "dark"); } catch (_) {}
     }
+    syncThemeButtonLabel();
     window.RAEEAnalytics?.trackInteraction();
   });
 
@@ -401,14 +494,23 @@ document.addEventListener("DOMContentLoaded", () => {
       `;
     }).join("");
 
-    homeReuseGrid.querySelectorAll(".toggle-tutorial-btn").forEach((btn) => {
+    homeReuseGrid.querySelectorAll(".toggle-tutorial-btn").forEach((btn, idx) => {
       btn.addEventListener("click", () => {
         const panelId = btn.getAttribute("data-target");
         const panel = document.getElementById(panelId);
         if (!panel) return;
         const isOpen = panel.classList.toggle("open");
         btn.textContent = isOpen ? "▲ Ocultar Procedimiento" : "📖 Ver Procedimiento";
-        window.RAEEAnalytics?.trackInteraction();
+        if (isOpen) {
+          window.RAEEAnalytics?.trackEducationalEvent("tutorial_procedimiento", `Tutorial #${idx + 1}`);
+        } else {
+          window.RAEEAnalytics?.trackInteraction();
+        }
+      });
+    });
+    homeReuseGrid.querySelectorAll(".btn-youtube").forEach((link, idx) => {
+      link.addEventListener("click", () => {
+        window.RAEEAnalytics?.trackEducationalEvent("tutorial_youtube", `Video #${idx + 1}`);
       });
     });
   }
@@ -673,7 +775,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   btnRunDiagnosis?.addEventListener("click", () => {
     runWizardDiagnosis();
-    window.RAEEAnalytics?.trackInteraction();
+    window.RAEEAnalytics?.trackEducationalEvent("diagnostico", `${wizardDeviceSelect?.value || "equipo"}_${wizardStateSelect?.value || "estado"}`);
   });
   wizardDeviceSelect?.addEventListener("change", () => {
     runWizardDiagnosis();
@@ -686,25 +788,46 @@ document.addEventListener("DOMContentLoaded", () => {
   runWizardDiagnosis();
 
   /* =========================================================================
-     7. CHECKLIST DE ALMACENAMIENTO Y BORRADO DE DATOS
+     7. CHECKLIST DE ALMACENAMIENTO Y BORRADO DE DATOS (PERSISTENTE)
      ========================================================================= */
   const storageChecks = document.querySelectorAll(".storage-check");
   const checklistProgressText = document.getElementById("checklistProgressText");
+  const CHECKLIST_KEY = "raee_episi_checklist_v1";
+
+  function updateChecklistUI(save = false) {
+    const total = storageChecks.length;
+    const states = Array.from(storageChecks).map((c) => c.checked);
+    const checked = states.filter(Boolean).length;
+    const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+    if (checklistProgressText) {
+      checklistProgressText.textContent = `Progreso de preparación: ${checked} de ${total} pasos completados (${pct} %)`;
+    }
+    if (save) {
+      try {
+        localStorage.setItem(CHECKLIST_KEY, JSON.stringify(states));
+      } catch (_) {}
+    }
+  }
+
+  try {
+    const savedStates = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "null");
+    if (Array.isArray(savedStates)) {
+      storageChecks.forEach((chk, i) => {
+        chk.checked = Boolean(savedStates[i]);
+      });
+      updateChecklistUI(false);
+    }
+  } catch (_) {}
 
   storageChecks.forEach((chk) => {
     chk.addEventListener("change", () => {
-      const total = storageChecks.length;
-      const checked = Array.from(storageChecks).filter((c) => c.checked).length;
-      const pct = Math.round((checked / total) * 100);
-      if (checklistProgressText) {
-        checklistProgressText.textContent = `Progreso de preparación: ${checked} de ${total} pasos completados (${pct} %)`;
-      }
+      updateChecklistUI(true);
       window.RAEEAnalytics?.trackInteraction();
     });
   });
 
   /* =========================================================================
-     8. CALCULADORA DE IMPACTO RAEE
+     8. CALCULADORA DE IMPACTO RAEE (SANITIZACIÓN, RESET Y TRASLADO A DONACIÓN)
      ========================================================================= */
   const calcInputs = document.querySelectorAll(".calc-input");
   const calcTotalWeight = document.getElementById("calcTotalWeight");
@@ -712,6 +835,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const calcCopperValue = document.getElementById("calcCopperValue");
   const calcPreciousValue = document.getElementById("calcPreciousValue");
   const calcWaterSaved = document.getElementById("calcWaterSaved");
+  const btnResetCalculator = document.getElementById("btnResetCalculator");
+  const btnTransferCalcToDonation = document.getElementById("btnTransferCalcToDonation");
 
   function updateCalculator() {
     let totalWeightKg = 0;
@@ -719,7 +844,11 @@ document.addEventListener("DOMContentLoaded", () => {
     let totalPreciousG = 0;
 
     calcInputs.forEach((input) => {
-      const qty = Math.max(0, parseInt(input.value || "0", 10));
+      const raw = parseFloat(input.value || "0");
+      const qty = Number.isFinite(raw) ? Math.min(200, Math.max(0, Math.floor(raw))) : 0;
+      if (String(qty) !== input.value && input.value !== "") {
+        input.value = String(qty);
+      }
       const weight = parseFloat(input.getAttribute("data-weight") || "0");
       const copper = parseFloat(input.getAttribute("data-copper") || "0");
       const gold = parseFloat(input.getAttribute("data-gold") || "0");
@@ -755,6 +884,44 @@ document.addEventListener("DOMContentLoaded", () => {
       window.RAEEAnalytics?.trackInteraction();
     })
   );
+
+  btnResetCalculator?.addEventListener("click", () => {
+    calcInputs.forEach((input) => {
+      input.value = "0";
+    });
+    updateCalculator();
+    window.RAEEAnalytics?.trackInteraction();
+  });
+
+  btnTransferCalcToDonation?.addEventListener("click", () => {
+    const categoryMap = [
+      "Laptop / Ordenador Portátil",
+      "Smartphone / Teléfono Celular",
+      "Monitor, Teclado, Mouse o Router",
+      "Cargadores, Cables o Batería Aislada",
+      "Monitor, Teclado, Mouse o Router",
+      "Disco Duro (HDD/SSD) o Memoria RAM"
+    ];
+    const summaryParts = [];
+    let primaryCategory = "";
+    calcInputs.forEach((inp, idx) => {
+      const q = Math.max(0, parseInt(inp.value || "0", 10));
+      if (q > 0) {
+        if (!primaryCategory) primaryCategory = categoryMap[idx] || "";
+        const label = inp.closest(".calc-item")?.querySelector("strong")?.textContent?.replace(/^[^\wÁÉÍÓÚáéíóú]+/, "").trim() || "Equipo";
+        summaryParts.push(`${q} ${label}`);
+      }
+    });
+    const catSelect = document.getElementById("dropDeviceCategory");
+    const brandInput = document.getElementById("dropDeviceBrand");
+    if (catSelect && primaryCategory) catSelect.value = primaryCategory;
+    if (brandInput && summaryParts.length && !brandInput.value.trim()) {
+      brandInput.value = summaryParts.join(", ").slice(0, 160);
+    }
+    window.RAEEAnalytics?.trackEducationalEvent("calculadora", "traslado_a_donacion");
+    showView("entrega-uns", "push");
+  });
+
   updateCalculator();
 
   /* =========================================================================
@@ -829,6 +996,27 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
+  // Ampliar índice con los 6 tutoriales y los 8 dispositivos del catálogo EPISI + pre-normalizar sin tildes
+  const norm = Core ? Core.normalizeSearchText : (s) => String(s || "").toLowerCase();
+  const FULL_SEARCH_INDEX = [
+    ...SEARCH_ITEMS,
+    ...HOME_TUTORIALS.map((t) => ({
+      view: "reutilizacion-casa",
+      title: `Tutorial · ${t.title}`,
+      desc: t.summary,
+      keywords: `${t.tag} ${t.videoTitle} ${t.needs.join(" ")}`
+    })),
+    ...DEVICE_CATALOG.map((d) => ({
+      view: "dispositivos-episi",
+      title: `Catálogo EPISI · ${d.title}`,
+      desc: `${d.description} Reutilización: ${d.reuseTip}`,
+      keywords: `${d.category} ${d.riskBadge} ${d.valueBadge} ${d.storageTip}`
+    }))
+  ].map((item) => ({
+    ...item,
+    _haystack: norm(`${item.title} ${item.desc} ${item.keywords}`)
+  }));
+
   const globalSearchInput = document.getElementById("globalSearchInput");
   const searchClearBtn = document.getElementById("searchClearBtn");
   const searchResultsPanel = document.getElementById("searchResultsPanel");
@@ -837,7 +1025,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeSearchPanelBtn = document.getElementById("closeSearchPanelBtn");
 
   function executeSearch(rawQuery) {
-    const query = rawQuery.trim().toLowerCase();
+    const query = norm(rawQuery);
     if (!query) {
       searchResultsPanel?.classList.remove("visible");
       if (searchClearBtn) searchClearBtn.style.display = "none";
@@ -846,27 +1034,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (searchClearBtn) searchClearBtn.style.display = "block";
 
-    const matches = SEARCH_ITEMS.filter(
-      (item) =>
-        item.title.toLowerCase().includes(query) ||
-        item.desc.toLowerCase().includes(query) ||
-        item.keywords.toLowerCase().includes(query)
-    );
+    const tokens = query.split(/\s+/).filter(Boolean);
+    const matches = FULL_SEARCH_INDEX.filter((item) =>
+      tokens.every((tk) => item._haystack.includes(tk))
+    ).slice(0, 12);
 
     if (searchResultsCount) {
-      searchResultsCount.textContent = `Resultados encontrados para "${rawQuery}": ${matches.length}`;
+      searchResultsCount.textContent = `Resultados encontrados para "${rawQuery.trim()}": ${matches.length}`;
     }
 
     if (searchResultsList) {
       searchResultsList.innerHTML =
         matches.length === 0
-          ? `<div style="font-size:0.86rem; color:var(--text-muted);">No se encontraron coincidencias. Prueba buscando: <strong>tutorial</strong>, <strong>Alfred</strong>, <strong>LibreELEC</strong>, <strong>protocolo</strong> o <strong>992863544</strong>.</div>`
+          ? `<div style="font-size:0.86rem; color:var(--text-muted);">No se encontraron coincidencias. Prueba buscando: <strong>tutorial</strong>, <strong>Alfred</strong>, <strong>LibreELEC</strong>, <strong>camara</strong>, <strong>diagnostico</strong> o <strong>992863544</strong>.</div>`
           : matches
               .map(
                 (m) => `
-              <button type="button" class="search-result-item" data-goto-view="${m.view}">
-                <strong>${m.title}</strong>
-                <p>${m.desc}</p>
+              <button type="button" class="search-result-item" data-goto-view="${escapeHtml(m.view)}">
+                <strong>${escapeHtml(m.title)}</strong>
+                <p>${escapeHtml(m.desc)}</p>
               </button>
             `
               )
@@ -876,8 +1062,10 @@ document.addEventListener("DOMContentLoaded", () => {
     searchResultsPanel?.classList.add("visible");
   }
 
+  const debouncedSearch = Core ? Core.debounce(executeSearch, 180) : executeSearch;
+
   globalSearchInput?.addEventListener("input", (e) => {
-    executeSearch(e.target.value);
+    debouncedSearch(e.target.value);
     window.RAEEAnalytics?.trackInteraction();
   });
   searchClearBtn?.addEventListener("click", () => {
@@ -889,154 +1077,91 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   /* =========================================================================
-     10. RECEPCIÓN DE DONACIONES EN LA UNS (CONECTADO A SUPABASE)
+     10. RECEPCIÓN DE DONACIONES EN LA UNS, QR, CALENDARIO Y MIS DONACIONES
      ========================================================================= */
-  const SUPABASE_URL = "https://yvgksayfgvidmaiswzhi.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_vhUHnfXzLIkCBZi5DzxzFg_25esHwG1";
   const dropDeliveryDate = document.getElementById("dropDeliveryDate");
+  const dropDeviceCategory = document.getElementById("dropDeviceCategory");
+  const batterySafetyHint = document.getElementById("batterySafetyHint");
 
-  if (dropDeliveryDate) {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    dropDeliveryDate.value = tomorrow.toISOString().split("T")[0];
+  function setNextValidCampusDate(inputEl) {
+    if (!inputEl) return;
+    const todayStr = Core ? Core.getPeruDateParts(new Date()).day : new Date().toISOString().split("T")[0];
+    inputEl.min = todayStr;
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0) d.setDate(d.getDate() + 1); // Evitar domingo por defecto
+    inputEl.value = Core ? Core.getPeruDateParts(d).day : d.toISOString().split("T")[0];
   }
+  setNextValidCampusDate(dropDeliveryDate);
 
-  let uploadedPhotoFile = null;
-  let uploadedPhotoDataUrl = "";
-  const dropDevicePhoto = document.getElementById("dropDevicePhoto");
-  dropDevicePhoto?.addEventListener("change", (e) => {
-    const file = e.target.files?.[0];
-    if (!file) {
-      uploadedPhotoFile = null;
-      uploadedPhotoDataUrl = "";
-      return;
+  dropDeliveryDate?.addEventListener("change", () => {
+    if (!dropDeliveryDate.value) return;
+    const parts = dropDeliveryDate.value.split("-").map(Number);
+    const chosen = new Date(parts[0], parts[1] - 1, parts[2]);
+    if (chosen.getDay() === 0) {
+      if (dropStatusMsg) {
+        dropStatusMsg.textContent = "ℹ️ Los domingos no hay atención en el pabellón EPISI. Se ajustó al lunes siguiente.";
+      }
+      chosen.setDate(chosen.getDate() + 1);
+      dropDeliveryDate.value = `${chosen.getFullYear()}-${String(chosen.getMonth() + 1).padStart(2, "0")}-${String(chosen.getDate()).padStart(2, "0")}`;
     }
-    uploadedPhotoFile = file;
-    const reader = new FileReader();
-    reader.onload = () => {
-      uploadedPhotoDataUrl = String(reader.result || "");
-    };
-    reader.readAsDataURL(file);
   });
 
-  function escapeHtml(value) {
-    return String(value ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+  dropDeviceCategory?.addEventListener("change", () => {
+    const isBat = (dropDeviceCategory.value || "").toLowerCase().includes("bater");
+    if (batterySafetyHint) batterySafetyHint.style.display = isBat ? "flex" : "none";
+  });
+
+  // Previsualización inmediata de foto con URL.createObjectURL + validación de magic bytes
+  let uploadedPhotoFile = null;
+  let previewObjectUrl = null;
+  const dropDevicePhoto = document.getElementById("dropDevicePhoto");
+  const dropPhotoPreviewBox = document.getElementById("dropPhotoPreviewBox");
+  const dropPhotoPreviewImg = document.getElementById("dropPhotoPreviewImg");
+  const dropPhotoPreviewName = document.getElementById("dropPhotoPreviewName");
+  const btnRemoveSelectedPhoto = document.getElementById("btnRemoveSelectedPhoto");
+
+  function clearSelectedPhoto() {
+    uploadedPhotoFile = null;
+    if (previewObjectUrl) {
+      URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = null;
+    }
+    if (dropDevicePhoto) dropDevicePhoto.value = "";
+    if (dropPhotoPreviewImg) dropPhotoPreviewImg.src = "";
+    dropPhotoPreviewBox?.classList.remove("visible");
   }
 
-  function compressImageToBlob(file, maxDimension = 1280, quality = 0.82) {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      const objectUrl = URL.createObjectURL(file);
-      img.onload = () => {
-        URL.revokeObjectURL(objectUrl);
-        let { width, height } = img;
-        if (width > maxDimension || height > maxDimension) {
-          if (width >= height) {
-            height = Math.round((height * maxDimension) / width);
-            width = maxDimension;
-          } else {
-            width = Math.round((width * maxDimension) / height);
-            height = maxDimension;
-          }
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) {
-          resolve({ blob: file, dataUrl: uploadedPhotoDataUrl });
-          return;
-        }
-        ctx.drawImage(img, 0, 0, width, height);
-        const dataUrl = canvas.toDataURL("image/jpeg", quality);
-        canvas.toBlob(
-          (blob) => {
-            if (blob) resolve({ blob, dataUrl });
-            else resolve({ blob: file, dataUrl });
-          },
-          "image/jpeg",
-          quality
-        );
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(objectUrl);
-        reject(new Error("No se pudo procesar la imagen."));
-      };
-      img.src = objectUrl;
-    });
-  }
-
-  async function uploadDevicePhotoToSupabase(file, carpetaStorage, codigoRaee) {
-    if (!file) return { fotoUrl: null, fotoPath: null };
-
-    const { blob, dataUrl } = await compressImageToBlob(file, 1280, 0.82);
-    const safeFolder = String(carpetaStorage || "usuarios/sin_usuario/RAEE-000").replace(/^\/+|\/+$/g, "");
-    const safeCode = String(codigoRaee || "raee").toLowerCase().replace(/[^a-z0-9_-]/g, "");
-    const filePath = `${safeFolder}/foto_${safeCode}_${Date.now()}.jpg`;
-
-    try {
-      const res = await fetch(
-        `${SUPABASE_URL}/storage/v1/object/donaciones-fotos/${filePath}`,
-        {
-          method: "POST",
-          headers: {
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            "Content-Type": blob.type || "image/jpeg",
-            "x-upsert": "true"
-          },
-          body: blob
-        }
-      );
-
-      if (res.ok) {
-        return {
-          fotoUrl: `${SUPABASE_URL}/storage/v1/object/public/donaciones-fotos/${filePath}`,
-          fotoPath: filePath
-        };
+  dropDevicePhoto?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) {
+      clearSelectedPhoto();
+      return;
+    }
+    if (Core) {
+      const check = await Core.validateImageFile(file);
+      if (!check.valid) {
+        if (dropStatusMsg) dropStatusMsg.textContent = `⚠️ ${check.error}`;
+        clearSelectedPhoto();
+        return;
       }
-    } catch (_) {
-      // Fallback a imagen comprimida si Storage no responde
     }
-
-    // Fallback compacto si falla el bucket
-    const compact = await compressImageToBlob(file, 720, 0.68);
-    return {
-      fotoUrl: compact.dataUrl || dataUrl || null,
-      fotoPath: null
-    };
-  }
-
-  async function callSupabaseDonationRpc(rpcName, payload) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${rpcName}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_PUBLISHABLE_KEY
-      },
-      body: JSON.stringify(payload || {})
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const txt = await res.text();
-    return txt ? JSON.parse(txt) : null;
-  }
-
-  function getLoggedUserEmail() {
-    try {
-      const raw = localStorage.getItem("raee_episi_auth_user_v1");
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      return parsed && parsed.email ? parsed.email : null;
-    } catch (_) {
-      return null;
+    if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+    uploadedPhotoFile = file;
+    previewObjectUrl = URL.createObjectURL(file);
+    if (dropPhotoPreviewImg) dropPhotoPreviewImg.src = previewObjectUrl;
+    if (dropPhotoPreviewName) {
+      dropPhotoPreviewName.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
     }
-  }
+    dropPhotoPreviewBox?.classList.add("visible");
+  });
+
+  btnRemoveSelectedPhoto?.addEventListener("click", clearSelectedPhoto);
 
   let registeredDevices = [];
+  let myDonations = [];
+  let donationsLoadedOnce = false;
+  let isSubmittingDonation = false;
 
   const registeredDevicesList = document.getElementById("registeredDevicesList");
   const totalRegisteredDevicesBadge = document.getElementById("totalRegisteredDevicesBadge");
@@ -1044,10 +1169,117 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnSendWhatsAppDirect = document.getElementById("btnSendWhatsAppDirect");
   const dropStatusMsg = document.getElementById("dropStatusMsg");
   const generatedTicketContainer = document.getElementById("generatedTicketContainer");
+  const myDonationsList = document.getElementById("myDonationsList");
+  const myDonationsCountBadge = document.getElementById("myDonationsCountBadge");
+  const liveImpactSummaryText = document.getElementById("liveImpactSummaryText");
+  const liveCampaignStatusBadge = document.getElementById("liveCampaignStatusBadge");
+
+  function renderTicketCard(ticketData) {
+    if (!generatedTicketContainer || !Core) return;
+    const {
+      codigoRaee,
+      name,
+      phone,
+      coordinator,
+      category,
+      brand,
+      condition,
+      date,
+      shift,
+      notes,
+      photoUrl,
+      statusRecepcion
+    } = ticketData;
+
+    const qrSvg = Core.generateRaeeQrSvg(codigoRaee, 108);
+    const { gcalUrl, icsDataUri } = Core.buildCalendarLinks({
+      codigoRaee,
+      categoria: category,
+      marca: brand,
+      fecha: date,
+      turno: shift,
+      coordinador: coordinator
+    });
+    const waText = `Hola, registré mi donación con código *${codigoRaee}* para dejarla en la EPISI - UNS (${category}: ${brand}) el ${Core.formatPeruDate(date)} (${shift}).`;
+    const waLink = `https://wa.me/51${coordinator}?text=${encodeURIComponent(waText)}`;
+
+    generatedTicketContainer.style.display = "block";
+    generatedTicketContainer.innerHTML = `
+      <div class="dropoff-ticket">
+        <div class="ticket-header">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <img src="assets/logo-uns.png" alt="Logo UNS" width="76" height="38" style="height:38px; width:auto; background:#fff; padding:4px; border-radius:6px;" />
+            <img src="assets/logo-episi.png" alt="Logo EPISI" width="38" height="38" style="height:38px; width:auto; background:#fff; padding:4px; border-radius:6px;" />
+            <div>
+              <strong style="display:block; font-size:1rem;">CONSTANCIA Y FICHA DE DONACIÓN · EPISI - UNS</strong>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Proyecto de Gestión y Reutilización de RAEE · Estado: ${escapeHtml(statusRecepcion || "Pendiente de recepción")}</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <span class="badge badge-danger" style="font-size:0.92rem; padding:0.38rem 0.8rem;">Código: ${escapeHtml(codigoRaee)}</span>
+            <button type="button" class="btn btn-secondary no-print-btn" id="btnCopyTicketCode" data-code="${escapeHtml(codigoRaee)}" style="font-size:0.76rem; padding:0.32rem 0.65rem;">📋 Copiar código</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr auto; gap:1.1rem; align-items:start;">
+          <div class="grid-2" style="font-size:0.88rem;">
+            <div>
+              <p><strong>👤 Donante:</strong> ${escapeHtml(name)}</p>
+              <p><strong>📱 Teléfono:</strong> ${escapeHtml(phone || "Registrado en cuenta")}</p>
+              <p><strong>📞 Línea Coordinación UNS:</strong> ${escapeHtml(coordinator)}</p>
+              <p><strong>📅 Entrega programada:</strong> ${escapeHtml(Core.formatPeruDate(date))} · ${escapeHtml(shift)}</p>
+            </div>
+            <div>
+              <p><strong>💻 Dispositivo:</strong> ${escapeHtml(category)}</p>
+              <p><strong>🏷️ Marca / Modelo / Cant.:</strong> ${escapeHtml(brand)}</p>
+              <p><strong>🔍 Estado exterior:</strong> ${escapeHtml(condition)}</p>
+              <p><strong>📝 Observaciones:</strong> ${escapeHtml(notes)}</p>
+            </div>
+          </div>
+
+          <div class="ticket-qr-box">
+            ${qrSvg}
+            <small>ESCANEAR QR<br/>${escapeHtml(codigoRaee)}</small>
+          </div>
+        </div>
+
+        ${
+          photoUrl
+            ? `<div style="margin-top:0.9rem;"><strong style="font-size:0.82rem; display:block; margin-bottom:0.3rem;">📷 Fotografía registrada en Supabase:</strong><img src="${escapeHtml(photoUrl)}" alt="Foto del dispositivo ${escapeHtml(codigoRaee)}" style="max-height:175px; border-radius:8px; border:1px solid var(--border-color);" /></div>`
+            : ""
+        }
+
+        <div style="margin-top:1rem; padding-top:0.8rem; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <span style="font-size:0.79rem; color:var(--text-muted);">📍 Pabellón EPISI – Ciudad Universitaria UNS, Av. Pacífico 508, Nuevo Chimbote. (Donación voluntaria; sin reparación por encargo ni registro de contraseñas).</span>
+          <div class="no-print-btn" style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size:0.82rem; padding:0.5rem 0.85rem;">💬 WhatsApp (${escapeHtml(coordinator)})</a>
+            <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="font-size:0.82rem; padding:0.5rem 0.85rem;">📅 Google Calendar</a>
+            <a href="${icsDataUri}" download="Cita_${escapeHtml(codigoRaee)}_EPISI_UNS.ics" class="btn btn-secondary" style="font-size:0.82rem; padding:0.5rem 0.85rem;">📥 Recordatorio .ICS</a>
+            <button type="button" class="btn btn-uns" id="btnPrintUserTicket" style="font-size:0.82rem; padding:0.5rem 0.85rem;">🖨️ Imprimir / PDF</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("btnCopyTicketCode")?.addEventListener("click", (ev) => {
+      const btn = ev.currentTarget;
+      const code = btn.getAttribute("data-code") || "";
+      navigator.clipboard?.writeText(code).then(() => {
+        btn.textContent = "✅ ¡Copiado!";
+        setTimeout(() => { btn.textContent = "📋 Copiar código"; }, 1800);
+      }).catch(() => {});
+    });
+
+    document.getElementById("btnPrintUserTicket")?.addEventListener("click", () => {
+      window.print();
+    });
+
+    generatedTicketContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
 
   function renderRegisteredDevices() {
     if (totalRegisteredDevicesBadge) {
-      totalRegisteredDevicesBadge.textContent = `${registeredDevices.length} equipos registrados en BD`;
+      totalRegisteredDevicesBadge.textContent = `${registeredDevices.length} equipos recientes en BD`;
     }
     if (!registeredDevicesList) return;
     if (registeredDevices.length === 0) {
@@ -1055,51 +1287,270 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     registeredDevicesList.innerHTML = registeredDevices
-      .map(
-        (item) => `
+      .map((item) => {
+        const imgSrc = item.thumb_url || item.foto_url || "";
+        return `
         <article class="card" style="padding:1.1rem;">
           ${
-            item.foto_url
+            imgSrc
               ? `<div style="margin:-1.1rem -1.1rem 0.85rem -1.1rem; overflow:hidden; border-radius:12px 12px 0 0; border-bottom:1px solid var(--border-subtle); background:var(--bg-tertiary);">
-                  <img src="${escapeHtml(item.foto_url)}" alt="Foto de ${escapeHtml(item.marca_modelo)}" style="width:100%; height:155px; object-fit:cover; display:block;" loading="lazy" />
+                  <img src="${escapeHtml(imgSrc)}" alt="Foto de ${escapeHtml(item.marca_modelo)}" width="320" height="155" style="width:100%; height:155px; object-fit:cover; display:block;" loading="lazy" decoding="async" />
                 </div>`
               : ""
           }
           <div class="device-card-meta">
             <span class="badge badge-danger">${escapeHtml(item.codigo_raee)}</span>
-            <span class="badge badge-green">Coordinación: ${escapeHtml(item.numero_coordinacion)}</span>
+            <span class="badge badge-green">${escapeHtml(item.estado_recepcion || "Pendiente")}</span>
           </div>
           <h4 style="font-size:0.98rem; margin-bottom:0.25rem;">${escapeHtml(item.categoria_dispositivo)}</h4>
           <p style="font-size:0.86rem; font-weight:700; color:var(--text-primary); margin-bottom:0.3rem;">${escapeHtml(item.marca_modelo)}</p>
           <p style="font-size:0.82rem;">${escapeHtml(item.observaciones)}</p>
           <div class="device-detail-box" style="margin-top:0.75rem;">
-            <p><strong>👤 Donante:</strong> ${escapeHtml(item.donante_primer_nombre || "Estudiante UNS")}</p>
-            <p><strong>📅 Entrega en EPISI:</strong> ${escapeHtml(item.fecha_entrega)} · ${escapeHtml(item.turno_entrega)}</p>
-            <p><strong>📌 Estado:</strong> ${escapeHtml(item.estado_dispositivo)}</p>
+            <p><strong>👤 Donante:</strong> ${escapeHtml(item.donante_primer_nombre || "Comunidad UNS")}</p>
+            <p><strong>📅 Entrega en EPISI:</strong> ${escapeHtml(Core ? Core.formatPeruDate(item.fecha_entrega) : item.fecha_entrega)} · ${escapeHtml(item.turno_entrega)}</p>
+            <p><strong>📞 Coordinación:</strong> ${escapeHtml(item.numero_coordinacion)}</p>
           </div>
         </article>
-      `
-      )
+      `;
+      })
       .join("");
   }
 
-  async function loadRegisteredDevicesFromDB() {
+  function renderMyDonations() {
+    if (myDonationsCountBadge) {
+      myDonationsCountBadge.textContent = `${myDonations.length} registradas`;
+    }
+    if (!myDonationsList) return;
+    if (!myDonations.length) {
+      myDonationsList.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted); grid-column:1 / -1;">Aún no tienes donaciones vinculadas a tu cuenta. Cuando registres un dispositivo arriba aparecerá aquí con su seguimiento en tiempo real.</p>`;
+      return;
+    }
+    myDonationsList.innerHTML = myDonations
+      .map((d) => {
+        const isPending = (d.estado_recepcion || "Pendiente de recepción") === "Pendiente de recepción";
+        const user = window.RAEEAnalytics?.getCurrentUser();
+        return `
+          <div class="card" style="padding:1rem; border:1px solid var(--border-color);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
+              <span class="badge badge-danger">${escapeHtml(d.codigo_raee)}</span>
+              <span class="badge ${isPending ? "badge-amber" : "badge-green"}">${escapeHtml(d.estado_recepcion)}</span>
+            </div>
+            <strong style="font-size:0.95rem;">${escapeHtml(d.categoria_dispositivo)} — ${escapeHtml(d.marca_modelo)}</strong>
+            <p style="font-size:0.82rem; margin-top:0.25rem;">Entrega: <strong>${escapeHtml(Core ? Core.formatPeruDate(d.fecha_entrega) : d.fecha_entrega)}</strong> (${escapeHtml(d.turno_entrega)}) · Línea: ${escapeHtml(d.numero_coordinacion)}</p>
+            <p style="font-size:0.79rem; color:var(--text-muted); margin-top:0.15rem;">Destino protocolo: ${escapeHtml(d.destino_protocolo || "En evaluación")}</p>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.75rem;">
+              <button type="button" class="btn btn-secondary" style="font-size:0.76rem; padding:0.35rem 0.65rem;" data-my-print="${escapeHtml(d.id)}">🖨️ Ver Constancia QR</button>
+              ${
+                isPending
+                  ? `<button type="button" class="btn btn-secondary" style="font-size:0.76rem; padding:0.35rem 0.65rem;" data-my-reprog="${escapeHtml(d.id)}">📅 Reprogramar</button>
+                     <button type="button" class="btn btn-secondary" style="font-size:0.76rem; padding:0.35rem 0.65rem; color:var(--brand-danger);" data-my-cancel="${escapeHtml(d.id)}">✕ Cancelar</button>`
+                  : ""
+              }
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    myDonationsList.querySelectorAll("[data-my-print]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-my-print");
+        const item = myDonations.find((x) => x.id === id);
+        const user = window.RAEEAnalytics?.getCurrentUser();
+        if (!item) return;
+        renderTicketCard({
+          codigoRaee: item.codigo_raee,
+          name: (user && user.nombre) || "Donante UNS",
+          phone: "",
+          coordinator: item.numero_coordinacion,
+          category: item.categoria_dispositivo,
+          brand: item.marca_modelo,
+          condition: item.estado_dispositivo,
+          date: item.fecha_entrega,
+          shift: item.turno_entrega,
+          notes: item.observaciones,
+          photoUrl: item.foto_url || item.thumb_url || "",
+          statusRecepcion: item.estado_recepcion
+        });
+      });
+    });
+
+    myDonationsList.querySelectorAll("[data-my-cancel]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-my-cancel");
+        const user = window.RAEEAnalytics?.getCurrentUser();
+        if (!user || !id) return;
+        btn.disabled = true;
+        try {
+          const res = await Core.rpc("usuario_gestionar_mi_donacion", {
+            p_usuario_id: user.id,
+            p_email: user.email,
+            p_donacion_id: id,
+            p_accion: "CANCELAR"
+          });
+          if (res && res.ok) {
+            await refreshAllDonationPanels(true);
+          } else if (dropStatusMsg) {
+            dropStatusMsg.textContent = `⚠️ ${(res && res.error) || "No se pudo cancelar."}`;
+          }
+        } catch (_) {}
+        btn.disabled = false;
+      });
+    });
+
+    myDonationsList.querySelectorAll("[data-my-reprog]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-my-reprog");
+        const item = myDonations.find((x) => x.id === id);
+        const user = window.RAEEAnalytics?.getCurrentUser();
+        if (!user || !item) return;
+        const nuevaFecha = prompt("Nueva fecha de entrega (formato AAAA-MM-DD):", item.fecha_entrega);
+        if (!nuevaFecha || !/^\d{4}-\d{2}-\d{2}$/.test(nuevaFecha.trim())) return;
+        btn.disabled = true;
+        try {
+          const res = await Core.rpc("usuario_gestionar_mi_donacion", {
+            p_usuario_id: user.id,
+            p_email: user.email,
+            p_donacion_id: id,
+            p_accion: "REPROGRAMAR",
+            p_nueva_fecha: nuevaFecha.trim(),
+            p_nuevo_turno: item.turno_entrega
+          });
+          if (res && res.ok) {
+            await refreshAllDonationPanels(true);
+          } else if (dropStatusMsg) {
+            dropStatusMsg.textContent = `⚠️ ${(res && res.error) || "No se pudo reprogramar."}`;
+          }
+        } catch (_) {}
+        btn.disabled = false;
+      });
+    });
+  }
+
+  async function refreshAllDonationPanels(force = false) {
+    if (!Core) return;
     try {
-      const rows = await callSupabaseDonationRpc("listar_donaciones_publicas", {});
-      registeredDevices = Array.isArray(rows) ? rows : [];
+      // Caché ligera de 45 s en sessionStorage para listar_donaciones_publicas si no es forzado
+      let pubRows = null;
+      if (!force) {
+        try {
+          const cached = JSON.parse(sessionStorage.getItem("raee_pub_donations_cache_v1") || "null");
+          if (cached && Date.now() - cached.ts < 45000) pubRows = cached.rows;
+        } catch (_) {}
+      }
+      if (!pubRows) {
+        pubRows = await Core.rpc("listar_donaciones_publicas", {});
+        try {
+          sessionStorage.setItem("raee_pub_donations_cache_v1", JSON.stringify({ ts: Date.now(), rows: pubRows }));
+        } catch (_) {}
+      }
+      registeredDevices = Array.isArray(pubRows) ? pubRows : [];
       renderRegisteredDevices();
     } catch (_) {
       renderRegisteredDevices();
     }
+
+    try {
+      const cfg = await Core.rpc("obtener_configuracion_publica", {});
+      if (cfg && liveImpactSummaryText) {
+        const imp = cfg.impacto || {};
+        const aviso = cfg.mensaje_aviso ? ` · 📢 ${cfg.mensaje_aviso}` : "";
+        liveImpactSummaryText.textContent = `${imp.total_registrados || 0} equipos registrados · ${imp.total_recibidos || 0} recibidos/evaluados en EPISI · ${Number(imp.peso_total_kg || 0).toFixed(2)} kg gestionados${aviso}`;
+      }
+      if (cfg && liveCampaignStatusBadge) {
+        liveCampaignStatusBadge.textContent = cfg.campana_activa ? `Campaña ${cfg.semestre_actual || "2026-II"} Activa` : "Recepción Pausada";
+        liveCampaignStatusBadge.className = `badge ${cfg.campana_activa ? "badge-green" : "badge-danger"}`;
+      }
+    } catch (_) {}
+
+    const user = window.RAEEAnalytics?.getCurrentUser();
+    if (user && user.id && user.email) {
+      try {
+        const mine = await Core.rpc("usuario_mis_donaciones", {
+          p_usuario_id: user.id,
+          p_email: user.email
+        });
+        myDonations = Array.isArray(mine) ? mine : [];
+        renderMyDonations();
+      } catch (_) {
+        renderMyDonations();
+      }
+    } else {
+      renderMyDonations();
+    }
   }
 
-  loadRegisteredDevicesFromDB();
+  function ensureDonationsDataLoaded() {
+    if (donationsLoadedOnce) return;
+    donationsLoadedOnce = true;
+    if (registeredDevicesList) {
+      registeredDevicesList.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted); grid-column:1 / -1;">Cargando registros desde Supabase...</p>`;
+    }
+    refreshAllDonationPanels(false);
+  }
+
+  window.addEventListener("raee:user-authenticated", () => {
+    if (donationsLoadedOnce) refreshAllDonationPanels(true);
+  });
+
+  // Verificador público de constancias y soporte de parámetro QR ?verificar=RAEE-XXX
+  const verifyCertificateForm = document.getElementById("verifyCertificateForm");
+  const verifyCodeInput = document.getElementById("verifyCodeInput");
+  const verifyCertificateResult = document.getElementById("verifyCertificateResult");
+
+  async function runCertificateVerification(codeStr) {
+    if (!Core || !verifyCertificateResult) return;
+    const clean = String(codeStr || "").trim().toUpperCase();
+    if (!clean) return;
+    verifyCertificateResult.style.display = "block";
+    verifyCertificateResult.innerHTML = `<span style="font-size:0.84rem; color:var(--text-muted);">Consultando código ${escapeHtml(clean)} en Supabase...</span>`;
+    try {
+      const res = await Core.rpc("verificar_constancia_publica", { p_codigo_raee: clean });
+      if (!res || !res.ok) {
+        verifyCertificateResult.innerHTML = `<div class="alert-banner alert-danger" style="margin:0;"><span>❌</span><div style="font-size:0.84rem;"><strong>Código no encontrado:</strong> ${escapeHtml((res && res.error) || "No existe constancia con ese código.")}</div></div>`;
+        return;
+      }
+      const c = res.constancia;
+      verifyCertificateResult.innerHTML = `
+        <div class="alert-banner" style="margin:0; background:var(--bg-tertiary); border:1px solid var(--brand-green);">
+          <span style="font-size:1.3rem;">✅</span>
+          <div style="font-size:0.85rem;">
+            <strong>Constancia Oficial Verificada · ${escapeHtml(c.codigo_raee)}</strong><br />
+            Equipo: <strong>${escapeHtml(c.categoria_dispositivo)} (${escapeHtml(c.marca_modelo)})</strong> · Donante: ${escapeHtml(c.donante_inicial)}***<br />
+            Estado en EPISI - UNS: <strong>${escapeHtml(c.estado_recepcion)}</strong> · Destino: ${escapeHtml(c.destino_protocolo || "En evaluación")} · Entrega: ${escapeHtml(Core.formatPeruDate(c.fecha_entrega))}
+          </div>
+        </div>
+      `;
+    } catch (_) {
+      verifyCertificateResult.innerHTML = `<span style="font-size:0.84rem; color:var(--brand-danger);">No se pudo conectar con el verificador en este momento.</span>`;
+    }
+  }
+
+  verifyCertificateForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    runCertificateVerification(verifyCodeInput?.value || "");
+  });
+
+  // Activar vista inicial desde hash o desde escaneo QR ?verificar=RAEE-001
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qrCode = params.get("verificar");
+    const initialHash = window.location.hash.replace("#", "").trim();
+    if (qrCode) {
+      showView("entrega-uns", "replace");
+      if (verifyCodeInput) verifyCodeInput.value = qrCode.toUpperCase();
+      runCertificateVerification(qrCode);
+    } else if (initialHash) {
+      showView(initialHash, "replace");
+    }
+  } catch (_) {}
 
   function getFormPayload() {
+    const user = window.RAEEAnalytics?.getCurrentUser();
     return {
-      name: document.getElementById("dropUserName")?.value.trim() || "Donante UNS",
+      name: document.getElementById("dropUserName")?.value.trim() || (user && user.nombre) || "Donante UNS",
       phone: document.getElementById("dropUserPhone")?.value.trim() || "",
-      email: getLoggedUserEmail(),
+      email: user && user.email ? user.email : null,
       coordinator: document.getElementById("dropCoordinatorNumber")?.value || "992863544",
       category: document.getElementById("dropDeviceCategory")?.value || "Dispositivo Electrónico",
       brand: document.getElementById("dropDeviceBrand")?.value.trim() || "",
@@ -1119,13 +1570,16 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     window.RAEEAnalytics?.trackInteraction();
-    const text = `Hola, soy *${data.name}* (${data.phone}). Quiero donar un dispositivo en la EPISI - UNS:\n- *Dispositivo:* ${data.category}\n- *Marca/Modelo:* ${data.brand}\n- *Estado:* ${data.condition}\n- *Fecha/Turno:* ${data.date} (${data.shift})\n- *Detalle:* ${data.notes}`;
+    const text = `Hola, soy *${data.name}* (${data.phone}). Quiero donar un dispositivo en la EPISI - UNS:\n- *Dispositivo:* ${data.category}\n- *Marca/Modelo:* ${data.brand}\n- *Estado:* ${data.condition}\n- *Fecha/Turno:* ${Core ? Core.formatPeruDate(data.date) : data.date} (${data.shift})\n- *Detalle:* ${data.notes}`;
     const waUrl = `https://wa.me/51${data.coordinator}?text=${encodeURIComponent(text)}`;
     window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 
   universityDropoffForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (isSubmittingDonation || !Core) return;
+    isSubmittingDonation = true;
+
     const data = getFormPayload();
     window.RAEEAnalytics?.trackInteraction();
 
@@ -1134,10 +1588,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       if (dropStatusMsg) {
-        dropStatusMsg.textContent = "Generando código y guardando ficha en Supabase...";
+        dropStatusMsg.textContent = "Generando código RAEE y guardando ficha en Supabase...";
       }
 
-      const result = await callSupabaseDonationRpc("registrar_donacion_uns", {
+      const result = await Core.rpc("registrar_donacion_uns", {
         p_donante_nombre: data.name,
         p_donante_telefono: data.phone,
         p_donante_email: data.email,
@@ -1148,107 +1602,71 @@ document.addEventListener("DOMContentLoaded", () => {
         p_fecha_entrega: data.date,
         p_turno_entrega: data.shift,
         p_observaciones: data.notes,
-        p_tiene_foto: Boolean(uploadedPhotoFile || uploadedPhotoDataUrl)
+        p_tiene_foto: Boolean(uploadedPhotoFile)
       });
 
       if (!result || !result.ok) {
         if (dropStatusMsg) {
           dropStatusMsg.textContent = `⚠️ ${(result && result.error) || "No se pudo guardar el registro."}`;
         }
-        if (submitBtn) submitBtn.disabled = false;
         return;
       }
 
       const donacionId = result.donacion.id;
       const ticketId = result.donacion.codigo_raee;
       const carpetaStorage = result.donacion.carpeta_storage;
-      let savedPhotoUrl = result.donacion.foto_url || uploadedPhotoDataUrl || "";
+      let savedPhotoUrl = result.donacion.foto_url || "";
 
       if (uploadedPhotoFile) {
         if (dropStatusMsg) {
-          dropStatusMsg.textContent = `Subiendo foto en carpeta ${carpetaStorage}...`;
+          dropStatusMsg.textContent = `Optimizando y subiendo foto en ${carpetaStorage}...`;
         }
-        const uploaded = await uploadDevicePhotoToSupabase(uploadedPhotoFile, carpetaStorage, ticketId);
+        const uploaded = await Core.uploadDonationPhotoPair(uploadedPhotoFile, carpetaStorage, ticketId, "principal");
         if (uploaded.fotoUrl) {
           savedPhotoUrl = uploaded.fotoUrl;
-          await callSupabaseDonationRpc("adjuntar_foto_donacion", {
+          await Core.rpc("adjuntar_foto_donacion", {
             p_donacion_id: donacionId,
             p_foto_url: uploaded.fotoUrl,
-            p_foto_path: uploaded.fotoPath
+            p_foto_path: uploaded.fotoPath,
+            p_thumb_url: uploaded.thumbUrl
           });
         }
       }
 
-      await loadRegisteredDevicesFromDB();
+      donationsLoadedOnce = true;
+      await refreshAllDonationPanels(true);
 
       if (dropStatusMsg) {
-        dropStatusMsg.textContent = `✅ ¡Ficha y fotografía guardadas en Supabase! Comunícate al ${data.coordinator} con tu código ${ticketId}.`;
+        dropStatusMsg.textContent = `✅ ¡Ficha ${ticketId} y fotografía guardadas en Supabase!`;
       }
 
-      const waText = `Hola, registré mi donación con código *${ticketId}* para dejarla en la EPISI - UNS (${data.category}: ${data.brand}).`;
-      const waLink = `https://wa.me/51${data.coordinator}?text=${encodeURIComponent(waText)}`;
-
-      if (generatedTicketContainer) {
-        generatedTicketContainer.style.display = "block";
-        generatedTicketContainer.innerHTML = `
-          <div class="dropoff-ticket">
-            <div class="ticket-header">
-              <div style="display:flex; align-items:center; gap:0.75rem;">
-                <img src="assets/logo-uns.png" alt="Logo UNS" style="height:38px; width:auto; background:#fff; padding:4px; border-radius:6px;" />
-                <img src="assets/logo-episi.png" alt="Logo EPISI" style="height:38px; width:auto; background:#fff; padding:4px; border-radius:6px;" />
-                <div>
-                  <strong style="display:block; font-size:1rem;">CONSTANCIA DE DONACIÓN DE DISPOSITIVO · EPISI - UNS</strong>
-                  <span style="font-size:0.8rem; color:var(--text-muted);">Proyecto de Gestión y Reutilización de RAEE · Guardada en Supabase</span>
-                </div>
-              </div>
-              <span class="badge badge-danger" style="font-size:0.9rem; padding:0.35rem 0.75rem;">Código: ${escapeHtml(ticketId)}</span>
-            </div>
-
-            <div class="grid-2" style="font-size:0.88rem;">
-              <div>
-                <p><strong>👤 Donante:</strong> ${escapeHtml(data.name)}</p>
-                <p><strong>📱 Teléfono del Donante:</strong> ${escapeHtml(data.phone)}</p>
-                <p><strong>📞 Línea de Coordinación UNS:</strong> ${escapeHtml(data.coordinator)} (992863544 · 960724968 · 900721790)</p>
-                <p><strong>📅 Fecha y Turno de Entrega:</strong> ${escapeHtml(data.date)} (${escapeHtml(data.shift)})</p>
-              </div>
-              <div>
-                <p><strong>💻 Dispositivo donado:</strong> ${escapeHtml(data.category)}</p>
-                <p><strong>🏷️ Marca / Modelo / Cant.:</strong> ${escapeHtml(data.brand)}</p>
-                <p><strong>🔍 Estado exterior:</strong> ${escapeHtml(data.condition)}</p>
-                <p><strong>📝 Observaciones:</strong> ${escapeHtml(data.notes)}</p>
-              </div>
-            </div>
-
-            ${
-              savedPhotoUrl
-                ? `<div style="margin-top:0.9rem;"><strong style="font-size:0.82rem; display:block; margin-bottom:0.3rem;">📷 Fotografía guardada en Supabase:</strong><img src="${escapeHtml(savedPhotoUrl)}" alt="Foto del dispositivo" style="max-height:180px; border-radius:8px; border:1px solid var(--border-color);" /></div>`
-                : ""
-            }
-
-            <div style="margin-top:1rem; padding-top:0.8rem; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
-              <span style="font-size:0.8rem; color:var(--text-muted);">📍 Pabellón EPISI – Ciudad Universitaria UNS, Av. Pacífico 508, Nuevo Chimbote. (Donación voluntaria; no incluye reparación por encargo ni registro de contraseñas).</span>
-              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">💬 Confirmar por WhatsApp (${escapeHtml(data.coordinator)})</a>
-                <button type="button" class="btn btn-secondary" onclick="window.print()">🖨️ Imprimir Constancia</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }
+      renderTicketCard({
+        codigoRaee: ticketId,
+        name: data.name,
+        phone: data.phone,
+        coordinator: data.coordinator,
+        category: data.category,
+        brand: data.brand,
+        condition: data.condition,
+        date: data.date,
+        shift: data.shift,
+        notes: data.notes,
+        photoUrl: savedPhotoUrl,
+        statusRecepcion: "Pendiente de recepción"
+      });
 
       universityDropoffForm.reset();
-      uploadedPhotoFile = null;
-      uploadedPhotoDataUrl = "";
-      if (dropDeliveryDate) {
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        dropDeliveryDate.value = tomorrow.toISOString().split("T")[0];
-      }
+      clearSelectedPhoto();
+      setNextValidCampusDate(dropDeliveryDate);
+      const user = window.RAEEAnalytics?.getCurrentUser();
+      const nameInput = document.getElementById("dropUserName");
+      if (nameInput && user && user.nombre) nameInput.value = user.nombre;
     } catch (err) {
       if (dropStatusMsg) {
-        dropStatusMsg.textContent = "⚠️ Error de conexión con Supabase. Inténtalo de nuevo.";
+        dropStatusMsg.textContent = `⚠️ ${err && err.message ? err.message : "Error de conexión con Supabase. Inténtalo de nuevo."}`;
       }
     } finally {
+      isSubmittingDonation = false;
       if (submitBtn) submitBtn.disabled = false;
     }
   });

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /reportes
+Disallow: /reportes.html
+
+Sitemap: https://gestion-raee-nc-oficial.vercel.app/sitemap.xml

@@ -1,0 +1,10 @@
+-- Esquema Versionado · Plataforma RAEE EPISI - UNS (2026-II)
+-- Aplicado en proyecto Supabase: yvgksayfgvidmaiswzhi
+-- Incluye:
+--   1. Limpieza de índices duplicados y funciones sobrecargadas heredadas.
+--   2. Políticas RLS explícitas deny_direct_postgrest_access + validación estricta en storage.objects.
+--   3. Esquema privado internal_sec con sesiones administrativas por token (45 min) y bloqueo anti-fuerza bruta (5 intentos / 15 min).
+--   4. Soporte de correos @gmail.com y @uns.edu.pe, versión de sesión (token_version), papelera lógica y exclusión de tráfico interno.
+--   5. Tablas operativas: donaciones_dispositivos (5 destinos, peso kg, fotos múltiples, miniatura, QR), piezas_recuperadas, derivaciones_raee, configuracion_plataforma, eventos_uso_educativo y admin_auditoria.
+--   6. Vistas analíticas para BI (Metabase / Looker Studio): vw_resumen_diario_plataforma, vw_resumen_donaciones_por_usuario, vw_inventario_componentes_episi, vw_metricas_retencion_semanal.
+-- Consultar migraciones activas en Supabase: add_donation_photos_storage_and_fichas, admin_management_storage_folders_and_audit, enterprise_schema_fixes_and_tables, enterprise_rpcs_and_views.
